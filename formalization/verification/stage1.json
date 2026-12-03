@@ -1,0 +1,63 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "scope": "Public mathematical verification; no native falsIF.ai integration or unconditional 700-coordinate Lean theorem",
+  "previousRun": {
+    "id": 47203739398,
+    "commit": "496b5fcfc8a8e7855e17cd59fdeffc0687ada413",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": {
+      "replay": 144602107350,
+      "lean": 144602107962
+    },
+    "leanVersion": "4.32.2",
+    "standalone": {
+      "strictLowerEndpoint": "3.258840743626256307481363428131",
+      "physicalPairs": 429558,
+      "sidePairs": 110168669,
+      "terminalPairs": 242011000,
+      "tailChecks": 379320,
+      "upstreamPinsPassed": true
+    },
+    "buildJobs": 2051,
+    "axioms": {
+      "cardinalityImproves": [],
+      "rootBracket": [
+        "propext"
+      ],
+      "innerBracket": [
+        "propext"
+      ],
+      "capacity_of_indepNum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "capacity_of_terminal": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "factorRealisation": [
+        "propext",
+        "native_decide:allIndependentChecks",
+        "native_decide:crossChecks",
+        "native_decide:sconf_refl",
+        "native_decide:sconf_symm"
+      ]
+    }
+  },
+  "newStage": {
+    "mixedProduct": "source written; actual physical left realisation still to be constructed",
+    "wordChecker": "source written, compile pending",
+    "sideBooks": "generated from exact public inputs at build; checks and physical J proofs pending",
+    "unresolved": [
+      "parity and physical Q counts",
+      "ten-coordinate exchange proof",
+      "frame-compatible mixed-left realisations",
+      "terminal DAG and concrete token-to-set mapping",
+      "unconditional final theorem",
+      "native-decision axiom elimination"
+    ]
+  }
+}

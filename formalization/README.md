@@ -1,32 +1,33 @@
 # C7 Lean formalization — development branch
 
-Frozen mathematical certificate: 187d18f0f047fe2754eeff5b6842055c23cacf2f. No optimization is performed here.
+Frozen certificate: 187d18f0f047fe2754eeff5b6842055c23cacf2f. No search or optimization.
 
-Foundation: Buys, Polak and Zuiddam, [Lean-verified lower bounds for the Shannon capacity of odd cycles](https://github.com/spectra-research/shannon-capacity-lean/tree/aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65), Apache-2.0. Lean and Mathlib 4.32.2 are pinned. New mathematical proof code is MIT; data and inherited material retain the original notices in the public certificate.
+BPZ foundation: Buys, Polak and Zuiddam, https://github.com/spectra-research/shannon-capacity-lean/tree/aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65 (Apache-2.0). Lean and Mathlib 4.32.2. The public certificate retains all source attribution. New standalone code is MIT and adapted mathematical data CC BY 4.0 subject to upstream notices.
 
-**Status: source draft, not yet compiled. No new formal theorem is claimed.** This branch is intentionally separate from the published certificate on main.
+## Verified stage 1
 
-| Module | Obligation | Status |
-|---|---|---|
-| Endpoint | Exact integer comparison and bracket; conditional strict capacity implication | Lean source written; compile pending |
-| Factors | All 21 public physical factor lists, cardinality, separation and BPZ Realisation | Lean source written; native_decide trust boundary; compile pending |
-| TerminalBridge | Ten-block count to capacity, via BPZ le_indepNum_multiCode | Conditional Lean source written; compile pending |
-| SideBooks | Seven edited rectangle books and efficient separation soundness | Open |
-| Parity | Formal parity-neighborhood count formula and unchanged 10D exchanges | Open |
-| MixedPorts | Tandon heterogeneous product construction, compatible physical realizations | Open |
-| Terminal | Concrete 264-node DAG, token relation, 22,001-word code, exact weight sum | Open |
-| Final | Unconditional bound, axiom audit and independent registration | Open |
+GitHub Actions run 47203739398, commit 496b5fcfc8a8e7855e17cd59fdeffc0687ada413: standalone replay passed, and the initial three Lean modules compiled successfully (2051 build jobs). The root arithmetic and conditional capacity bridge use only standard Lean axioms. The factor realisation retains native_decide dependencies. See verification/stage1.json for observed results. These are not an unconditional proof of the 700-coordinate capacity bound.
 
-The source data were retrieved from the pinned public certificate and checked for range, uniqueness and independence (429,558 unordered pairs) outside Lean. The positive factor separation matrix was generated from exact closed neighborhoods. Lean is intended to check those claims independently. The endpoint's stronger 31-place rational was verified by exact external integer arithmetic. No external Boolean result is asserted as a Lean axiom.
+## Stage 2 — submitted to compiler, not yet verified
 
-The first compiler-assisted pass uses the upstream BaseC7Data theorem and native_decide for large finite checks. These depend on native evaluation and are not a Palomar-grade kernel-only proof. The later pass must replace the reachable native axioms with kernel-checked proof/reflection, not merely remove the tactic text. The Endpoint uses decide for integer computations as a first kernel-only attempt. Inspect print axioms and build output before claiming success.
+- MixedProduct: the actual heterogeneous fibre table, a generic product rectangle separation/independence proof, a 22-edge left separation contract, exact count theorem, and cross-realisation interface. Actual physical realisations of this contract are still to be proved.
+- WordCheck: a sound Boolean pair checker producing a BPZ Code, including a proof of nodup without quadratic deduplication.
+- generate_sidebooks.py: derive the seven edited side-code lists verbatim from the public certificate, produce seven Lean Code and cardinality/independence obligations. These do not yet prove the transformed physical parity-avoidance counts Q.
+- Open: the unchanged ten-coordinate exchanges, parity soundness, concrete recursive compatible-frame realizations, terminal DAG/weight/code instantiation, final unconditional theorem, kernel-only axiom audit.
 
-## Reproduce from the repository root
+The CI run is a development check, not a final proof gate. A successful run does not discharge the open obligations. No use of sorry or new postulated axioms is intended; finite native evaluation remains explicitly tracked.
+
+## Reproduce
+
+Run from the repository root:
 ```sh
+node verify.js
 cd formalization
 lake update
 lake exe cache get
-lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge
+lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge FalsifaiC7.MixedProduct FalsifaiC7.WordCheck
+python3 generate_sidebooks.py
+lake build FalsifaiC7.GeneratedSides
 ```
 
-No website source, access credentials, internal logs, search algorithms or native falsIF.ai pipeline implementation is included. The separate architecture project may use the eventual theorem, toolchain/commit pins, axiom report and build evidence as its integration contract.
+This branch uses only public mathematical data, not the private falsIF.ai platform or internal history.

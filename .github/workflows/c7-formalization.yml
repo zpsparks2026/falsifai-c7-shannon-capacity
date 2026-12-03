@@ -16,7 +16,7 @@ jobs:
         run: node verify.js
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: formalization
@@ -32,5 +32,9 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-      - name: Compile arithmetic, factors and conditional terminal bridge
-        run: lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge
+      - name: Compile arithmetic, factors, terminal bridge and new soundness lemmas
+        run: lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge FalsifaiC7.MixedProduct FalsifaiC7.WordCheck
+      - name: Generate exact side-code obligations
+        run: python3 generate_sidebooks.py
+      - name: Prove side-book cardinalities and independence
+        run: lake build FalsifaiC7.GeneratedSides
