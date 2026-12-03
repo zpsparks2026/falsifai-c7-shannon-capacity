@@ -1,0 +1,11 @@
+name = "FalsifaiC7"
+version = "0.1.0"
+defaultTargets = ["FalsifaiC7"]
+[leanOptions]
+relaxedAutoImplicit = false
+[[require]]
+name = "ShannonBounds"
+git = "https://github.com/spectra-research/shannon-capacity-lean.git"
+rev = "aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65"
+[[lean_lib]]
+name = "FalsifaiC7"
