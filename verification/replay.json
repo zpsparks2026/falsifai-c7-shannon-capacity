@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "scope": "Exact finite mathematical function replay in a JavaScript runtime, not independent human review or a clean-checkout Node CLI execution.",
+  "upstream": "49bbfc1cb79f2ab570b1b6644fefd1facd610851",
+  "pins": {
+    "data/bpz_seed.json": "fc10630c2b33803fbac4987fb3d195cfa0c7af308e1cc46a66a0f39e74fdc5e8",
+    "data/rules.json": "074adea9b28907e5a14cb40a1f7f34509e6c0a99d103ad915cd8c6044e479e80",
+    "data/exchanges.txt": "6c51c1bb85045e7afb575f1d570ea9e13ac52211375a646f854b645b3c9be131",
+    "data/rectangles.json.gz": "3ce42a57757da666b9ed07b705b023d28907be6bf02f97636f247e7f3092055c",
+    "data/side_codes.json.gz": "f2ea7024449d3ead04400230b39c5fbca54c667844a1a52c4d360a3e3e392db1",
+    "data/claim.json": "7d3d4a30d56e071bd94c92d88be528515a4880f48fcc04b4ade5827e719ef2bb"
+  },
+  "foundation": {
+    "seedSizes": {
+      "B": 359,
+      "N": 322,
+      "A": 19,
+      "D": 26,
+      "O": 8,
+      "H": 8,
+      "V": 8
+    },
+    "privatePairs": 8,
+    "baseRuleAndTerminalChecks": 1887,
+    "tenCore": 134753,
+    "removed": 272,
+    "inserted": 272,
+    "tenExchangeFiberChecks": 504225,
+    "tenSide": [
+      134753,
+      27512
+    ],
+    "scope": "Independent finite replay of pinned base, S2a/S3b/K4a rule obligations, and unchanged exchanged ten-dimensional side; published general composition lemmas not formally proved."
+  },
+  "side": {
+    "pointPairs": 429558,
+    "sidePairs": 110168669,
+    "report": {
+      "3": {
+        "rows": 21,
+        "pairs": 210,
+        "J": "49496015",
+        "Q": "12846471"
+      },
+      "4": {
+        "rows": 59,
+        "pairs": 1711,
+        "J": "18185380033",
+        "Q": "5420294360"
+      },
+      "5": {
+        "rows": 166,
+        "pairs": 13695,
+        "J": "6682859200815",
+        "Q": "2170153713231"
+      },
+      "6": {
+        "rows": 493,
+        "pairs": 121278,
+        "J": "2456189457170401",
+        "Q": "842130188667304"
+      },
+      "7": {
+        "rows": 1383,
+        "pairs": 955653,
+        "J": "902811977422685903",
+        "Q": "320084327853252039"
+      },
+      "8": {
+        "rows": 4104,
+        "pairs": 8419356,
+        "J": "331856013687169784897",
+        "Q": "119958746068547995552"
+      },
+      "9": {
+        "rows": 14189,
+        "pairs": 100656766,
+        "J": "121990575700318209708015",
+        "Q": "44484509805051759687207"
+      }
+    }
+  },
+  "outer": {
+    "dimension": 700,
+    "M": "139378634277204277535049370701991748901116919913215448049392524210263748133336777762798337603789785471416863666113792883695494527869663795488114774065833470610571681687297779984076173855333132924808218813401171987852273877509461747948237758270688213117533297991579716601634473827674148235416661201531952677962373180634886269469455473645030682122639219240887361",
+    "root": "3.258840743626256307481363428131",
+    "rectangles": 22001,
+    "parents": 2401,
+    "allPairs": 242011000,
+    "tailChecks": 379320,
+    "prefixPairs": 241631680,
+    "unresolved": 4571,
+    "terminalLabels": 22001,
+    "scope": "Read-only exact outer cardinality, block dimensions, label expansion and pair-coverage replay using published composition lemmas."
+  },
+  "comparison": {
+    "baseline": "139378525928406168004784395332304259694438466392961256063273883576658394231055098315297790435505471832192329614085277745467826589081816247669845670125913734503590240006707516721749614285423336433246532074595820776330470751344530644688480938630141062323446353003200241929602920312300523032955833438800970207390919420695449540530748023764927638346662270944410689",
+    "strictlyGreater": true,
+    "delta": "108348798109530264975369687489206678453520254191986118640633605353902281679447500547168284313639224534052028515138227667938787847547818269103939919736106981441680590263262326559569909796491561686738805351211521803126164931103259756819640547150794086944988379474672031553515373625202460827762730982470571453759939436728938707449880103043775976948296476672"
+  },
+  "negativeControls": [
+    "wrong cardinality",
+    "wrong root",
+    "wrong dimension"
+  ]
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this construction, please cite this contribution and the upstream works in ATTRIBUTION.md."
+title: "An improved 700-coordinate construction for the Shannon capacity of C7"
+authors:
+  - family-names: Sparks
+    given-names: Zach
+    affiliation: falsIF.ai
+type: software
+date-released: 2026-12-03

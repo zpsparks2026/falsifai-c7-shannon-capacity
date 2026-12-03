@@ -1,0 +1,32 @@
+// Read-only mathematical verification, adapted from LVfa's MIT-licensed verifier; see attribution and original notice.
+'use strict';
+const fs=require('node:fs'),zlib=require('node:zlib'),path=require('node:path');
+function verifyOuter(inc,c,rules){
+const A="BNADOHV",ck=(v,m)=>{if(!v)throw Error(m)},rel=new Set("BO BH BV NA ND NO NH NV AD AH DV".split(" ").flatMap(x=>[x,x[1]+x[0]])),flip=a=>({A:"D",D:"A",H:"V",V:"H"}[a]??a),weights=(rule,fs)=>Object.fromEntries([...A].map(a=>[a,rule[a].reduce((s,w)=>s+[...w].reduce((p,l,j)=>p*fs[j][l],1n),0n)])),side=Object.fromEntries(Object.entries(inc.sideCounts).map(([k,v])=>[k,v.map(BigInt)])),seed=Object.fromEntries([...A].map((a,i)=>[a,BigInt([359,322,19,26,8,8,8][i])])),nodes=[],idx=[],map=new Map();
+for(const r of c.nodes){let [op,...args]=r,k={b:0,f:1,p:2,h:3}[op],key=[op,...args.slice(0,k).map(i=>idx[i]),...args.slice(k)],ks=JSON.stringify(key);if(map.has(ks)){idx.push(map.get(ks));continue}let [_,l,rgt,src,h,v]=key,g;if(op==="b")g={key,frame:"base",width:5,ordinary:true,s:seed};else if(op==="f"){let a=nodes[l];g={key,frame:a.frame.startsWith("f:")?a.frame.slice(2):"f:"+a.frame,width:a.width,ordinary:a.ordinary,s:Object.fromEntries([...A].map(x=>[x,a.s[flip(x)]]))}}else{let a=nodes[l],b=nodes[rgt],s=weights(rules.S2a,[a.s,b.s]);if(op==="h"){let x=nodes[src];ck(x.width===a.width&&x.frame===a.frame,"frame");function sp(m){if(m==="own"){let f=a.s.A+a.s.D;return[a.s.N+f,f]}ck(a.ordinary,"ordinary");return side[a.width/5]}let [jh,qh]=sp(h),[jv,qv]=sp(v);s.N=x.s.N*b.s.N+qh*b.s.D+qv*b.s.A;s.A=x.s.A*b.s.N+(jh-qh)*b.s.D;s.D=x.s.D*b.s.N+(jv-qv)*b.s.A}ck(Object.values(s).every(v=>v>=0n),"negative");g={key,frame:"p:"+l+","+rgt,width:a.width+b.width,ordinary:op==="p"&&a.ordinary&&b.ordinary,s}}map.set(ks,nodes.length);idx.push(nodes.length);nodes.push(g)}
+const memo=new Map();function ns(i,a,j,b){let key=[i,a,j,b].join(",");if(memo.has(key))return memo.get(key);let v=calc(i,a,j,b);memo.set(key,v);return v}function calc(i,a,j,b){if(!rel.has(a+b))return false;if(i===j)return true;let u=nodes[i],v=nodes[j];if(u.width!==v.width||u.frame!==v.frame)return false;if("BOHV".includes(a)||"BOHV".includes(b))return true;let p=u.key,q=v.key;if(p[0]==="f"&&q[0]==="f")return ns(p[1],flip(a),q[1],flip(b));if(!"ph".includes(p[0])||!"ph".includes(q[0])||p[1]!==q[1]||p[2]!==q[2])return false;let [x,h,v1]=p[0]==="h"?p.slice(3):[p[1],"own","own"],[y,h2,v2]=q[0]==="h"?q.slice(3):[q[1],"own","own"];if([a,b].sort().join("")==="AN"&&h!==h2)return false;if([a,b].sort().join("")==="DN"&&v1!==v2)return false;return ns(x,a,y,b)}
+const reps=c.representations.map(r=>{let ids=r.map(i=>idx[i]),gs=ids.map(i=>nodes[i]);return{ids,width:gs.reduce((s,g)=>s+g.width,0),s:ids.length===1?gs[0].s:weights(rules.S3b,gs.map(g=>g.s))}});
+const tokens=c.tokens.map(t=>t.slice()),ports=tokens.map(([i,a])=>({...reps[i],a,w:reps[i].s[a]})),sep=ports.map(u=>ports.map(v=>u.ids.join(",")===v.ids.join(",")?rel.has(u.a+v.a):u.ids.length===1&&v.ids.length===1&&ns(u.ids[0],u.a,v.ids[0],v.a)));ck(sep.every((r,i)=>r.every((v,j)=>v===sep[j][i])),"asym");
+const wt=t=>t.reduce((w,i)=>w*ports[i].w,1n),separate=(a,b)=>a.some((x,j)=>sep[x][b[j]]),parents=c.parents.map(p=>({pre:p.slice(0,7),t:c.templates[p[7]].map(j=>c.tail_triples[j].slice()),neigh:[],w:wt(p.slice(0,7))}));let mass=0n,rc=0,unresolved=0,checks=0;
+for(let i=0;i<parents.length;i++){let a=parents[i];mass+=a.w*a.t.reduce((s,t)=>s+wt(t),0n);rc+=a.t.length;for(let j=0;j<a.t.length;j++)for(let k=0;k<j;k++){checks++;ck(separate(a.t[j],a.t[k]),"same conflict")}for(let j=0;j<i;j++){let b=parents[j];if(!separate(a.pre,b.pre)){a.neigh.push(j);b.neigh.push(i);unresolved++;for(let x of a.t)for(let y of b.t){checks++;ck(separate(x,y),"cross conflict")}}}}
+ck(mass===BigInt(inc.M)&&rc===22001&&unresolved===4571&&checks===379320,"baseline");
+const WIDTHS=[40,80,55,40,80,55,175,40,80,55];
+ck(WIDTHS.reduce((s,x)=>s+x,0)===700&&inc.dimension===700,"dimension");
+const valid=(i,n)=>Number.isInteger(i)&&i>=0&&i<n;
+for(let i=0;i<c.nodes.length;i++){let [op,...args]=c.nodes[i],arity={b:0,f:1,p:2,h:3}[op];ck(arity!==undefined&&args.length===arity+(op==="h"?2:0)&&args.slice(0,arity).every(v=>valid(v,i)),"instruction");if(op==="h")ck(args.slice(arity).every(v=>v==="own"||v==="flat"),"side mode")}
+for(let r of c.representations){ck((r.length===1||r.length===3)&&r.every(i=>valid(i,c.nodes.length)),"representation");if(r.length===3)ck(r.map(i=>nodes[idx[i]].width).join()==="40,80,55","S3b alignment")}
+for(let i=0;i<c.tokens.length;i++){let [r,a]=c.tokens[i];ck(valid(r,reps.length)&&A.includes(a)&&a.length===1&&ports[i].w>0n,"token")}
+for(let t of c.tail_triples)ck(t.length===3&&t.every((v,j)=>valid(v,ports.length)&&ports[v].width===WIDTHS[7+j]),"tail width");
+for(let t of c.templates)ck(t.length>0&&new Set(t).size===t.length&&t.every(i=>valid(i,c.tail_triples.length)),"template");
+const expected=new Set(),actual=new Set();
+for(let w of rules.K4a)for(let x of rules.S3b[w[0]])for(let y of rules.S3b[w[1]])for(let z of rules.S3b[w[3]]){let s=x+y+w[2]+z;ck(!expected.has(s),"duplicate expected label");expected.add(s)}
+for(let p of c.parents){ck(p.length===8&&p.slice(0,7).every((v,j)=>valid(v,ports.length)&&ports[v].width===WIDTHS[j])&&valid(p[7],c.templates.length),"parent width");for(let t of c.templates[p[7]]){let word=p.slice(0,7).concat(c.tail_triples[t]).map(i=>ports[i].a).join("");ck(!actual.has(word)&&expected.has(word),"terminal label origin");actual.add(word)}}
+ck(actual.size===expected.size&&actual.size===rc,"terminal coverage");
+for(let k=2;k<=9;k++){ck(side[k].length===2&&side[k][0]>=side[k][1]&&side[k][1]>=0n,"side count bounds")}
+const root=BigInt(inc.root.replace(".","")),scale=10n**21000n;
+ck(root**700n<mass*scale&&mass*scale<(root+1n)**700n,"strict root enclosure");
+return {dimension:700,M:mass.toString(),root:inc.root,rectangles:rc,parents:parents.length,allPairs:rc*(rc-1)/2,tailChecks:checks,prefixPairs:rc*(rc-1)/2-checks,unresolved,terminalLabels:actual.size,scope:"Read-only exact outer cardinality, block dimensions, label expansion and pair-coverage replay using published composition lemmas."}
+}
+
+const b=process.argv[2],load=p=>JSON.parse(p.endsWith('.gz')?zlib.gunzipSync(fs.readFileSync(path.join(b,'data',p))):fs.readFileSync(path.join(b,'data',p),'utf8'));
+console.log(JSON.stringify(verifyOuter(JSON.parse(fs.readFileSync(process.argv[3],'utf8')),load('rectangles.json.gz'),load('rules.json')),null,2));
