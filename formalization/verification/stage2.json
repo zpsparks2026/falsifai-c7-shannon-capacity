@@ -1,0 +1,45 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "stage": 2,
+  "commit": "339a387fcd874c0cc822cbecfba1de050556702f",
+  "run_id": 47207908976,
+  "overall": "failure",
+  "standalone": {
+    "job_id": 144617109816,
+    "conclusion": "success"
+  },
+  "lean": {
+    "job_id": 144617110103,
+    "conclusion": "failure",
+    "built": [
+      "FalsifaiC7.Endpoint",
+      "FalsifaiC7.TerminalBridge",
+      "FalsifaiC7.Factors"
+    ],
+    "errors": [
+      {
+        "module": "WordCheck",
+        "lines": [
+          42,
+          44,
+          56
+        ],
+        "error": "Unknown constant Bool.and_eq_true.mp"
+      },
+      {
+        "module": "MixedProduct",
+        "lines": [
+          86
+        ],
+        "error": "Unknown constant Bool.or_eq_true.mp; consequent rcases failed"
+      }
+    ],
+    "sideBooks": "skipped"
+  },
+  "repair": {
+    "method": "Rewrite Boolean equations with simp only instead of treating equality lemmas as iff eliminators.",
+    "mathematicalStatementsChanged": false,
+    "axiomsAdded": false,
+    "buildStatus": "pending"
+  }
+}

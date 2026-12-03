@@ -83,7 +83,8 @@ theorem pieceSeparated (L : Realisation (Fin 14) leftSep G)
     Sep (strongProd G H) (piece L R p) (piece L R q) := by
   apply rectSeparated
   change (leftSep p.1 q.1 || Letter.sep p.2 q.2) = true at h
-  rcases Bool.or_eq_true.mp h with hl | hr
+  simp only [Bool.or_eq_true] at h
+  rcases h with hl | hr
   · exact Or.inl (L.hsep _ _ hl)
   · exact Or.inr (R.hsep _ _ hr)
 

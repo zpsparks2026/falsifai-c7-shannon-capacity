@@ -39,9 +39,13 @@ theorem pairCheck_sound {T : Type*} {rel : T → T → Bool} {xs : List T}
     rcases List.mem_cons.mp hx with rfl | hx
     · rcases List.mem_cons.mp hy with rfl | hy
       · exact absurd rfl hne
-      · exact (Bool.and_eq_true.mp (List.all_eq_true.mp h.1 y hy)).1
+      · have hh := List.all_eq_true.mp h.1 y hy
+        simp only [Bool.and_eq_true] at hh
+        exact hh.1
     · rcases List.mem_cons.mp hy with rfl | hy
-      · exact (Bool.and_eq_true.mp (List.all_eq_true.mp h.1 x hx)).2
+      · have hh := List.all_eq_true.mp h.1 x hx
+        simp only [Bool.and_eq_true] at hh
+        exact hh.2
       · exact ih h.2 x hx y hy hne
 
 theorem pairCheck_nodup {T : Type*} {rel : T → T → Bool}
@@ -53,9 +57,11 @@ theorem pairCheck_nodup {T : Type*} {rel : T → T → Bool}
     simp only [pairCheck, Bool.and_eq_true] at h
     refine List.nodup_cons.mpr ⟨?_, ih h.2⟩
     intro ha
-    have hh := (Bool.and_eq_true.mp (List.all_eq_true.mp h.1 a ha)).1
-    rw [hirr] at hh
-    exact Bool.false_ne_true hh
+    have hh := List.all_eq_true.mp h.1 a ha
+    simp only [Bool.and_eq_true] at hh
+    have ha' := hh.1
+    rw [hirr] at ha'
+    exact Bool.false_ne_true ha'
 
 /-- No quadratic deduplication of a concrete code: the checker itself proves
     nodup, and the BPZ Code is constructed directly from the multiset. -/

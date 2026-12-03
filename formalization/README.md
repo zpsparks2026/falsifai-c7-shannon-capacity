@@ -8,12 +8,14 @@ BPZ foundation: Buys, Polak and Zuiddam, https://github.com/spectra-research/sha
 
 GitHub Actions run 47203739398, commit 496b5fcfc8a8e7855e17cd59fdeffc0687ada413: standalone replay passed, and the initial three Lean modules compiled successfully (2051 build jobs). The root arithmetic and conditional capacity bridge use only standard Lean axioms. The factor realisation retains native_decide dependencies. See verification/stage1.json for observed results. These are not an unconditional proof of the 700-coordinate capacity bound.
 
-## Stage 2 — submitted to compiler, not yet verified
+## Stage 2 — compiler repair pending verification
 
 - MixedProduct: the actual heterogeneous fibre table, a generic product rectangle separation/independence proof, a 22-edge left separation contract, exact count theorem, and cross-realisation interface. Actual physical realisations of this contract are still to be proved.
 - WordCheck: a sound Boolean pair checker producing a BPZ Code, including a proof of nodup without quadratic deduplication.
 - generate_sidebooks.py: derive the seven edited side-code lists verbatim from the public certificate, produce seven Lean Code and cardinality/independence obligations. These do not yet prove the transformed physical parity-avoidance counts Q.
 - Open: the unchanged ten-coordinate exchanges, parity soundness, concrete recursive compatible-frame realizations, terminal DAG/weight/code instantiation, final unconditional theorem, kernel-only axiom audit.
+
+Run 47207908976: the standalone replay passed and the existing endpoint, terminal bridge and factor modules built; the new WordCheck and MixedProduct modules failed at Boolean lemma API references (`Bool.and_eq_true.mp`, `Bool.or_eq_true.mp`). Their hypotheses and conclusions are unchanged in the repair, which uses the Boolean rewrite lemmas through `simp only`. The repaired modules now build first, so future compiler errors are detected before the expensive factor checks. The seven generated side-book obligations were skipped in the failed run. See verification/stage2.json for the observed failure. A new successful compiler run is required.
 
 The CI run is a development check, not a final proof gate. A successful run does not discharge the open obligations. No use of sorry or new postulated axioms is intended; finite native evaluation remains explicitly tracked.
 
