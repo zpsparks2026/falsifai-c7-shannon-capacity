@@ -1,0 +1,44 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "stage": 5,
+  "commit": "3235cfdef0bcf47ecb786b5b5ca59487a6565e8f",
+  "run_id": 47248856669,
+  "overall": "failure",
+  "standalone": {
+    "job_id": 144759043069,
+    "conclusion": "success"
+  },
+  "lean": {
+    "job_id": 144759042547,
+    "conclusion": "failure",
+    "built": [
+      "FalsifaiC7.WordCheck",
+      "FalsifaiC7.MixedProduct"
+    ],
+    "errors": [
+      {
+        "line": 28,
+        "claim": "mask_bit",
+        "error": "unsolved zero-bit goal decide ((p a).toNat % 2 = 1) = p a"
+      },
+      {
+        "line": 100,
+        "claim": "separatedAt",
+        "error": "Unknown identifier of_beq_eq_true"
+      },
+      {
+        "line": 114,
+        "claim": "vectorNodup",
+        "error": "Application type mismatch for congrArg Fin.val eq"
+      }
+    ],
+    "sideBooks": "not executed"
+  },
+  "repair": {
+    "method": "Boolean cases; verified Lean v4.32.2 Nat.beq_eq_true_eq; explicitly typed index equality transport",
+    "checkerComputationChanged": false,
+    "mathematicalStatementsChanged": false,
+    "axiomsAdded": false,
+    "buildStatus": "pending"
+  }
+}

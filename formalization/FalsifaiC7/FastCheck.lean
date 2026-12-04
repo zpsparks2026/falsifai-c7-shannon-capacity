@@ -25,7 +25,7 @@ theorem mask_bit {T : Type*} (p : T → Bool) (xs : List T)
   | nil => simp at hi
   | cons a rest ih =>
     cases i with
-    | zero => simp [mask, Nat.testBit_bool_toNat]
+    | zero => cases hp : p a <;> simp [mask, hp]
     | succ i =>
       have hlt : i < rest.length := by simpa using hi
       have hb := ih i hlt
@@ -97,7 +97,7 @@ theorem separatedAt {n k m : Nat} (sep : Fin n → Fin n → Bool)
   unfold fastCheck at h
   have hh := List.all_eq_true.mp h i (List.mem_finRange i)
   have hs : rowMask m (columns sep rows) rows[i.val] = 2 ^ i.val :=
-    of_beq_eq_true hh
+    by simpa only [Nat.beq_eq_true_eq] using hh
   rw [hs, Nat.testBit_two_pow] at hb
   exact hne (Fin.ext (of_decide_eq_true hb))
 
@@ -106,12 +106,14 @@ theorem vectorNodup {n k m : Nat} (sep : Fin n → Fin n → Bool)
     (h : fastCheck sep rows = true) : rows.toList.Nodup := by
   apply List.nodup_iff_injective_getElem.mpr
   intro i j he
-  apply Fin.ext
   by_contra hneq
   have hi : i.val < m := by simpa using i.isLt
   have hj : j.val < m := by simpa using j.isLt
-  have hne : (⟨i.val, hi⟩ : Fin m) ≠ ⟨j.val, hj⟩ :=
-    fun eq => hneq (congrArg Fin.val eq)
+  have hne : (⟨i.val, hi⟩ : Fin m) ≠ ⟨j.val, hj⟩ := by
+    intro eq
+    apply hneq
+    apply Fin.ext
+    exact congrArg (fun t : Fin m => t.val) eq
   obtain ⟨c, hc⟩ := separatedAt sep rows h ⟨i.val, hi⟩ ⟨j.val, hj⟩ hne
   have he' : rows[i.val]'hi = rows[j.val]'hj := by simpa using he
   change sep ((rows[i.val]'hi) c) ((rows[j.val]'hj) c) = true at hc
