@@ -68,13 +68,18 @@ def RangeOK {n k m : Nat} (sep : Fin n → Fin n → Bool)
     (∀ c : Fin k, labels[c.val][(rows[i.val] c).val].testBit i.val = true) ∧
     rowMask m (columnsFromLabels sep labels) rows[i.val] = 2 ^ i.val
 
+/-- Put the dependent vector lookup inside a function on Fin m.
+    Equality transport then uses congrArg on a well-typed function,
+    rather than rewriting a dependent getElem proof in place. -/
+def checkAt {n k m : Nat} (rows : Vector (Fin k → Fin n) m)
+    (labels cs : Vector (Vector Nat n) k) (i : Fin m) : Bool :=
+  coverCheck rows labels i && (rowMask m cs rows[i.val] == 2 ^ i.val)
+
 def checkRange {n k m : Nat} (sep : Fin n → Fin n → Bool)
     (rows : Vector (Fin k → Fin n) m) (labels : Vector (Vector Nat n) k)
     (lo len : Nat) (h : lo + len ≤ m) : Bool :=
   let cs := columnsFromLabels sep labels
-  (List.finRange len).all (fun t =>
-    let i := indexAt lo h t
-    coverCheck rows labels i && (rowMask m cs rows[i.val] == 2 ^ i.val))
+  (List.finRange len).all (fun t => checkAt rows labels cs (indexAt lo h t))
 
 theorem checkRange_sound {n k m : Nat} (sep : Fin n → Fin n → Bool)
     (rows : Vector (Fin k → Fin n) m) (labels : Vector (Vector Nat n) k)
@@ -89,14 +94,14 @@ theorem checkRange_sound {n k m : Nat} (sep : Fin n → Fin n → Bool)
     omega
   unfold checkRange at h
   have hh := List.all_eq_true.mp h t (List.mem_finRange t)
-  change (coverCheck rows labels (indexAt lo hbound t) &&
-    (rowMask m (columnsFromLabels sep labels) rows[(indexAt lo hbound t).val] ==
-      2 ^ (indexAt lo hbound t).val)) = true at hh
-  rw [he] at hh
-  simp only [Bool.and_eq_true, Nat.beq_eq_true_eq] at hh
-  refine ⟨?_, hh.2⟩
+  change checkAt rows labels (columnsFromLabels sep labels) (indexAt lo hbound t) = true at hh
+  have ht : checkAt rows labels (columnsFromLabels sep labels) i = true :=
+    (congrArg (checkAt rows labels (columnsFromLabels sep labels)) he).symm.trans hh
+  unfold checkAt at ht
+  simp only [Bool.and_eq_true, Nat.beq_eq_true_eq] at ht
+  refine ⟨?_, ht.2⟩
   intro c
-  exact List.all_eq_true.mp hh.1 c (List.mem_finRange c)
+  exact List.all_eq_true.mp ht.1 c (List.mem_finRange c)
 
 /-- Adjacent half-open intervals compose, without an unchecked gap. -/
 theorem joinRanges {n k m lo mid hi : Nat} (sep : Fin n → Fin n → Bool)

@@ -16,7 +16,7 @@ jobs:
         run: node verify.js
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: formalization
@@ -42,11 +42,13 @@ jobs:
           restore-keys: |
             c7-batches-${{ runner.os }}-${{ github.sha }}-
       - name: Compile soundness and complete-coverage theorem
-        run: lake build FalsifaiC7.BatchCheck FalsifaiC7.MixedProduct
+        run: lake build FalsifaiC7.BatchCheck FalsifaiC7.MixedProduct FalsifaiC7.Parity
       - name: Compile arithmetic, factors and terminal bridge
-        run: lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge
+        run: lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge FalsifaiC7.FactorMasks
       - name: Generate bounded exact side-code obligations
-        run: python3 generate_sidebooks.py
+        run: |
+          python3 generate_sidebooks.py
+          python3 generate_parity.py
       - name: Preserve successful proof checkpoint foundation
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -183,6 +185,17 @@ jobs:
       - name: Prove all seven side-book cardinalities and independence
         timeout-minutes: 30
         run: lake build FalsifaiC7.GeneratedSides
+      - name: Recheck integrated parity arithmetic and every compiled side-book theorem
+        timeout-minutes: 40
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7 FalsifaiC7.GeneratedParity FalsifaiC7.GeneratedSides 2>&1 | tee /tmp/c7-proof-audit.log
+          if grep -q 'sorryAx' /tmp/c7-proof-audit.log; then
+            echo "::error::An axiom report contains sorryAx."
+            exit 1
+          fi
+          echo "Integrated development checks passed; finite native_decide axioms remain."
+          echo "No unconditional C7 theorem or registry-grade proof is asserted."
       - name: Preserve successful proof checkpoint complete
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:

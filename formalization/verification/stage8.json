@@ -1,0 +1,44 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "stage": 8,
+  "previous": {
+    "id": 47392030683,
+    "head": "bf30988e95134a9bff3af3e02b54f8154097b9e6",
+    "conclusion": "failure",
+    "standalone": "success",
+    "leanJob": 145247643299,
+    "error": {
+      "file": "formalization/FalsifaiC7/BatchCheck.lean",
+      "line": 95,
+      "message": "Tactic rewrite failed: motive is not type correct (dependent vector getElem index proof)",
+      "failedTheorem": "checkRange_sound",
+      "diagnosticSorryAx": true
+    },
+    "allConcreteBatches": "skipped",
+    "otherSoundnessTheorems": "no elaboration errors reported; whole module did not build"
+  },
+  "repair": {
+    "method": "Extract checkAt as a function on Fin m; use congrArg and equality transitivity, avoiding dependent rewrite. Checker algorithm, hypotheses, and theorem conclusions unchanged.",
+    "integratedParityParent": "ef372c73494390b85927ea0ab02a4eb33766e1be",
+    "previousParityRun": 47260820636,
+    "transformedSidebookTheoremsAdded": true,
+    "allProofModulesBuiltInOneWorkflow": true,
+    "axiomLogRejectsSorryAx": true,
+    "overallJobLimitMinutes": 240,
+    "compilerStatus": "pending"
+  },
+  "publicationGate": {
+    "unconditionalC7Theorem": false,
+    "kernelOnlyAxiomAudit": false,
+    "independentHumanReview": false,
+    "nativeFalsifaiLeanIntegration": false
+  },
+  "remaining": [
+    "Observe repaired compiler result and all concrete batches; verify checkpoints",
+    "Connect physical parity row/union counts to actual neutral families",
+    "Ten-dimensional exchange proof",
+    "Concrete recursive compatible-frame realization and terminal DAG",
+    "Unconditional capacity theorem and native evaluation trust elimination"
+  ],
+  "certificateChanged": false
+}

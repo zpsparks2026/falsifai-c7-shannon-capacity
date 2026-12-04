@@ -111,8 +111,9 @@ for k in range(3, 10):
     (out / f'Side{k}Separation.lean').write_text('\n'.join(sep) + '\n')
     weight = header + [
         f'import {ns}Separation',
+        'import FalsifaiC7.FactorMasks',
         f'namespace {ns}',
-        'open ShannonBounds FalsifaiC7.Factors',
+        'open ShannonBounds FalsifaiC7.Factors FalsifaiC7.FactorMasks',
         'open scoped BigOperators',
     ] + options + [
         f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by native_decide',
@@ -122,8 +123,16 @@ for k in range(3, 10):
         'theorem physicalIndependence :',
         f'    (SimpleGraph.strongPower ShannonBounds.BaseC7.G5 {k}).IsIndepSet ↑(codeSet realisation code) :=',
         '  isIndepSet_codeSet realisation code',
+        f'theorem transformedPhysicalSize : (codeSet transformedRealisation code).card = {j} := by',
+        '  rw [card_codeSet]',
+        '  simpa only [Realisation.w, transformedRealisation, transformedSize] using weightSum',
+        'theorem transformedPhysicalIndependence :',
+        f'    (SimpleGraph.strongPower ShannonBounds.BaseC7.G5 {k}).IsIndepSet ↑(codeSet transformedRealisation code) :=',
+        '  isIndepSet_codeSet transformedRealisation code',
         '#print axioms physicalSize',
         '#print axioms physicalIndependence',
+        '#print axioms transformedPhysicalSize',
+        '#print axioms transformedPhysicalIndependence',
         f'end {ns}',
     ]
     (out / f'Side{k}.lean').write_text('\n'.join(weight) + '\n')

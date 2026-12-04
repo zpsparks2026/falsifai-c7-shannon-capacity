@@ -5,3 +5,5 @@ import FalsifaiC7.MixedProduct
 import FalsifaiC7.WordCheck
 import FalsifaiC7.FastCheck
 import FalsifaiC7.BatchCheck
+import FalsifaiC7.Parity
+import FalsifaiC7.FactorMasks

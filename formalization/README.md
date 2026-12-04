@@ -29,6 +29,8 @@ Separate parity run 47260820636 passed on commit ef372c73494390b85927ea0ab02a4eb
 
 Run 47339139215: standalone replay and prior formal modules passed. Side9Data built in 11 seconds; Side9Separation timed out after 40 minutes. No mathematical rejection was observed. Side8 and later stages were skipped. Stage 8 uses a new BatchCheck proof: each interval of at most 512 rows checks actual label inclusion and full-book conflict masks. Candidate label masks are untrusted hints; omission of an actual label bit fails coverage, and extra bits can only cause rejection. The theorem joins adjacent half-open intervals to cover [0,m) and derives pairwise separation, nodup and BPZ Code. Side8 has 9 batches; Side9 has 28. All 110,168,669 side-rectangle pair obligations remain intact. Successful groups save compiled checkpoints keyed to the exact source commit, allowing same-commit retries to reuse Lake build results. The external abstract algorithm agreed with exhaustive checks in 4096 cases, rejected 4088 missing-label cases and 4088 duplicate cases, and found no false acceptance in 24528 extra-bit tests. These are not Lean execution evidence. New compiler and concrete batch results are pending. See verification/stage7.json.
 
+Run 47392030683: exact standalone replay passed; BatchCheck failed at line 95 in checkRange_sound because rewriting the Fin index in a dependent vector lookup did not produce a well-typed motive. The other reported soundness lemmas elaborated, but the module as a whole failed; the failed theorem's diagnostic axiom report includes sorryAx. All concrete batches were skipped. This repair factors the per-index expression into checkAt and transports equality using congrArg, with no change to the computational test or coverage proposition. The already verified parity modules are integrated from the exact public parity commit ef372c73494390b85927ea0ab02a4eb33766e1be; the generated side books now also state independence and cardinality for the transformed physical code. The workflow checks every existing module, both arithmetic families and all side books in one run, rejects sorryAx in the final build audit, and retains commit-keyed checkpoints. Its overall limit is 240 minutes. New compilation and performance evidence are pending. See verification/stage8.json.
+
 The CI run is a development check, not a final proof gate. A successful run does not discharge the open obligations. No use of sorry or new postulated axioms is intended; finite native evaluation remains explicitly tracked.
 
 ## Reproduce
@@ -41,7 +43,8 @@ lake update
 lake exe cache get
 lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge FalsifaiC7.MixedProduct FalsifaiC7.WordCheck FalsifaiC7.FastCheck FalsifaiC7.BatchCheck
 python3 generate_sidebooks.py
-lake build FalsifaiC7.GeneratedSides
+python3 generate_parity.py
+lake build FalsifaiC7 FalsifaiC7.GeneratedSides FalsifaiC7.GeneratedParity
 ```
 
 This branch uses only public mathematical data, not the private falsIF.ai platform or internal history.
