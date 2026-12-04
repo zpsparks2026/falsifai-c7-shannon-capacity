@@ -1,0 +1,18 @@
+{
+  "schema": "c7-integration-geometry-repair-v1",
+  "failedRun": 47447756215,
+  "job": 145441442390,
+  "commit": "6806108edde92ac1d39fac40a906565dd63f3e07",
+  "errors": [
+    "nearCard: Finset.card_filter_add_card_filter_not has implicit finset argument",
+    "flipTwice: structure equality tactic did not unfold fields",
+    "mixedFrame: Fin cases left fixed-fibre equalities unsolved"
+  ],
+  "repair": [
+    "Supply named implicit argument s",
+    "Prove the exact needed pointwise double-flip identity instead of structure-record equality",
+    "Explicitly simplify the fourteen left fibre cases and bounds"
+  ],
+  "actualProofObligationsWeakened": false,
+  "compilerStatus": "pending"
+}

@@ -70,7 +70,7 @@ theorem farNear (S N : Finset V) (hs : G.IsIndepSet ↑S) :
 
 theorem nearCard (S N : Finset V) :
     (near (G := G) S N).card = S.card - (far G S N).card := by
-  have h := Finset.card_filter_add_card_filter_not S (fun x => hit G N x = true)
+  have h := Finset.card_filter_add_card_filter_not (s := S) (fun x => hit G N x = true)
   have he : S.filter (fun x => ¬ hit G N x = true) = far G S N := by
     ext x
     cases hh : hit G N x <;> simp [far,hh]
@@ -183,10 +183,7 @@ theorem flipFrame {L S : Seven G} (h : Frame L S) : Frame (flip L) (flip S) := b
   intro a ha
   exact h (flipLetter a) (by simpa only [flipFixed] using ha)
 
-theorem flipTwice (L : Seven G) : flip (flip L) = L := by
-  cases L
-  congr
-  funext a
+theorem flipTwicePoints (L : Seven G) (a : Letter) : (flip (flip L)).P a = L.P a := by
   cases a <;> rfl
 
 /-- The actual fourteen left families needed for the mixed product. -/
@@ -372,7 +369,7 @@ theorem mixedFrame (L S T : Seven G) (R : Seven H) (hs : Frame L S) (ht : Frame 
   intro p hp
   have h := fixedPieces a ha p hp
   rcases p with ⟨i,b⟩
-  fin_cases i <;> try omega <;> rfl
+  fin_cases i <;> simp [Mixed.piece,leftRealisation,leftSets] at h ⊢
 
 /-- Each mixed count is the exact disjoint-fibre sum, expressed using the
     verified physical side cardinalities and near/far partition. -/
