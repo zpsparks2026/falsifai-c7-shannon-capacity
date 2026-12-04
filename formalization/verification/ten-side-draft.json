@@ -1,0 +1,18 @@
+{
+  "schema": "c7-integration-sprint-v1",
+  "scope": "Physical ten-coordinate code, unchanged pinned exchange data",
+  "sourceBlob": "539e8a257e3bb5a2023aabde8826671778e9074d",
+  "externalExactReplay": {
+    "coreJ": 134753,
+    "coreQ": 27480,
+    "drop": 272,
+    "add": 272,
+    "dropQ": 120,
+    "addQ": 152,
+    "finalJ": 134753,
+    "finalQ": 27512,
+    "conflictingOriginalFibrePoints": 512
+  },
+  "formalization": "Source drafted; compiler result pending.",
+  "nativeExecution": false
+}

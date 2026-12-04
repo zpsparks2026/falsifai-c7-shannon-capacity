@@ -62,3 +62,25 @@ jobs:
           set -o pipefail
           lake build FalsifaiC7.GeneratedPhysical 2>&1 | tee /tmp/physical-parity.log
           if grep -q 'sorryAx' /tmp/physical-parity.log; then exit 1; fi
+  ten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies
+        run: |
+          lake update
+          lake exe cache get
+      - name: Verify actual ten-coordinate exchanges, cardinality and avoidance
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.TenSide 2>&1 | tee /tmp/ten.log
+          if grep -q 'sorryAx' /tmp/ten.log; then exit 1; fi
