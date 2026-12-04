@@ -1,0 +1,156 @@
+{
+  "schema": "c7-parity-development-v1",
+  "base": "152cb4ff0593e8e3b0a34257754fc67e52d367b8",
+  "scope": "Public mathematics only. Source draft; Lean compiler not yet observed.",
+  "externalChecks": {
+    "all21FactorListsMatchPublicData": true,
+    "neighborhoodComparisons": 426687,
+    "independentNeighborhoodAgreement": true,
+    "sigmaInverseChecks": 16807,
+    "maskCompositionSequences": 5461,
+    "profiles": [
+      [
+        0,
+        320,
+        39,
+        0
+      ],
+      [
+        0,
+        206,
+        0,
+        116
+      ],
+      [
+        0,
+        4,
+        0,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        26
+      ],
+      [
+        0,
+        2,
+        6,
+        0
+      ],
+      [
+        0,
+        2,
+        6,
+        0
+      ],
+      [
+        0,
+        2,
+        6,
+        0
+      ],
+      [
+        0,
+        206,
+        2,
+        114
+      ],
+      [
+        0,
+        205,
+        2,
+        116
+      ],
+      [
+        0,
+        206,
+        2,
+        115
+      ],
+      [
+        0,
+        206,
+        1,
+        115
+      ],
+      [
+        0,
+        206,
+        1,
+        115
+      ],
+      [
+        0,
+        206,
+        0,
+        117
+      ],
+      [
+        0,
+        4,
+        5,
+        10
+      ],
+      [
+        0,
+        2,
+        1,
+        23
+      ],
+      [
+        0,
+        2,
+        0,
+        24
+      ],
+      [
+        0,
+        1,
+        0,
+        25
+      ],
+      [
+        0,
+        4,
+        1,
+        14
+      ],
+      [
+        0,
+        4,
+        1,
+        14
+      ],
+      [
+        0,
+        1,
+        1,
+        24
+      ],
+      [
+        0,
+        4,
+        2,
+        13
+      ]
+    ]
+  },
+  "proofLayers": [
+    "product closed-neighborhood mask identity",
+    "disjoint-bucket cardinality convolution",
+    "even-avoidance cardinality",
+    "physical transformed factor geometry and histogram check",
+    "seven side-code Q arithmetic obligations"
+  ],
+  "remaining": [
+    "compile and verify these modules",
+    "connect profiles to concrete full row and side unions",
+    "show recursively composed ordinary neutral family equals even parity family",
+    "ten-coordinate exchange proof",
+    "instantiate mixed and terminal recursive construction",
+    "unconditional theorem and native-evaluation axiom elimination"
+  ],
+  "mainUnchanged": true
+}

@@ -1,0 +1,35 @@
+name: C7 parity-neighborhood proof development
+on:
+  push:
+    branches:
+      - formalization/c7-parity
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Compile geometric parity and count-convolution soundness
+        run: lake build FalsifaiC7.Parity
+      - name: Verify actual transformed factors and physical mask profiles
+        run: lake build FalsifaiC7.FactorMasks
+      - name: Generate side-code parity arithmetic
+        run: python3 generate_parity.py
+      - name: Check all seven exact Q totals
+        run: lake build FalsifaiC7.GeneratedParity
