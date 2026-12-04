@@ -36,17 +36,19 @@ theorem pairCheck_sound {T : Type*} {rel : T → T → Bool} {xs : List T}
   | cons a rest ih =>
     simp only [pairCheck, Bool.and_eq_true] at h
     intro x hx y hy hne
-    rcases List.mem_cons.mp hx with rfl | hx
-    · rcases List.mem_cons.mp hy with rfl | hy
-      · exact absurd rfl hne
-      · have hh := List.all_eq_true.mp h.1 y hy
+    rcases List.mem_cons.mp hx with hxa | hxrest
+    · rcases List.mem_cons.mp hy with hya | hyrest
+      · exact (hne (hxa.trans hya.symm)).elim
+      · rw [hxa]
+        have hh := List.all_eq_true.mp h.1 y hyrest
         simp only [Bool.and_eq_true] at hh
         exact hh.1
-    · rcases List.mem_cons.mp hy with rfl | hy
-      · have hh := List.all_eq_true.mp h.1 x hx
+    · rcases List.mem_cons.mp hy with hya | hyrest
+      · rw [hya]
+        have hh := List.all_eq_true.mp h.1 x hxrest
         simp only [Bool.and_eq_true] at hh
         exact hh.2
-      · exact ih h.2 x hx y hy hne
+      · exact ih h.2 x hxrest y hyrest hne
 
 theorem pairCheck_nodup {T : Type*} {rel : T → T → Bool}
     (hirr : ∀ x, rel x x = false) {xs : List T}

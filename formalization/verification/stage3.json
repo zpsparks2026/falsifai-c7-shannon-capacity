@@ -1,0 +1,37 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "stage": 3,
+  "commit": "df2ebe301f80415ff7346403f5e42831b665580d",
+  "run_id": 47225316743,
+  "overall": "failure",
+  "standalone": {
+    "job_id": 144677964794,
+    "conclusion": "success"
+  },
+  "lean": {
+    "job_id": 144677963863,
+    "conclusion": "failure",
+    "built": [
+      "FalsifaiC7.MixedProduct"
+    ],
+    "errors": [
+      {
+        "module": "WordCheck",
+        "line": 46,
+        "error": "Application type mismatch: hx belongs to y :: rest rather than rest",
+        "diagnosticAxioms": [
+          "propext",
+          "sorryAx",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "sideBooks": "skipped"
+  },
+  "repair": {
+    "method": "Explicitly retain the two tail-membership hypotheses and rewrite the goal with head equalities; avoid destructive rfl substitution.",
+    "mathematicalStatementsChanged": false,
+    "axiomsAdded": false,
+    "buildStatus": "pending"
+  }
+}
