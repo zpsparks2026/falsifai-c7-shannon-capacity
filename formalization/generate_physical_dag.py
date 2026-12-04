@@ -75,10 +75,10 @@ def emit_physical(spec, cert):
             j=n["s"]["N"]+q
             put(f"noncomputable def {name} : Side node{i} := ownSide node{i}",
                 f"theorem {name}_j : {name}.j = {j} := by",
-                f"  rw [{name},ownSide_j,nodeWeight{i},nodeWeight{i},nodeWeight{i}]",
+                f"  simp only [{name},ownSide_j,nodeWeight{i}]",
                 "  decide",
                 f"theorem {name}_q : {name}.q = {q} := by",
-                f"  rw [{name},ownSide_q,nodeWeight{i},nodeWeight{i}]",
+                f"  simp only [{name},ownSide_q,nodeWeight{i}]",
                 "  decide")
         else:
             assert mode=="flat" and n["ordinary"]
@@ -129,7 +129,7 @@ def emit_physical(spec, cert):
             put(f"noncomputable def node{i} : Block {width(i)} :=",
                 f"  mixedPower node{l} node{s} node{r} {fs} {hs} {vs}",
                 f"theorem nodeWeight{i} (a : Letter) : node{i}.w a = weights{i} a := by",
-                f"  rw [node{i},mixedPowerWeight,{hs}_j,{hs}_q,{vs}_j,{vs}_q]",
+                f"  simp only [node{i},mixedPowerWeight,{hs}_j,{hs}_q,{vs}_j,{vs}_q]",
                 f"  cases a <;> simp only [mixedWeights,nodeWeight{l},nodeWeight{s},nodeWeight{r}] <;> decide")
             if n["ordinary"]:
                 put(f"theorem ordinary{i} : Ordinary node{i} :=",
@@ -289,6 +289,7 @@ def emit_physical(spec, cert):
         "    Sep (strongPower G5 k) (atWidth k a) (atWidth k b) := by",
         "  rw [relationMatches] at h",
         "  have hm : (a,b) ∈ edgePairs := by simpa using h",
+        "  change (a,b) ∈ allEdges.map (fun e => (e.a,e.b)) at hm",
         "  obtain ⟨e,he,hpair⟩ := List.mem_map.mp hm",
         "  have ha : e.a = a := congrArg Prod.fst hpair",
         "  have hb : e.b = b := congrArg Prod.snd hpair",

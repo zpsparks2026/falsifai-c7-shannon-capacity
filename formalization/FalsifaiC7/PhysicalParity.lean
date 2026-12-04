@@ -288,7 +288,7 @@ theorem rowHist (k : Nat) (x : Fin (k+1) → Fin 21) (m : Mask) :
     profile (wordSet transformedRealisation x)
       (graphMask (strongPower G5 (k+1)) (paritySet evenBase oddBase (k+1) false)
         (paritySet evenBase oddBase (k+1) true)) m = (rowProfile k x).get m := by
-  induction k with
+  induction k generalizing m with
   | zero => exact oneHist x m
   | succ k ih =>
     let e := strongPower_add_iso G5 (k+1) 1

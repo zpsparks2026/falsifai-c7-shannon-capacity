@@ -223,14 +223,15 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Compile physical assembly and token transport
-        run: lake build FalsifaiC7.TokenTransport
       - name: Generate all frozen certificate proof obligations
         run: |
+          python3 -m py_compile generate_sidebooks.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
           python3 generate_sidebooks.py
           python3 generate_physical_parity.py
           python3 generate_recursive.py
           python3 generate_physical_dag.py
+      - name: Compile physical assembly and token transport
+        run: lake build FalsifaiC7.TokenTransport
       - name: Check actual recursive gadget realizations and positive token separations
         run: |
           set -o pipefail

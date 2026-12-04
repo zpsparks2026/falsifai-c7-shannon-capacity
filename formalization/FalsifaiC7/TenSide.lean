@@ -323,13 +323,6 @@ theorem rectFarCard (i : Fin 7) : (far G10 (rect i) evenPair).card =
   rw [graphProfileProduct,graphProfileProduct]
   simp [Counts.avoid,Counts.mul,Counts.ofProfile,tHist,Counts.get_ofProfile]
 
-theorem tHistSmall (i : Fin 7) :
-    (tHist (rectLabels i).1).mul (tHist (rectLabels i).2) =
-      (tExpected ⟨(rectLabels i).1.val,by fin_cases i <;> decide⟩).mul
-        (tExpected ⟨(rectLabels i).2.val,by fin_cases i <;> decide⟩) := by
-  fin_cases i <;> simp only [rectLabels,Matrix.cons_val_zero,Matrix.cons_val_succ] <;>
-    rw [tHistMatches,tHistMatches]
-
 theorem coreFarCard : (far G10 core evenPair).card = 27480 := by
   have hd : ∀ i ∈ (Finset.univ : Finset (Fin 7)), ∀ j ∈ (Finset.univ : Finset (Fin 7)), i ≠ j →
       Disjoint (far G10 (rect i) evenPair) (far G10 (rect j) evenPair) := by
@@ -347,8 +340,28 @@ theorem coreFarCard : (far G10 core evenPair).card = 27480 := by
   have hh : ∀ i : Fin 7, ((tHist (rectLabels i).1).mul (tHist (rectLabels i).2)).avoid =
       (![24960,12,12,12,12,1236,1236] : Fin 7 → Nat) i := by
     intro i
-    rw [tHistSmall]
-    fin_cases i <;> decide
+    fin_cases i
+    · change ((tHist 0).mul (tHist 0)).avoid = 24960
+      simp only [show tHist 0 = tExpected 0 from tHistMatches 0]
+      decide
+    · change ((tHist 5).mul (tHist 3)).avoid = 12
+      simp only [show tHist 5 = tExpected 5 from tHistMatches 5, show tHist 3 = tExpected 3 from tHistMatches 3]
+      decide
+    · change ((tHist 6).mul (tHist 2)).avoid = 12
+      simp only [show tHist 6 = tExpected 6 from tHistMatches 6, show tHist 2 = tExpected 2 from tHistMatches 2]
+      decide
+    · change ((tHist 3).mul (tHist 6)).avoid = 12
+      simp only [show tHist 3 = tExpected 3 from tHistMatches 3, show tHist 6 = tExpected 6 from tHistMatches 6]
+      decide
+    · change ((tHist 2).mul (tHist 5)).avoid = 12
+      simp only [show tHist 2 = tExpected 2 from tHistMatches 2, show tHist 5 = tExpected 5 from tHistMatches 5]
+      decide
+    · change ((tHist 4).mul (tHist 1)).avoid = 1236
+      simp only [show tHist 4 = tExpected 4 from tHistMatches 4, show tHist 1 = tExpected 1 from tHistMatches 1]
+      decide
+    · change ((tHist 1).mul (tHist 4)).avoid = 1236
+      simp only [show tHist 1 = tExpected 1 from tHistMatches 1, show tHist 4 = tExpected 4 from tHistMatches 4]
+      decide
   simp_rw [hh]
   decide
 

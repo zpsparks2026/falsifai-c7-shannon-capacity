@@ -261,7 +261,7 @@ def emit_terminal(spec):
         "    (hweights : ∀ i a, (R i).w a = alignedWeight i a) :",
         "    (3.258840743626256307481363428131 : ℝ) < shannonCapacity (cycleGraph 7) := by",
         "  apply FalsifaiC7.capacity_of_terminal sep R code",
-        "  simp_rw [hweights,exactWeight]",
+        "  simp only [hweights,exactWeight,Nat.le_refl]",
         "#print axioms exactWeight","#print axioms capacityFromPhysical",f"end {ns}",
     ]
     (out/"Final.lean").write_text("\n".join(lines)+"\n")
