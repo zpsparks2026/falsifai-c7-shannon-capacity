@@ -1,0 +1,63 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "stage": 6,
+  "scope": "Observed compiler logs, not unconditional certification",
+  "sideRun": {
+    "id": 47258398384,
+    "head": "152cb4ff0593e8e3b0a34257754fc67e52d367b8",
+    "conclusion": "cancelled",
+    "standalone": "success",
+    "leanJob": 144791450050,
+    "built": [
+      "WordCheck",
+      "FastCheck",
+      "MixedProduct",
+      "Endpoint",
+      "TerminalBridge",
+      "Factors"
+    ],
+    "fastCheckerAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "side9": {
+      "started": "2026-12-04T03:33:34.5978874Z",
+      "cancelled": "2026-12-04T04:50:27.5018428Z",
+      "completed": false,
+      "failedMathematicalCheckObserved": false,
+      "internalBottleneck": "not localized by monolithic module"
+    },
+    "side8": "skipped in this run",
+    "allSideBooks": "not completed"
+  },
+  "parityRun": {
+    "id": 47260820636,
+    "head": "ef372c73494390b85927ea0ab02a4eb33766e1be",
+    "conclusion": "success",
+    "leanJob": 144799539689,
+    "built": [
+      "Parity",
+      "Factors",
+      "FactorMasks",
+      "GeneratedParity.Side3",
+      "GeneratedParity.Side4",
+      "GeneratedParity.Side5",
+      "GeneratedParity.Side6",
+      "GeneratedParity.Side7",
+      "GeneratedParity.Side8",
+      "GeneratedParity.Side9",
+      "GeneratedParity"
+    ],
+    "geometricProductLemmasStandardAxiomsOnly": true,
+    "physicalHistogramsAndQArithmeticNativeEvaluation": true,
+    "fullPhysicalRowUnionAndOrdinaryNeutralFamilyIntegration": "open"
+  },
+  "repair": {
+    "method": "Use chunked opaque array and explicit vector length verified by Lean; separate data, separation and cardinality into modules; log each stage with bounded time limits.",
+    "checkerChanged": false,
+    "certificateChanged": false,
+    "proofObligationsWeakened": false,
+    "compilerStatus": "pending"
+  }
+}

@@ -16,7 +16,7 @@ jobs:
         run: node verify.js
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: formalization
@@ -38,7 +38,17 @@ jobs:
         run: lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge
       - name: Generate exact side-code obligations
         run: python3 generate_sidebooks.py
-      - name: Prove largest side-book first with the exact bitset checker
+      - name: Side9 data and explicit length
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.Generated.Side9Data
+      - name: Side9 exact separation and Code construction
+        timeout-minutes: 40
+        run: lake build FalsifaiC7.Generated.Side9Separation
+      - name: Side9 exact cardinality and independence
+        timeout-minutes: 30
         run: lake build FalsifaiC7.Generated.Side9
+      - name: Side8 exact separation and cardinality
+        timeout-minutes: 30
+        run: lake build FalsifaiC7.Generated.Side8
       - name: Prove all side-book cardinalities and independence
         run: lake build FalsifaiC7.GeneratedSides
