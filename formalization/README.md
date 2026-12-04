@@ -31,6 +31,10 @@ Run 47339139215: standalone replay and prior formal modules passed. Side9Data bu
 
 Run 47392030683: exact standalone replay passed; BatchCheck failed at line 95 in checkRange_sound because rewriting the Fin index in a dependent vector lookup did not produce a well-typed motive. The other reported soundness lemmas elaborated, but the module as a whole failed; the failed theorem's diagnostic axiom report includes sorryAx. All concrete batches were skipped. This repair factors the per-index expression into checkAt and transports equality using congrArg, with no change to the computational test or coverage proposition. The already verified parity modules are integrated from the exact public parity commit ef372c73494390b85927ea0ab02a4eb33766e1be; the generated side books now also state independence and cardinality for the transformed physical code. The workflow checks every existing module, both arithmetic families and all side books in one run, rejects sorryAx in the final build audit, and retains commit-keyed checkpoints. Its overall limit is 240 minutes. New compilation and performance evidence are pending. See verification/stage8.json.
 
+Run 47395914524 completed successfully on d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167. All batches, all seven side-code independence and cardinality theorems (including transformed sets), all Q arithmetic, and the final integrated audit passed. See verification/stage9.json. The generic batch soundness and coverage theorems use standard Lean axioms; concrete finite checks still carry native_decide dependencies.
+
+The integration branch now develops the actual heterogeneous left realization, own-side partition, fixed-set frame equality, exact mixed counts, and ordinary parity product identities. New proofs require compiler verification. The frozen published certificate is unchanged.
+
 The CI run is a development check, not a final proof gate. A successful run does not discharge the open obligations. No use of sorry or new postulated axioms is intended; finite native evaluation remains explicitly tracked.
 
 ## Reproduce

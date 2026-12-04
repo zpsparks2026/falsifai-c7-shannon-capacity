@@ -1,0 +1,211 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "run": 47395914524,
+  "commit": "d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167",
+  "jobs": [
+    {
+      "id": 145261259876,
+      "name": "replay",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exact public certificate replay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 145261260444,
+      "name": "lean",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install Lean toolchain manager",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore completed proof checkpoints from this exact commit",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile soundness and complete-coverage theorem",
+          "conclusion": "success"
+        },
+        {
+          "name": "Compile arithmetic, factors and terminal bridge",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate bounded exact side-code obligations",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint foundation",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side8 data and label-mask hints",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side8 complete-book checks for batches 0-2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s8-b2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side8 complete-book checks for batches 3-5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s8-b5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side8 complete-book checks for batches 6-8",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s8-b8",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side8 join all ranges, prove exact cardinality and independence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s8-complete",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 data and label-mask hints",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 complete-book checks for batches 0-3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s9-b3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 complete-book checks for batches 4-7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s9-b7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 complete-book checks for batches 8-11",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s9-b11",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 complete-book checks for batches 12-15",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s9-b15",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 complete-book checks for batches 16-19",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s9-b19",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 complete-book checks for batches 20-23",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s9-b23",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 complete-book checks for batches 24-27",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s9-b27",
+          "conclusion": "success"
+        },
+        {
+          "name": "Side9 join all ranges, prove exact cardinality and independence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint s9-complete",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prove all seven side-book cardinalities and independence",
+          "conclusion": "success"
+        },
+        {
+          "name": "Recheck integrated parity arithmetic and every compiled side-book theorem",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve successful proof checkpoint complete",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "side8AllBatches": true,
+    "side9AllBatches": true,
+    "allSevenSidebooks": true,
+    "parityArithmetic": true,
+    "sorryAxFinalAuditPassed": true,
+    "checkerSoundnessStandardAxiomsOnly": true,
+    "nativeDecideConcreteChecks": true
+  },
+  "scope": "Verified components, not final end-to-end bound."
+}
