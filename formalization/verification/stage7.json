@@ -1,0 +1,57 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "stage": 7,
+  "previousCommit": "64278999d08b3c2a169fe0bca6108cdf23c7fd52",
+  "previousRun": {
+    "id": 47339139215,
+    "conclusion": "failure",
+    "standalone": "success",
+    "leanJob": 145062141940,
+    "side9Data": {
+      "status": "success",
+      "seconds": 11
+    },
+    "side9Separation": {
+      "status": "timeout",
+      "limitMinutes": 40
+    },
+    "side9Weight": "skipped",
+    "side8": "skipped",
+    "mathematicalRejectionObserved": false
+  },
+  "nextMethod": {
+    "batchSize": 512,
+    "side8": {
+      "rows": 4104,
+      "batches": 9,
+      "unorderedPairs": 8419356
+    },
+    "side9": {
+      "rows": 14189,
+      "batches": 28,
+      "unorderedPairs": 100656766
+    },
+    "coverage": "Every checked source row compares against the entire book. Complete adjacent range proofs plus actual label membership checks imply all pairs separate; duplicate indices cannot map to equal words. Candidate bit masks are not trusted.",
+    "proofCheckpoint": "Commit-keyed GitHub Actions cache saved after each successful group; reuse is not claimed as a fresh execution.",
+    "externalSmallTests": {
+      "cases": 4096,
+      "positive": 897,
+      "missingRejected": 4088,
+      "duplicateRejected": 4088,
+      "extraBitCases": 24528,
+      "scope": "JavaScript model, not execution of Lean."
+    },
+    "compilerStatus": "pending",
+    "certificateChanged": false,
+    "nativeDecisionTrustBoundaryRetained": true
+  },
+  "remaining": [
+    "compile BatchCheck soundness",
+    "all concrete batches and joined side-book J theorems",
+    "connect parity arithmetic to physical row unions and ordinary neutral family",
+    "ten-coordinate exchange proof",
+    "recursive mixed realization and terminal construction",
+    "unconditional theorem",
+    "native evaluation trust elimination"
+  ]
+}

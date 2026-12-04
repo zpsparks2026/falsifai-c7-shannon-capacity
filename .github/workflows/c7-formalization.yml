@@ -16,7 +16,7 @@ jobs:
         run: node verify.js
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 180
     defaults:
       run:
         working-directory: formalization
@@ -32,23 +32,161 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-      - name: Compile soundness lemmas and exact bitset checker first
-        run: lake build FalsifaiC7.MixedProduct FalsifaiC7.WordCheck FalsifaiC7.FastCheck
+      - name: Restore completed proof checkpoints from this exact commit
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-complete
+          restore-keys: |
+            c7-batches-${{ runner.os }}-${{ github.sha }}-
+      - name: Compile soundness and complete-coverage theorem
+        run: lake build FalsifaiC7.BatchCheck FalsifaiC7.MixedProduct
       - name: Compile arithmetic, factors and terminal bridge
         run: lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge
-      - name: Generate exact side-code obligations
+      - name: Generate bounded exact side-code obligations
         run: python3 generate_sidebooks.py
-      - name: Side9 data and explicit length
+      - name: Preserve successful proof checkpoint foundation
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-foundation
+      - name: Side8 data and label-mask hints
         timeout-minutes: 15
-        run: lake build FalsifaiC7.Generated.Side9Data
-      - name: Side9 exact separation and Code construction
-        timeout-minutes: 40
-        run: lake build FalsifaiC7.Generated.Side9Separation
-      - name: Side9 exact cardinality and independence
-        timeout-minutes: 30
-        run: lake build FalsifaiC7.Generated.Side9
-      - name: Side8 exact separation and cardinality
+        run: lake build FalsifaiC7.Generated.Side8Data
+      - name: Side8 complete-book checks for batches 0-2
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side8Batch0 FalsifaiC7.Generated.Side8Batch1 FalsifaiC7.Generated.Side8Batch2
+      - name: Preserve successful proof checkpoint s8-b2
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s8-b2
+      - name: Side8 complete-book checks for batches 3-5
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side8Batch3 FalsifaiC7.Generated.Side8Batch4 FalsifaiC7.Generated.Side8Batch5
+      - name: Preserve successful proof checkpoint s8-b5
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s8-b5
+      - name: Side8 complete-book checks for batches 6-8
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side8Batch6 FalsifaiC7.Generated.Side8Batch7 FalsifaiC7.Generated.Side8Batch8
+      - name: Preserve successful proof checkpoint s8-b8
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s8-b8
+      - name: Side8 join all ranges, prove exact cardinality and independence
         timeout-minutes: 30
         run: lake build FalsifaiC7.Generated.Side8
-      - name: Prove all side-book cardinalities and independence
+      - name: Preserve successful proof checkpoint s8-complete
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s8-complete
+      - name: Side9 data and label-mask hints
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.Generated.Side9Data
+      - name: Side9 complete-book checks for batches 0-3
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side9Batch0 FalsifaiC7.Generated.Side9Batch1 FalsifaiC7.Generated.Side9Batch2 FalsifaiC7.Generated.Side9Batch3
+      - name: Preserve successful proof checkpoint s9-b3
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s9-b3
+      - name: Side9 complete-book checks for batches 4-7
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side9Batch4 FalsifaiC7.Generated.Side9Batch5 FalsifaiC7.Generated.Side9Batch6 FalsifaiC7.Generated.Side9Batch7
+      - name: Preserve successful proof checkpoint s9-b7
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s9-b7
+      - name: Side9 complete-book checks for batches 8-11
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side9Batch8 FalsifaiC7.Generated.Side9Batch9 FalsifaiC7.Generated.Side9Batch10 FalsifaiC7.Generated.Side9Batch11
+      - name: Preserve successful proof checkpoint s9-b11
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s9-b11
+      - name: Side9 complete-book checks for batches 12-15
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side9Batch12 FalsifaiC7.Generated.Side9Batch13 FalsifaiC7.Generated.Side9Batch14 FalsifaiC7.Generated.Side9Batch15
+      - name: Preserve successful proof checkpoint s9-b15
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s9-b15
+      - name: Side9 complete-book checks for batches 16-19
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side9Batch16 FalsifaiC7.Generated.Side9Batch17 FalsifaiC7.Generated.Side9Batch18 FalsifaiC7.Generated.Side9Batch19
+      - name: Preserve successful proof checkpoint s9-b19
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s9-b19
+      - name: Side9 complete-book checks for batches 20-23
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side9Batch20 FalsifaiC7.Generated.Side9Batch21 FalsifaiC7.Generated.Side9Batch22 FalsifaiC7.Generated.Side9Batch23
+      - name: Preserve successful proof checkpoint s9-b23
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s9-b23
+      - name: Side9 complete-book checks for batches 24-27
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.Generated.Side9Batch24 FalsifaiC7.Generated.Side9Batch25 FalsifaiC7.Generated.Side9Batch26 FalsifaiC7.Generated.Side9Batch27
+      - name: Preserve successful proof checkpoint s9-b27
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s9-b27
+      - name: Side9 join all ranges, prove exact cardinality and independence
+        timeout-minutes: 30
+        run: lake build FalsifaiC7.Generated.Side9
+      - name: Preserve successful proof checkpoint s9-complete
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-s9-complete
+      - name: Prove all seven side-book cardinalities and independence
+        timeout-minutes: 30
         run: lake build FalsifaiC7.GeneratedSides
+      - name: Preserve successful proof checkpoint complete
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            formalization/.lake/build
+            formalization/.lake/packages/ShannonBounds/.lake/build
+          key: c7-batches-${{ runner.os }}-${{ github.sha }}-complete

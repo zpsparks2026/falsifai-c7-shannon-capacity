@@ -27,6 +27,8 @@ Run 47258398384: the full standalone replay, FastCheck and its soundness lemmas,
 
 Separate parity run 47260820636 passed on commit ef372c73494390b85927ea0ab02a4eb33766e1be: geometric parity product lemmas (standard Lean axioms only), transformed physical factors and histogram checks, and Q arithmetic for all seven side books. Concrete checks retain native_decide dependencies. The parity branch remains separate; the full row/union geometry, ordinary neutral-family identity, ten-dimensional exchange proof and final recursive integration remain open. See verification/stage6.json.
 
+Run 47339139215: standalone replay and prior formal modules passed. Side9Data built in 11 seconds; Side9Separation timed out after 40 minutes. No mathematical rejection was observed. Side8 and later stages were skipped. Stage 8 uses a new BatchCheck proof: each interval of at most 512 rows checks actual label inclusion and full-book conflict masks. Candidate label masks are untrusted hints; omission of an actual label bit fails coverage, and extra bits can only cause rejection. The theorem joins adjacent half-open intervals to cover [0,m) and derives pairwise separation, nodup and BPZ Code. Side8 has 9 batches; Side9 has 28. All 110,168,669 side-rectangle pair obligations remain intact. Successful groups save compiled checkpoints keyed to the exact source commit, allowing same-commit retries to reuse Lake build results. The external abstract algorithm agreed with exhaustive checks in 4096 cases, rejected 4088 missing-label cases and 4088 duplicate cases, and found no false acceptance in 24528 extra-bit tests. These are not Lean execution evidence. New compiler and concrete batch results are pending. See verification/stage7.json.
+
 The CI run is a development check, not a final proof gate. A successful run does not discharge the open obligations. No use of sorry or new postulated axioms is intended; finite native evaluation remains explicitly tracked.
 
 ## Reproduce
@@ -37,7 +39,7 @@ node verify.js
 cd formalization
 lake update
 lake exe cache get
-lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge FalsifaiC7.MixedProduct FalsifaiC7.WordCheck FalsifaiC7.FastCheck
+lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge FalsifaiC7.MixedProduct FalsifaiC7.WordCheck FalsifaiC7.FastCheck FalsifaiC7.BatchCheck
 python3 generate_sidebooks.py
 lake build FalsifaiC7.GeneratedSides
 ```
