@@ -26,7 +26,7 @@ jobs:
           lake update
           lake exe cache get
       - name: Compile actual heterogeneous left realization and frame laws
-        run: lake build FalsifaiC7.GadgetIntegration
+        run: lake build FalsifaiC7.GadgetIntegration FalsifaiC7.GadgetCross
   parity:
     runs-on: ubuntu-latest
     timeout-minutes: 150
@@ -82,7 +82,7 @@ jobs:
       - name: Verify actual ten-coordinate exchanges, cardinality and avoidance
         run: |
           set -o pipefail
-          lake build FalsifaiC7.TenSide 2>&1 | tee /tmp/ten.log
+          lake build FalsifaiC7.TenSide FalsifaiC7.Assembly 2>&1 | tee /tmp/ten.log
           if grep -q 'sorryAx' /tmp/ten.log; then exit 1; fi
   terminal:
     runs-on: ubuntu-latest
