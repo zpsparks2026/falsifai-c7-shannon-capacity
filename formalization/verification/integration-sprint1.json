@@ -1,0 +1,24 @@
+{
+  "schema": "c7-integration-sprint-v1",
+  "baseline": "d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167",
+  "baselineRun": 47395914524,
+  "observedGeometryRepair": {
+    "commit": "4bcd69d1351d1ba250aad6c68c80ac8254ff4574",
+    "run": 47448336707,
+    "job": 145443417102,
+    "conclusion": "success",
+    "scope": "GadgetIntegration only; new GadgetCross and Assembly not yet checked"
+  },
+  "sourceCandidate": {
+    "physicalParity": true,
+    "tenExchange": true,
+    "terminal43Batches": true,
+    "recursiveDAG": true,
+    "actualTokenSeparation": true,
+    "unconditionalFinalTheoremStatement": true,
+    "compilerStatus": "pending",
+    "kernelOnly": false
+  },
+  "frozenCertificateUnchanged": true,
+  "nativeFalsifaiLeanIntegration": false
+}

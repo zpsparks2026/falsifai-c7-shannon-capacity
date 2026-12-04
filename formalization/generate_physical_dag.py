@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Emit concrete Lean graph realizations and recursively justified witnesses.
+
+All graph objects are proof-backed finite sets. No enumeration of the final
+physical code is attempted. Only numerical arithmetic and finite label-table
+checks use native_decide. Every positive terminal separation is backed by
+an actual Sep theorem, not accepted on trust from the Python reconstruction.
+"""
+from generate_recursive import ROOT, ALPHABET, REL, WIDTHS, flip, load, reconstruct
+
+def emit_physical(spec, cert):
+    nodes,reps,ports,reasons = (spec[x] for x in ("nodes","reps","ports","reasons"))
+    out = ROOT / "formalization/FalsifaiC7/GeneratedDAG"
+    out.mkdir(parents=True,exist_ok=True)
+    ns = "FalsifaiC7.GeneratedDAG"
+    head = [
+        "open ShannonBounds SimpleGraph Letter FalsifaiC7.Gadget FalsifaiC7.Assembly",
+        "open FalsifaiC7.Parity FalsifaiC7.PhysicalParity FalsifaiC7.FactorMasks FalsifaiC7.TokenTransport",
+        "open ShannonBounds.BaseC7",
+        "open scoped BigOperators",
+        "set_option maxRecDepth 1000000",
+        "set_option maxHeartbeats 0",
+        "set_option synthInstance.maxSize 8000",
+        "set_option exponentiation.threshold 50000",
+    ]
+    sidecounts = {int(k):tuple(map(int,v)) for k,v in cert["sideCounts"].items()}
+    lines = []
+    frame_memo, side_memo, cross_memo = {}, {}, {}
+    args = {}
+    def put(*s):
+        lines.extend(s)
+    def L(a):
+        return "."+a
+    def width(i):
+        assert nodes[i]["width"]%5 == 0
+        return nodes[i]["width"]//5
+    def weights_def(name,values):
+        put(f"def {name} : Letter → Nat",
+            *[f"  | .{a} => {values[a]}" for a in ALPHABET])
+    def frame(i,j):
+        if i==j:
+            return f"(frameRefl node{i})"
+        if (i,j) in frame_memo:
+            return frame_memo[i,j]
+        a,b = nodes[i],nodes[j]
+        assert (a["frame"],a["orientation"],a["width"])==(b["frame"],b["orientation"],b["width"])
+        p,q = a["key"],b["key"]
+        if p[0]==q[0]=="f":
+            rhs = f"flipFrame {frame(p[1],q[1])}"
+        elif p[0]=="f":
+            u = nodes[p[1]]["key"]
+            assert u[0]=="f"
+            rhs = f"frameTrans (flipTwiceFrame node{u[1]}) {frame(u[1],j)}"
+        elif q[0]=="f":
+            u = nodes[q[1]]["key"]
+            assert u[0]=="f"
+            rhs = f"frameTrans {frame(i,u[1])} (frameSymm (flipTwiceFrame node{u[1]}))"
+        else:
+            assert p[0] in ("p","h") and q[0] in ("p","h") and p[1:3]==q[1:3]
+            l,r,s,fs,h,v = args[i]
+            l2,r2,t,ft,h2,v2 = args[j]
+            assert (l,r)==(l2,r2)
+            rhs = f"mixedPowerFrame node{l} node{s} node{t} node{r} {fs} {ft} {h} {v} {h2} {v2}"
+        name=f"frame{i}_{j}"
+        put(f"theorem {name} : Frame node{i} node{j} :=", "  "+rhs)
+        frame_memo[i,j]=name
+        return name
+    def side(i,mode):
+        if (i,mode) in side_memo:
+            return side_memo[i,mode]
+        n=nodes[i]
+        name=f"side{i}_{mode}"
+        if mode=="own":
+            q=n["s"]["A"]+n["s"]["D"]
+            j=n["s"]["N"]+q
+            put(f"noncomputable def {name} : Side node{i} := ownSide node{i}",
+                f"theorem {name}_j : {name}.j = {j} := by",
+                f"  rw [{name},ownSide_j,nodeWeight{i},nodeWeight{i},nodeWeight{i}]",
+                "  decide",
+                f"theorem {name}_q : {name}.q = {q} := by",
+                f"  rw [{name},ownSide_q,nodeWeight{i},nodeWeight{i}]",
+                "  decide")
+        else:
+            assert mode=="flat" and n["ordinary"]
+            k=width(i)
+            j,q=sidecounts[k]
+            if k==2:
+                S="sideTwo"
+                hi="sideTwoIndependent"
+                hj="sideTwoCard"
+                hq="sideTwoFar"
+            else:
+                P=f"FalsifaiC7.Generated.Side{k}"
+                S=f"(codeSet transformedRealisation {P}.code)"
+                hi=f"{P}.transformedPhysicalIndependence"
+                hj=f"{P}.transformedPhysicalSize"
+                hq=f"FalsifaiC7.GeneratedPhysical.Side{k}.physicalQ"
+            put(f"noncomputable def {name} : Side node{i} := flatSide node{i} {S} {hi}",
+                f"theorem {name}_j : {name}.j = {j} := by",
+                f"  rw [{name},flatSideJ,{hj}]",
+                f"theorem {name}_q : {name}.q = {q} := by",
+                f"  rw [{name},flatSideQ _ _ _ ordinary{i},{hq}]")
+        side_memo[i,mode]=name
+        return name
+    # All physical gadget declarations are in dependency order. They are
+    # noncomputable so no gigantic set is evaluated to prove a count.
+    for i,n in enumerate(nodes):
+        op,*p=n["key"]
+        weights_def(f"weights{i}",n["s"])
+        if op=="b":
+            put(f"noncomputable def node{i} : Block 1 := base",
+                f"theorem nodeWeight{i} (a : Letter) : node{i}.w a = weights{i} a := by",
+                f"  rw [node{i},baseWeight]", "  cases a <;> decide",
+                f"theorem ordinary{i} : Ordinary node{i} := baseOrdinary")
+        elif op=="f":
+            l=p[0]
+            put(f"noncomputable def node{i} : Block {width(i)} := flip node{l}",
+                f"theorem nodeWeight{i} (a : Letter) : node{i}.w a = weights{i} a := by",
+                f"  change node{l}.w (flipLetter a) = _",
+                f"  rw [nodeWeight{l}]", "  cases a <;> decide")
+            if n["ordinary"]:
+                put(f"theorem ordinary{i} : Ordinary node{i} := flipOrdinary node{l} ordinary{l}")
+        else:
+            l,r=p[:2]
+            s,h,v=p[2:] if op=="h" else (l,"own","own")
+            fs=frame(l,s)
+            hs,vs=side(l,h),side(l,v)
+            args[i]=(l,r,s,fs,hs,vs)
+            put(f"noncomputable def node{i} : Block {width(i)} :=",
+                f"  mixedPower node{l} node{s} node{r} {fs} {hs} {vs}",
+                f"theorem nodeWeight{i} (a : Letter) : node{i}.w a = weights{i} a := by",
+                f"  rw [node{i},mixedPowerWeight,{hs}_j,{hs}_q,{vs}_j,{vs}_q]",
+                f"  cases a <;> simp only [mixedWeights,nodeWeight{l},nodeWeight{s},nodeWeight{r}] <;> decide")
+            if n["ordinary"]:
+                put(f"theorem ordinary{i} : Ordinary node{i} :=",
+                    f"  ordinaryPowerIsOrdinary node{l} node{r} ordinary{l} ordinary{r}")
+    # The source-level cross proof mirrors the exact recursive witness
+    # relation, and checks every frame and shared-side identity explicitly.
+    def cross(i,a,j,b):
+        key=(i,a,j,b)
+        if key in cross_memo:
+            return cross_memo[key]
+        assert a+b in REL
+        if i==j:
+            return f"(node{i}.hsep {L(a)} {L(b)} (by decide))"
+        u,v=nodes[i],nodes[j]
+        assert (u["width"],u["frame"],u["orientation"])==(v["width"],v["frame"],v["orientation"])
+        p,q=u["key"],v["key"]
+        if a in "BOHV" or b in "BOHV":
+            rhs=f"frameSep node{i} node{j} {frame(i,j)} {L(a)} {L(b)} (by decide) (by decide)"
+        elif p[0]==q[0]=="f":
+            rhs=cross(p[1],flip(a),q[1],flip(b))
+        else:
+            assert p[0] in ("p","h") and q[0] in ("p","h") and p[1:3]==q[1:3]
+            l,r,s,fs,h,v1=args[i]
+            l2,r2,t,ft,h2,v2=args[j]
+            assert (l,r)==(l2,r2)
+            if {a,b}=={"N","A"}:
+                assert h==h2
+            if {a,b}=={"N","D"}:
+                assert v1==v2
+            rec=cross(s,a,t,b)
+            hh="(by intro _; rfl)" if h==h2 else "(by intro h; simp at h)"
+            hv="(by intro _; rfl)" if v1==v2 else "(by intro h; simp at h)"
+            rhs=(f"mixedPowerAuxSep node{l} node{s} node{t} node{r} {fs} {ft} {h} {v1} {h2} {v2}"
+                 f" {L(a)} {L(b)} (by decide) (by decide) (by decide) {rec} {hh} {hv}")
+        name=f"cross{i}{a}_{j}{b}"
+        put(f"theorem {name} : Sep (strongPower G5 {width(i)}) (node{i}.P {L(a)}) (node{j}.P {L(b)}) :=",
+            "  "+rhs)
+        cross_memo[key]=name
+        return name
+
+    # Each chunk imports the preceding chunk. This prevents a single
+    # monolithic elaboration and preserves proof checkpoints.
+    def flush_chunks(stem, chunks, first_imports):
+        for i,chunk in enumerate(chunks):
+            imports=first_imports if i==0 else [f"import {ns}.{stem}{i-1}"]
+            (out/f"{stem}{i}.lean").write_text("\n".join(imports+[f"namespace {ns}"]+head+chunk+[f"end {ns}"])+"\n")
+        return f"{ns}.{stem}{len(chunks)-1}"
+
+    # Node groups must not split declarations in the middle. Split at
+    # complete top-level declaration boundaries of a bounded source size.
+    def split_decls(src, limit=110):
+        decls=[]; cur=[]
+        for line in src:
+            if line.startswith(("def ","noncomputable def ","theorem ")) and cur:
+                decls.append(cur); cur=[]
+            cur.append(line)
+        if cur: decls.append(cur)
+        chunks=[]; buf=[]
+        for d in decls:
+            if buf and len(buf)+len(d)>limit:
+                chunks.append(buf); buf=[]
+            buf+=d
+        if buf: chunks.append(buf)
+        return chunks
+    node_import=flush_chunks("Nodes",split_decls(lines),[
+        "import FalsifaiC7.TokenTransport","import FalsifaiC7.GeneratedPhysical",
+        "import FalsifaiC7.GeneratedTerminal.Data"])
+    lines=[]
+
+    # Canonical representatives use the exact same ordered operand list
+    # whenever the certificate identifies them as identical.
+    rep_memo={}
+    repnames=[]
+    repweight=[]
+    put("def repDims : Fin 3 → Nat := ![8,16,11]",
+        "theorem repDims_sum : (∑ i, repDims i) = 35 := by decide")
+    for ri,r in enumerate(reps):
+        ids=tuple(r["ids"])
+        if len(ids)==1:
+            repnames.append(f"node{ids[0]}")
+            repweight.append(f"nodeWeight{ids[0]}")
+            continue
+        if ids in rep_memo:
+            ni=rep_memo[ids]
+            repnames.append(f"rep{ni}"); repweight.append(f"repWeight{ni}")
+            continue
+        rep_memo[ids]=ri
+        repnames.append(f"rep{ri}"); repweight.append(f"repWeight{ri}")
+        a,b,c=ids
+        weights_def(f"repWeights{ri}",r["s"])
+        put(f"noncomputable def repInputs{ri} (i : Fin 3) : Block (repDims i) := by",
+            "  fin_cases i",f"  · exact node{a}",f"  · exact node{b}",f"  · exact node{c}",
+            f"def repInputWeights{ri} : Fin 3 → Letter → Nat := ![weights{a},weights{b},weights{c}]",
+            f"theorem repInputWeight{ri} (i : Fin 3) (a : Letter) :",
+            f"    (repInputs{ri} i).w a = repInputWeights{ri} i a := by",
+            "  fin_cases i",f"  · exact nodeWeight{a} a",f"  · exact nodeWeight{b} a",f"  · exact nodeWeight{c} a",
+            f"noncomputable def rep{ri} : Block 35 :=",
+            f"  resizeBlock repDims_sum (Realisation.multiSubst repDims repInputs{ri} Substitutions.S3b)",
+            f"theorem repWeight{ri} (a : Letter) : rep{ri}.w a = repWeights{ri} a := by",
+            f"  rw [rep{ri},resizeBlockWeight,w_multiSubst]",
+            f"  simp_rw [repInputWeight{ri}]",
+            "  cases a <;> native_decide")
+    # Generate all recursive proofs needed by terminal positive entries.
+    # Each positive pair gets a real theorem before the Boolean relation
+    # can be admitted as a physical Realisation.
+    edge_proofs=[]
+    for (i,j),why in sorted(reasons.items()):
+        u,v=ports[i],ports[j]
+        if why[0]=="sameRep":
+            assert repnames[u["rep"]]==repnames[v["rep"]]
+            hp=f"({repnames[u['rep']]}.hsep {L(u['a'])} {L(v['a'])} (by decide))"
+        else:
+            assert len(u["ids"])==len(v["ids"])==1
+            hp=cross(u["ids"][0],u["a"],v["ids"][0],v["a"])
+        edge_proofs.append((i,j,hp))
+    rep_import=flush_chunks("Reps",split_decls(lines),[f"import {node_import}"])
+    lines=[]
+    n=len(ports)
+    put(f"def tokenBlocks : Fin {n} → Nat := !["+",".join(str(p["width"]//5) for p in ports)+"]",
+        f"theorem tokenWidthBlocks : ∀ a : Fin {n}, GeneratedTerminal.tokenWidth a = 5*tokenBlocks a := by decide",
+        f"noncomputable def tokenSet (a : Fin {n}) : Finset (Fin (tokenBlocks a) → BaseC7.Code) := by",
+        "  fin_cases a",
+        *[f"  · exact {repnames[p['rep']]}.P {L(p['a'])}" for p in ports],
+        f"theorem tokenIndependent (a : Fin {n}) : (strongPower G5 (tokenBlocks a)).IsIndepSet ↑(tokenSet a) := by",
+        "  fin_cases a",
+        *[f"  · exact {repnames[p['rep']]}.hindep {L(p['a'])}" for p in ports],
+        f"theorem tokenWeightSound (a : Fin {n}) : (tokenSet a).card = GeneratedTerminal.tokenWeight a := by",
+        "  fin_cases a")
+    for p in ports:
+        # Exact numeric equality is a separate pure-arithmetic goal; the
+        # physical side is reduced only through the proved weight lemma.
+        name=repnames[p["rep"]]
+        wlemma=repweight[p["rep"]]
+        put(f"  · change {name}.w {L(p['a'])} = {p['w']}",
+            f"    rw [{wlemma}]", "    decide")
+    put(f"noncomputable def atWidth (k : Nat) (a : Fin {n}) : Finset (Fin k → BaseC7.Code) :=",
+        "  pad k (tokenSet a)",
+        "structure EdgeWitness where",
+        f"  a : Fin {n}",f"  b : Fin {n}",
+        "  sound : ∀ k : Nat, Sep (strongPower G5 k) (atWidth k a) (atWidth k b)")
+    (out/"Tokens.lean").write_text("\n".join([f"import {rep_import}",f"namespace {ns}"]+head+lines+[f"end {ns}"])+"\n")
+    # EdgeWitness only stores two indices and a proof field. Its executable
+    # projection is therefore independent of the noncomputable physical sets.
+    chunks=[edge_proofs[i:i+64] for i in range(0,len(edge_proofs),64)]
+    for c,edges in enumerate(chunks):
+        body=[f"import {ns}.Tokens",f"namespace {ns}"]+head
+        body += [f"def edges{c} : List EdgeWitness := [",
+                 ",\n".join(f"  ⟨{i},{j},fun k => padSep {hp} k⟩" for i,j,hp in edges),
+                 "]",f"end {ns}"]
+        (out/f"Edges{c}.lean").write_text("\n".join(body)+"\n")
+    lines=[f"import {ns}.Edges{i}" for i in range(len(chunks))]+[f"namespace {ns}"]+head
+    lines += [
+        "def allEdges : List EdgeWitness := "+" ++ ".join(f"edges{i}" for i in range(len(chunks))),
+        f"def edgePairs : List (Fin {n} × Fin {n}) := allEdges.map (fun e => (e.a,e.b))",
+        f"theorem relationMatches : ∀ a b : Fin {n}, GeneratedTerminal.sep a b = edgePairs.contains (a,b) := by native_decide",
+        f"theorem actualTokenSep (a b : Fin {n}) (h : GeneratedTerminal.sep a b = true) (k : Nat) :",
+        "    Sep (strongPower G5 k) (atWidth k a) (atWidth k b) := by",
+        "  rw [relationMatches] at h",
+        "  have hm : (a,b) ∈ edgePairs := by simpa using h",
+        "  obtain ⟨e,he,hpair⟩ := List.mem_map.mp hm",
+        "  have ha : e.a = a := congrArg Prod.fst hpair",
+        "  have hb : e.b = b := congrArg Prod.snd hpair",
+        "  simpa only [ha,hb] using e.sound k",
+        f"noncomputable def blockRealisation (k : Nat) : Realisation (Fin {n}) GeneratedTerminal.sep (strongPower G5 k) where",
+        "  P := atWidth k",
+        "  hindep a := padIndependent (tokenIndependent a) k",
+        "  hsep a b h := actualTokenSep a b h k",
+        f"theorem blockWeight (k : Nat) (a : Fin {n}) : (blockRealisation k).w a =",
+        "    if tokenBlocks a = k then GeneratedTerminal.tokenWeight a else 0 := by",
+        "  change (pad k (tokenSet a)).card = _",
+        "  rw [padCard,tokenWeightSound]",
+        "def blockWidth : Fin 10 → Nat := !["+",".join(str(x//5) for x in WIDTHS)+"]",
+        "theorem blockWidth_eq : ∀ i : Fin 10, 5*blockWidth i = FalsifaiC7.widths i := by decide",
+        f"noncomputable def actualRealisation (i : Fin 10) : Realisation (Fin {n}) GeneratedTerminal.sep",
+        "    (strongPower (cycleGraph 7) (FalsifaiC7.widths i)) :=",
+        "  resizeCycle (blockWidth_eq i) ((blockRealisation (blockWidth i)).mapIso (toCycleIso (blockWidth i)))",
+        f"theorem actualWeights (i : Fin 10) (a : Fin {n}) :",
+        "    (actualRealisation i).w a = GeneratedTerminal.alignedWeight i a := by",
+        "  rw [actualRealisation,resizeCycleWeight,Realisation.w_mapIso,blockWeight]",
+        "  unfold GeneratedTerminal.alignedWeight",
+        "  have h : tokenBlocks a = blockWidth i ↔ GeneratedTerminal.tokenWidth a = FalsifaiC7.widths i := by",
+        "    rw [tokenWidthBlocks,← blockWidth_eq]",
+        "    omega",
+        "  simp only [h]",
+        "#print axioms actualTokenSep","#print axioms actualRealisation","#print axioms actualWeights",
+        f"end {ns}",
+    ]
+    (out/"Realisation.lean").write_text("\n".join(lines)+"\n")
+    (out/"Final.lean").write_text("\n".join([
+        f"import {ns}.Realisation","import FalsifaiC7.GeneratedTerminal.Final",
+        f"namespace {ns}","open ShannonBounds SimpleGraph",
+        "/-- End-to-end lower-bound theorem candidate. Its transitive axioms",
+        "    must be audited; the finite native_decide checks remain explicit. -/",
+        "theorem c7LowerBound : (3.258840743626256307481363428131 : ℝ) <",
+        "    shannonCapacity (cycleGraph 7) :=",
+        "  GeneratedTerminal.capacityFromPhysical actualRealisation actualWeights",
+        "#print axioms c7LowerBound",
+        f"end {ns}",
+    ])+"\n")
+    print(f"Generated {len(nodes)} canonical physical gadgets for 264 instructions, {len(reps)} representations, {n} token sets, {len(edge_proofs)} positive physical edge witnesses.")
+    print("Final theorem source emitted; verification and axiom audit required.")
+
+if __name__ == "__main__":
+    cert,rules,c=load()
+    emit_physical(reconstruct(cert,rules,c),cert)
