@@ -8,7 +8,7 @@ BPZ foundation: Buys, Polak and Zuiddam, https://github.com/spectra-research/sha
 
 GitHub Actions run 47203739398, commit 496b5fcfc8a8e7855e17cd59fdeffc0687ada413: standalone replay passed, and the initial three Lean modules compiled successfully (2051 build jobs). The root arithmetic and conditional capacity bridge use only standard Lean axioms. The factor realisation retains native_decide dependencies. See verification/stage1.json for observed results. These are not an unconditional proof of the 700-coordinate capacity bound.
 
-## Stage 2 — mixed product compiled; word checker repair pending verification
+## Stage 2 — soundness modules compiled; large side-book runtime bottleneck
 
 - MixedProduct: the actual heterogeneous fibre table, a generic product rectangle separation/independence proof, a 22-edge left separation contract, exact count theorem, and cross-realisation interface. Actual physical realisations of this contract are still to be proved.
 - WordCheck: a sound Boolean pair checker producing a BPZ Code, including a proof of nodup without quadratic deduplication.
@@ -18,6 +18,8 @@ GitHub Actions run 47203739398, commit 496b5fcfc8a8e7855e17cd59fdeffc0687ada413:
 Run 47207908976: the standalone replay passed and the existing endpoint, terminal bridge and factor modules built; the new WordCheck and MixedProduct modules failed at Boolean lemma API references (`Bool.and_eq_true.mp`, `Bool.or_eq_true.mp`). Their hypotheses and conclusions are unchanged in the repair, which uses the Boolean rewrite lemmas through `simp only`. The repaired modules now build first, so future compiler errors are detected before the expensive factor checks. The seven generated side-book obligations were skipped in the failed run. See verification/stage2.json for the observed failure. A new successful compiler run is required.
 
 Run 47225316743: standalone replay passed; MixedProduct compiled successfully. WordCheck failed in the induction proof at line 46 because `rcases ... with rfl` changed the list membership context. Subsequent build steps were skipped. The repair uses separately named head equalities and tail-membership hypotheses and rewrites the goal only. No theorem statement or hypothesis is changed. The failed elaboration introduced `sorryAx` in the diagnostic axiom report; no successful formal proof is claimed for WordCheck. See verification/stage3.json. A new successful compiler run is required.
+
+Run 47234156640: both soundness modules, endpoint, factors and terminal bridge built. WordCheck's pairCheck_sound and codeOfRows have only propext and Quot.sound dependencies. Side3 through Side7 built, including physicalSize and physicalIndependence. Side8 and Side9 did not complete before the 90-minute job limit. The standalone exact certificate replay passed. The new FastCheck module computes column conflict masks and intersects them for each row, using Nat.testBit semantics to prove that acceptance gives a BPZ Code and distinct row indices. No pair is dropped: every unseparated index must equal its own row index. All masks are computed inside Lean from the input rows, not supplied by a generator. The proof source and concrete fast checks await successful compilation. External abstract-algorithm checks agreed on 4096 small cases and rejected 4088 duplicate-row cases; this is not Lean execution evidence. See verification/stage4.json for the completed run and limitations.
 
 The CI run is a development check, not a final proof gate. A successful run does not discharge the open obligations. No use of sorry or new postulated axioms is intended; finite native evaluation remains explicitly tracked.
 
@@ -29,7 +31,7 @@ node verify.js
 cd formalization
 lake update
 lake exe cache get
-lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge FalsifaiC7.MixedProduct FalsifaiC7.WordCheck
+lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge FalsifaiC7.MixedProduct FalsifaiC7.WordCheck FalsifaiC7.FastCheck
 python3 generate_sidebooks.py
 lake build FalsifaiC7.GeneratedSides
 ```

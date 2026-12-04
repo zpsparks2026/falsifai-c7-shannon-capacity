@@ -32,11 +32,13 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-      - name: Compile repaired soundness lemmas first
-        run: lake build FalsifaiC7.MixedProduct FalsifaiC7.WordCheck
+      - name: Compile soundness lemmas and exact bitset checker first
+        run: lake build FalsifaiC7.MixedProduct FalsifaiC7.WordCheck FalsifaiC7.FastCheck
       - name: Compile arithmetic, factors and terminal bridge
         run: lake build FalsifaiC7.Endpoint FalsifaiC7.Factors FalsifaiC7.TerminalBridge
       - name: Generate exact side-code obligations
         run: python3 generate_sidebooks.py
-      - name: Prove side-book cardinalities and independence
+      - name: Prove largest side-book first with the exact bitset checker
+        run: lake build FalsifaiC7.Generated.Side9
+      - name: Prove all side-book cardinalities and independence
         run: lake build FalsifaiC7.GeneratedSides

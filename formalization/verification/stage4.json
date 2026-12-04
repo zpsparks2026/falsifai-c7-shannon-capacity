@@ -1,0 +1,71 @@
+{
+  "schema": "c7-lean-stage-receipt-v1",
+  "stage": 4,
+  "commit": "203eee1d815b8cceb4c061cbdd8db8807d6c8677",
+  "run_id": 47234156640,
+  "overall": "cancelled",
+  "standalone": {
+    "job_id": 144708701642,
+    "conclusion": "success"
+  },
+  "lean": {
+    "job_id": 144708701957,
+    "conclusion": "cancelled",
+    "built": [
+      "FalsifaiC7.WordCheck",
+      "FalsifaiC7.MixedProduct",
+      "FalsifaiC7.Endpoint",
+      "FalsifaiC7.TerminalBridge",
+      "FalsifaiC7.Factors",
+      "FalsifaiC7.Generated.Side3",
+      "FalsifaiC7.Generated.Side4",
+      "FalsifaiC7.Generated.Side5",
+      "FalsifaiC7.Generated.Side6",
+      "FalsifaiC7.Generated.Side7"
+    ],
+    "wordCheckAxioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sideBooks": {
+      "passed": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "notCompleted": [
+        8,
+        9
+      ],
+      "verifiedClaims": [
+        "physicalSize (J)",
+        "physicalIndependence"
+      ],
+      "nativeEvaluation": true
+    },
+    "reason": "Job cancelled after 90-minute configured limit; no mathematical rejection recorded."
+  },
+  "repair": {
+    "method": "Bitset column masks computed from row vector inside Lean; prove testBit semantics, index separation, nodup and construction of BPZ Code.",
+    "mathematicalCertificateChanged": false,
+    "axiomsAdded": false,
+    "buildStatus": "pending",
+    "abstractAlgorithmTest": {
+      "cases": 4096,
+      "validCases": 897,
+      "duplicatesRejected": 4088,
+      "scope": "External JS comparison of abstract bitset computation against exhaustive pair enumeration; not execution of Lean code."
+    }
+  },
+  "remaining": [
+    "successful fast checker compilation",
+    "side8 and side9",
+    "physical Q parity",
+    "ten-dimensional exchange proof",
+    "concrete recursive compatibility and terminal instantiation",
+    "unconditional bound",
+    "native evaluation trust elimination"
+  ]
+}
