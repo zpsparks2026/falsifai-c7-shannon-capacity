@@ -8,6 +8,8 @@ open scoped BigOperators
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 set_option synthInstance.maxSize 8000
+-- Style-only linter; do not normalize large finite sets for variable names.
+set_option linter.constructorNameAsVariable false
 
 def evenPair : Finset Point := evenProduct evenBase oddBase evenBase oddBase
 

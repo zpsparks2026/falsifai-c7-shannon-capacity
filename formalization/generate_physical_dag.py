@@ -248,7 +248,8 @@ def emit_physical(spec, cert):
     rep_import=flush_chunks("Reps",split_decls(lines),[f"import {node_import}"])
     lines=[]
     n=len(ports)
-    put(f"def tokenBlocks : Fin {n} → Nat := !["+",".join(str(p["width"]//5) for p in ports)+"]",
+    put(f"def tokenBlocksTable : Vector Nat {n} := #v["+",".join(str(p["width"]//5) for p in ports)+"]",
+        f"def tokenBlocks (a : Fin {n}) : Nat := tokenBlocksTable[a.val]'a.isLt",
         f"theorem tokenWidthBlocks : ∀ a : Fin {n}, GeneratedTerminal.tokenWidth a = 5*tokenBlocks a := by decide",
         f"noncomputable def tokenSet (a : Fin {n}) : Finset (Fin (tokenBlocks a) → BaseC7.Code) := by",
         "  fin_cases a",

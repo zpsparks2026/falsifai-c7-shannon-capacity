@@ -226,14 +226,39 @@ def emit_terminal(spec):
         "example : decodeRows \"0,42,12345,\" = #[0,42,12345] := by decide",
         "example : decodeHex \"1a0f\" = 6671 := by decide",
     ])
-    emit_module("Tokens", ["FalsifaiC7.BatchCheck", "FalsifaiC7.TerminalBridge"], [
-        f"def tokenWidth : Fin {n} → Nat := "+lean_vec([p["width"] for p in ports]),
-        f"def tokenWeight : Fin {n} → Nat := "+lean_vec([p["w"] for p in ports]),
-        f"def sepMasks : Fin {n} → Nat := "+lean_vec([sum(1<<b for b in range(n) if (a,b) in reasons) for a in range(n)]),
+    # Matrix-style ![...] notation on 87 dependent Fin entries was the
+    # remaining suspected elaboration bottleneck. Array-backed Vector
+    # literals compiled successfully for the larger mask tables in run 11.
+    # Keep widths/weights transparent for the physical proof's change steps.
+    widths = [p["width"] for p in ports]
+    values = [p["w"] for p in ports]
+    relation = [sum(1<<b for b in range(n) if (a,b) in reasons) for a in range(n)]
+    def table(xs):
+        assert len(xs) == n
+        return "#v["+", ".join(map(str,xs))+"]"
+    emit_module("TokenWidths", ["FalsifaiC7.BatchCheck"], [
+        f"def tokenWidthTable : Vector Nat {n} := "+table(widths),
+        f"def tokenWidth (a : Fin {n}) : Nat := tokenWidthTable[a.val]'a.isLt",
+        f"example : tokenWidth 0 = {widths[0]} := by rfl",
+        f"example : tokenWidth {n-1} = {widths[-1]} := by rfl",
+    ])
+    emit_module("TokenWeights", ["FalsifaiC7.BatchCheck"], [
+        f"def tokenWeightTable : Vector Nat {n} := "+table(values),
+        f"def tokenWeight (a : Fin {n}) : Nat := tokenWeightTable[a.val]'a.isLt",
+        f"example : tokenWeight 0 = {values[0]} := by rfl",
+        f"example : tokenWeight {n-1} = {values[-1]} := by rfl",
+    ])
+    emit_module("TokenMasks", ["FalsifaiC7.BatchCheck"], [
+        f"opaque sepMasksTable : Vector Nat {n} := "+table(relation),
+        f"def sepMasks (a : Fin {n}) : Nat := sepMasksTable[a.val]'a.isLt",
         f"def sep (a b : Fin {n}) : Bool := (sepMasks a).testBit b.val",
+    ])
+    emit_module("Tokens", [ns+".TokenWidths", ns+".TokenWeights", ns+".TokenMasks",
+                           "FalsifaiC7.TerminalBridge"], [
         f"def alignedWeight (i : Fin 10) (a : Fin {n}) : Nat :=",
         "  if tokenWidth a = FalsifaiC7.widths i then tokenWeight a else 0",
         "theorem sepIrrefl : ∀ a, sep a a = false := by native_decide",
+        "#print axioms sepIrrefl",
     ])
     chunks = [nums[i:i+512] for i in range(0,m,512)]
     raw_modules = []

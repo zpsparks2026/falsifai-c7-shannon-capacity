@@ -64,7 +64,7 @@ jobs:
           if grep -q 'sorryAx' /tmp/physical-parity.log; then exit 1; fi
   ten:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: formalization
@@ -79,14 +79,52 @@ jobs:
         run: |
           lake update
           lake exe cache get
+      - name: Resume verified run 11 rectangular core
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-75c996bae6fb9cb6c3f1b8138af9bfced65e86e1-core
+      - name: Resume same-commit ten-coordinate checkpoints
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-complete
+          restore-keys: |
+            c7-ten-${{ runner.os }}-${{ github.sha }}-
       - name: Compile ten-coordinate rectangular core
+        timeout-minutes: 25
         run: lake build FalsifaiC7.TenSideCore
       - name: Preserve rectangular core checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-core
-      - name: Verify exchange data and independence
+      - name: Compile exchange data
+        timeout-minutes: 10
+        run: lake build FalsifaiC7.TenSideData
+      - name: Preserve exact exchange data checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-data
+      - name: Verify finite insertion, deletion and pair checks
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.TenSideFiniteBasic
+      - name: Preserve finite exchange checks
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-finite-basic
+      - name: Verify every insertion conflict fibre
+        timeout-minutes: 25
+        run: lake build FalsifaiC7.TenSideFinite
+      - name: Preserve fibre checks
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-finite
+      - name: Prove exchanged side independence and cardinality
+        timeout-minutes: 25
         run: lake build FalsifaiC7.TenSideExchange
       - name: Preserve exchange checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -94,6 +132,7 @@ jobs:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-exchange
       - name: Verify exact avoidance and assemble
+        timeout-minutes: 35
         run: |
           set -o pipefail
           lake build FalsifaiC7.TenSide FalsifaiC7.Assembly 2>&1 | tee /tmp/ten.log
@@ -122,13 +161,46 @@ jobs:
           lake exe cache get
       - name: Reconstruct exact terminal data and witness relation
         run: python3 generate_recursive.py
-      - name: Compile compact sharded terminal data
+      - name: Resume source-pinned terminal checkpoints
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-complete
+          restore-keys: |
+            c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-
+      - name: Compile compact row and mask shards
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.GeneratedTerminal.Packed FalsifaiC7.GeneratedTerminal.Raw0 FalsifaiC7.GeneratedTerminal.Raw1 FalsifaiC7.GeneratedTerminal.Raw2 FalsifaiC7.GeneratedTerminal.Raw3 FalsifaiC7.GeneratedTerminal.Raw4 FalsifaiC7.GeneratedTerminal.Raw5 FalsifaiC7.GeneratedTerminal.Masks0 FalsifaiC7.GeneratedTerminal.Masks1 FalsifaiC7.GeneratedTerminal.Masks2 FalsifaiC7.GeneratedTerminal.Masks3 FalsifaiC7.GeneratedTerminal.Masks4 FalsifaiC7.GeneratedTerminal.Masks5 FalsifaiC7.GeneratedTerminal.Masks6 FalsifaiC7.GeneratedTerminal.Masks7 FalsifaiC7.GeneratedTerminal.Masks8 FalsifaiC7.GeneratedTerminal.Masks9
+      - name: Preserve compiled row and mask shards
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-packed
+      - name: Compile token width table
+        timeout-minutes: 10
+        run: lake build FalsifaiC7.GeneratedTerminal.TokenWidths
+      - name: Compile token weight table
+        timeout-minutes: 10
+        run: lake build FalsifaiC7.GeneratedTerminal.TokenWeights
+      - name: Compile token separation mask table
+        timeout-minutes: 10
+        run: lake build FalsifaiC7.GeneratedTerminal.TokenMasks
+      - name: Verify token separation irreflexivity
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.GeneratedTerminal.Tokens
+      - name: Preserve compiled token metadata
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-tokens
+      - name: Assemble and verify terminal data
+        timeout-minutes: 15
         run: lake build FalsifaiC7.GeneratedTerminal.Data
       - name: Preserve terminal data checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-data
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-data
       - name: Check terminal batches 0-3
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch0 FalsifaiC7.GeneratedTerminal.Batch1 FalsifaiC7.GeneratedTerminal.Batch2 FalsifaiC7.GeneratedTerminal.Batch3
@@ -136,7 +208,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b3
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b3
       - name: Check terminal batches 4-7
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch4 FalsifaiC7.GeneratedTerminal.Batch5 FalsifaiC7.GeneratedTerminal.Batch6 FalsifaiC7.GeneratedTerminal.Batch7
@@ -144,7 +216,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b7
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b7
       - name: Check terminal batches 8-11
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch8 FalsifaiC7.GeneratedTerminal.Batch9 FalsifaiC7.GeneratedTerminal.Batch10 FalsifaiC7.GeneratedTerminal.Batch11
@@ -152,7 +224,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b11
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b11
       - name: Check terminal batches 12-15
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch12 FalsifaiC7.GeneratedTerminal.Batch13 FalsifaiC7.GeneratedTerminal.Batch14 FalsifaiC7.GeneratedTerminal.Batch15
@@ -160,7 +232,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b15
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b15
       - name: Check terminal batches 16-19
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch16 FalsifaiC7.GeneratedTerminal.Batch17 FalsifaiC7.GeneratedTerminal.Batch18 FalsifaiC7.GeneratedTerminal.Batch19
@@ -168,7 +240,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b19
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b19
       - name: Check terminal batches 20-23
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch20 FalsifaiC7.GeneratedTerminal.Batch21 FalsifaiC7.GeneratedTerminal.Batch22 FalsifaiC7.GeneratedTerminal.Batch23
@@ -176,7 +248,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b23
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b23
       - name: Check terminal batches 24-27
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch24 FalsifaiC7.GeneratedTerminal.Batch25 FalsifaiC7.GeneratedTerminal.Batch26 FalsifaiC7.GeneratedTerminal.Batch27
@@ -184,7 +256,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b27
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b27
       - name: Check terminal batches 28-31
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch28 FalsifaiC7.GeneratedTerminal.Batch29 FalsifaiC7.GeneratedTerminal.Batch30 FalsifaiC7.GeneratedTerminal.Batch31
@@ -192,7 +264,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b31
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b31
       - name: Check terminal batches 32-35
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch32 FalsifaiC7.GeneratedTerminal.Batch33 FalsifaiC7.GeneratedTerminal.Batch34 FalsifaiC7.GeneratedTerminal.Batch35
@@ -200,7 +272,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b35
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b35
       - name: Check terminal batches 36-39
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch36 FalsifaiC7.GeneratedTerminal.Batch37 FalsifaiC7.GeneratedTerminal.Batch38 FalsifaiC7.GeneratedTerminal.Batch39
@@ -208,7 +280,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b39
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b39
       - name: Check terminal batches 40-42
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch40 FalsifaiC7.GeneratedTerminal.Batch41 FalsifaiC7.GeneratedTerminal.Batch42
@@ -216,7 +288,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-b42
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-b42
       - name: Join terminal coverage and prove exact mass and conditional capacity
         timeout-minutes: 40
         run: |
@@ -227,7 +299,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-complete
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-complete
   dag:
     needs: [ten, parity]
     runs-on: ubuntu-latest
@@ -266,8 +338,10 @@ jobs:
           python3 generate_recursive.py
           python3 generate_physical_dag.py
       - name: Compile physical assembly and token transport
+        timeout-minutes: 40
         run: lake build FalsifaiC7.TokenTransport
       - name: Check actual recursive gadget realizations and positive token separations
+        timeout-minutes: 150
         run: |
           set -o pipefail
           lake build FalsifaiC7.GeneratedDAG.Realisation 2>&1 | tee /tmp/dag.log
@@ -299,7 +373,7 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-complete
+          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-complete
       - name: Restore actual physical realization checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
