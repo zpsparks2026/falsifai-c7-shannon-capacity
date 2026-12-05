@@ -62,9 +62,14 @@ jobs:
           set -o pipefail
           lake build FalsifaiC7.GeneratedPhysical 2>&1 | tee /tmp/physical-parity.log
           if grep -q 'sorryAx' /tmp/physical-parity.log; then exit 1; fi
+      - name: Preserve verified physical parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
   ten:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 180
     defaults:
       run:
         working-directory: formalization
@@ -79,11 +84,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 11 rectangular core
+      - name: Resume verified run 12 exchange and fibre checks
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-75c996bae6fb9cb6c3f1b8138af9bfced65e86e1-core
+          key: c7-ten-${{ runner.os }}-35174541e60c2f27f6ce5564eada003960a1dd60-finite
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -123,19 +128,67 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-finite
+      - name: Derive removal membership and insertion freshness
+        timeout-minutes: 10
+        run: lake build FalsifaiC7.TenSideMembership
+      - name: Preserve membership checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-membership
+      - name: Prove insertion independence
+        timeout-minutes: 10
+        run: lake build FalsifaiC7.TenSideAdded
+      - name: Preserve added checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-added
+      - name: Derive removal of every conflict
+        timeout-minutes: 10
+        run: lake build FalsifaiC7.TenSideConflicts
+      - name: Preserve conflicts checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-conflicts
       - name: Prove exchanged side independence and cardinality
-        timeout-minutes: 25
+        timeout-minutes: 10
         run: lake build FalsifaiC7.TenSideExchange
       - name: Preserve exchange checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-exchange
-      - name: Verify exact avoidance and assemble
-        timeout-minutes: 35
+      - name: Prove rectangular core avoidance
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.TenSideAvoidCore
+      - name: Preserve avoid-core checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-avoid-core
+      - name: Verify changed-point avoidance
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.TenSideAvoidChanges
+      - name: Preserve avoid-changes checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-avoid-changes
+      - name: Join exact ten-coordinate avoidance
+        timeout-minutes: 10
+        run: lake build FalsifaiC7.TenSide
+      - name: Preserve avoid-final checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-avoid-final
+      - name: Assemble and audit physical side proofs
+        timeout-minutes: 20
         run: |
           set -o pipefail
-          lake build FalsifaiC7.TenSide FalsifaiC7.Assembly 2>&1 | tee /tmp/ten.log
+          lake build FalsifaiC7.Assembly 2>&1 | tee /tmp/ten.log
           if grep -q 'sorryAx' /tmp/ten.log; then exit 1; fi
       - name: Preserve verified assembly checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -330,6 +383,11 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-complete
+      - name: Restore verified physical parity checkpoint
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
       - name: Generate all frozen certificate proof obligations
         run: |
           python3 -m py_compile generate_sidebooks.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
