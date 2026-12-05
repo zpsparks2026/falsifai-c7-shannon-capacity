@@ -108,9 +108,16 @@ theorem paritySplit (E O : Finset V) (m n : Nat) (b : Bool) :
     constructor
     · intro h
       obtain ⟨z,hz,hp⟩ := Finset.mem_image.mp h
-      have hz' := congrArg (strongPower_add_iso G m n).symm hp
+      have hx : (fun i : Fin m => z (Fin.castAdd n i)) = x := congrArg Prod.fst hp
+      have hy : (fun j : Fin n => z (Fin.natAdd m j)) = y := congrArg Prod.snd hp
+      have hsplit : Fin.append (fun i : Fin m => z (Fin.castAdd n i))
+          (fun j : Fin n => z (Fin.natAdd m j)) = z :=
+        Fin.append_castAdd_natAdd
       have hh : z = Fin.append x y := by
-        simpa [strongPower_add_iso,splitEquiv,Fin.append] using hz'
+        calc
+          z = Fin.append (fun i : Fin m => z (Fin.castAdd n i))
+              (fun j : Fin n => z (Fin.natAdd m j)) := hsplit.symm
+          _ = Fin.append x y := by rw [hx,hy]
       simpa only [hh] using hz
     · intro h
       refine Finset.mem_image.mpr ⟨Fin.append x y,h,?_⟩
@@ -342,7 +349,10 @@ theorem codeFarCard (k : Nat) (K : ShannonBounds.Code (Fin 21) FalsifaiC7.Factor
       z (Finset.mem_filter.mp hz).1 z (Finset.mem_filter.mp hz').1 (Or.inl rfl)
   change ((K.C.biUnion (wordSet transformedRealisation)).filter
       (fun x => hit (strongPower G5 (k+1)) N x = false)).card = _
-  rw [Finset.filter_biUnion,Finset.card_biUnion hd]
+  rw [Finset.filter_biUnion]
+  change (K.C.biUnion (fun a => far (strongPower G5 (k+1))
+    (wordSet transformedRealisation a) N)).card = _
+  rw [Finset.card_biUnion hd]
   exact Finset.sum_congr rfl (fun x _ => rowFarCard k x)
 
 #print axioms paritySplit
