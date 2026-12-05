@@ -33,7 +33,11 @@ theorem cardinalImageFor (e : G ≃g H) (S : Finset V) :
 theorem farCardImageFor (e : G ≃g H) (S : Finset V) (N : Finset W) :
     (far H (S.image e) N).card = (far G S (N.image e.symm)).card := by
   have h := farImage e.symm (S.image e) N
-  rw [imageInverse e.toEquiv S] at h
+  -- Use the exact graph-isomorphism coercions in the rewrite pattern.
+  -- Rewriting directly with the Equiv lemma does not match these coercions.
+  have hi := imageInverse e.toEquiv S
+  change (S.image e).image e.symm = S at hi
+  rw [hi] at h
   have hh := congrArg Finset.card h
   rw [Finset.card_image_of_injective _ e.symm.injective] at hh
   exact hh.symm
