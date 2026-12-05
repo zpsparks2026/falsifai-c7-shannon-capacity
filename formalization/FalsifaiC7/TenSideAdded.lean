@@ -14,6 +14,7 @@ set_option linter.constructorNameAsVariable false
 
 /-- Prove the list-check implication before specializing to concrete sets. -/
 theorem independentOfList {V : Type*} [Fintype V] [DecidableEq V]
+    [BEq V] [LawfulBEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (b : V → V → Bool)
     (hb : ∀ p q, b p q = true ↔ conflict G p q)
     (xs : List V)

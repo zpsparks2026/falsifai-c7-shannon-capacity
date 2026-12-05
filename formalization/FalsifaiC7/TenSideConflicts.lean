@@ -14,7 +14,7 @@ set_option linter.constructorNameAsVariable false
 
 /-- The generic fibre check is sound for any two lists and predicates.
     No concrete graph or factor set is reduced in this argument. -/
-theorem fibreListSound {V : Type*} [DecidableEq V]
+theorem fibreListSound {V : Type*} [BEq (V × V)] [LawfulBEq (V × V)]
     (xs ys : List V) (a b : V → Bool) (ds : List (V × V))
     (h : (xs.filter a).all (fun x => (ys.filter b).all
       (fun y => ds.contains (x,y))) = true)
