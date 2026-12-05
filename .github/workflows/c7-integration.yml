@@ -51,11 +51,11 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Resume verified run 14 physical parity
+      - name: Resume verified run 15 physical parity
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-ac1ec30f647a80fb5d79e2905b2e61acf2370df2-complete
+          key: c7-parity-${{ runner.os }}-13d10ab7cb63b65d9d8cec9e919d09f7ffbc0b88-complete
       - name: Compile geometric parity bridge
         run: lake build FalsifaiC7.PhysicalParity
       - name: Generate exact physical Q obligations
@@ -89,11 +89,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 14 full symbolic exchange
+      - name: Resume verified run 15 exact avoidance components
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-ac1ec30f647a80fb5d79e2905b2e61acf2370df2-exchange
+          key: c7-ten-${{ runner.os }}-13d10ab7cb63b65d9d8cec9e919d09f7ffbc0b88-avoid-changes
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -189,6 +189,14 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-avoid-final
+      - name: Compile actual base and ordinary parity assembly
+        timeout-minutes: 20
+        run: lake build FalsifaiC7.AssemblyBase
+      - name: Preserve ordinary assembly checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-assembly-base
       - name: Assemble and audit physical side proofs
         timeout-minutes: 20
         run: |
@@ -393,6 +401,13 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
+      - name: Resume same-commit physical DAG checkpoint
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-complete
+          restore-keys: |
+            c7-dag-${{ runner.os }}-${{ github.sha }}-
       - name: Generate all frozen certificate proof obligations
         run: |
           python3 -m py_compile generate_sidebooks.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
@@ -402,7 +417,46 @@ jobs:
           python3 generate_physical_dag.py
       - name: Compile physical assembly and token transport
         timeout-minutes: 40
-        run: lake build FalsifaiC7.TokenTransport
+        run: |
+          lake build FalsifaiC7.TokenTransport
+      - name: Preserve physical transport checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-transport
+      - name: Compile canonical physical gadget nodes
+        timeout-minutes: 75
+        run: |
+          set -euo pipefail
+          last=$(find FalsifaiC7/GeneratedDAG -maxdepth 1 -type f -name 'Nodes[0-9]*.lean' -printf '%f\n' | sort -V | tail -n 1)
+          test -n "$last"
+          lake build "FalsifaiC7.GeneratedDAG.${last%.lean}"
+      - name: Preserve physical nodes checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-nodes
+      - name: Compile representatives and physical cross proofs
+        timeout-minutes: 75
+        run: |
+          set -euo pipefail
+          last=$(find FalsifaiC7/GeneratedDAG -maxdepth 1 -type f -name 'Reps[0-9]*.lean' -printf '%f\n' | sort -V | tail -n 1)
+          test -n "$last"
+          lake build "FalsifaiC7.GeneratedDAG.${last%.lean}"
+      - name: Preserve physical reps checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-reps
+      - name: Compile all concrete token sets, independence and weights
+        timeout-minutes: 45
+        run: |
+          lake build FalsifaiC7.GeneratedDAG.Tokens
+      - name: Preserve physical tokens checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-tokens
       - name: Check actual recursive gadget realizations and positive token separations
         timeout-minutes: 150
         run: |

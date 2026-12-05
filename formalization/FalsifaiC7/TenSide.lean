@@ -11,15 +11,33 @@ set_option synthInstance.maxSize 8000
 -- Style-only linter; do not normalize large finite sets for variable names.
 set_option linter.constructorNameAsVariable false
 
-theorem farDiff : far G10 kept evenPair = far G10 core evenPair \ far G10 drops evenPair := by
+section GenericAvoidance
+variable {V : Type*} [Fintype V] [DecidableEq V]
+variable (G : SimpleGraph V) [DecidableRel G.Adj]
+
+/-- Filter identities are proved on arbitrary sets. Elaborating these
+    equalities after substituting the physical code forces large reductions. -/
+theorem farDiffGeneric (C D N : Finset V) :
+    far G (C \ D) N = far G C N \ far G D N := by
   ext p
-  simp only [kept,far,Finset.mem_filter,Finset.mem_sdiff]
+  simp only [far,Finset.mem_filter,Finset.mem_sdiff]
   tauto
 
-theorem farSideUnion : far G10 side evenPair = far G10 kept evenPair ∪ far G10 adds evenPair := by
+theorem farUnionGeneric (K A N : Finset V) :
+    far G (K ∪ A) N = far G K N ∪ far G A N := by
   ext p
-  simp only [side,far,Finset.mem_filter,Finset.mem_union]
+  simp only [far,Finset.mem_filter,Finset.mem_union]
   tauto
+end GenericAvoidance
+
+theorem farDiff : far G10 kept evenPair = far G10 core evenPair \ far G10 drops evenPair :=
+  farDiffGeneric G10 core drops evenPair
+
+theorem farSideUnion : far G10 side evenPair = far G10 kept evenPair ∪ far G10 adds evenPair :=
+  farUnionGeneric G10 kept adds evenPair
+
+#print axioms farDiffGeneric
+#print axioms farUnionGeneric
 
 theorem sideFarCard : (far G10 side evenPair).card = 27512 := by
   have hd : Disjoint (far G10 kept evenPair) (far G10 adds evenPair) := by
