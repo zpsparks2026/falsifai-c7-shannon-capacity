@@ -51,11 +51,11 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Resume verified run 15 physical parity
+      - name: Resume verified run 16 physical parity
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-13d10ab7cb63b65d9d8cec9e919d09f7ffbc0b88-complete
+          key: c7-parity-${{ runner.os }}-4c30a39a47b6f6acd6c74b62d1b280ba16b9cf09-complete
       - name: Compile geometric parity bridge
         run: lake build FalsifaiC7.PhysicalParity
       - name: Generate exact physical Q obligations
@@ -89,11 +89,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 15 exact avoidance components
+      - name: Resume verified run 16 ordinary assembly
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-13d10ab7cb63b65d9d8cec9e919d09f7ffbc0b88-avoid-changes
+          key: c7-ten-${{ runner.os }}-4c30a39a47b6f6acd6c74b62d1b280ba16b9cf09-assembly-base
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -197,6 +197,30 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-assembly-base
+      - name: Compile two-coordinate graph isomorphism and parity transport
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.AssemblyTwoIso
+      - name: Preserve two-iso checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-two-iso
+      - name: Prove generic graph image transport
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.AssemblyGraphTransport
+      - name: Preserve graph-transport checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-graph-transport
+      - name: Transport actual exchanged side and its exact counts
+        timeout-minutes: 15
+        run: lake build FalsifaiC7.AssemblySideTwo
+      - name: Preserve side-two checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-side-two
       - name: Assemble and audit physical side proofs
         timeout-minutes: 20
         run: |
