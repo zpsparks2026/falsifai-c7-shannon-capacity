@@ -165,7 +165,7 @@ def emit_physical(spec, cert):
             rhs=(f"mixedPowerAuxSep node{l} node{s} node{t} node{r} {fs} {ft} {h} {v1} {h2} {v2}"
                  f" {L(a)} {L(b)} (by decide) (by decide) (by decide) {rec} {hh} {hv}")
         name=f"cross{i}{a}_{j}{b}"
-        put(f"theorem {name} : Sep (strongPower G5 {width(i)}) (node{i}.P {L(a)}) (node{j}.P {L(b)}) :=",
+        put(f"theorem {name} : ShannonBounds.Sep (strongPower G5 {width(i)}) (node{i}.P {L(a)}) (node{j}.P {L(b)}) :=",
             "  "+rhs)
         cross_memo[key]=name
         return name
@@ -270,7 +270,7 @@ def emit_physical(spec, cert):
         "  pad k (tokenSet a)",
         "structure EdgeWitness where",
         f"  a : Fin {n}",f"  b : Fin {n}",
-        "  sound : ∀ k : Nat, Sep (strongPower G5 k) (atWidth k a) (atWidth k b)")
+        "  sound : ∀ k : Nat, ShannonBounds.Sep (strongPower G5 k) (atWidth k a) (atWidth k b)")
     (out/"Tokens.lean").write_text("\n".join([f"import {rep_import}",f"namespace {ns}"]+head+lines+[f"end {ns}"])+"\n")
     # EdgeWitness only stores two indices and a proof field. Its executable
     # projection is therefore independent of the noncomputable physical sets.
@@ -287,7 +287,7 @@ def emit_physical(spec, cert):
         f"def edgePairs : List (Fin {n} × Fin {n}) := allEdges.map (fun e => (e.a,e.b))",
         f"theorem relationMatches : ∀ a b : Fin {n}, GeneratedTerminal.sep a b = edgePairs.contains (a,b) := by native_decide",
         f"theorem actualTokenSep (a b : Fin {n}) (h : GeneratedTerminal.sep a b = true) (k : Nat) :",
-        "    Sep (strongPower G5 k) (atWidth k a) (atWidth k b) := by",
+        "    ShannonBounds.Sep (strongPower G5 k) (atWidth k a) (atWidth k b) := by",
         "  rw [relationMatches] at h",
         "  have hm : (a,b) ∈ edgePairs := by simpa using h",
         "  change (a,b) ∈ allEdges.map (fun e => (e.a,e.b)) at hm",

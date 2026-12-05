@@ -32,12 +32,12 @@ theorem padIndependent {l : Nat} {S : Finset (Fin l → BaseC7.Code)}
   · simp [pad,he]
 
 theorem padSep {l : Nat} {S T : Finset (Fin l → BaseC7.Code)}
-    (h : Sep (strongPower G5 l) S T) (k : Nat) :
-    Sep (strongPower G5 k) (pad k S) (pad k T) := by
+    (h : ShannonBounds.Sep (strongPower G5 l) S T) (k : Nat) :
+    ShannonBounds.Sep (strongPower G5 k) (pad k S) (pad k T) := by
   by_cases he : l = k
   · subst k
     simpa [pad,resizeSet] using h
-  · simp [pad,he,Sep]
+  · simp [pad,he,ShannonBounds.Sep]
 
 theorem padCard (k : Nat) {l : Nat} (S : Finset (Fin l → BaseC7.Code)) :
     (pad k S).card = if l = k then S.card else 0 := by

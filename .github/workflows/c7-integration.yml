@@ -51,11 +51,11 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Resume verified run 17 physical parity
+      - name: Resume verified run 18 physical parity
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-1af0ab2ab3d1fbafc778cc664021b39a648f3f66-complete
+          key: c7-parity-${{ runner.os }}-f4c92036962f262707aa4e9d9aabca84b06200e6-complete
       - name: Compile geometric parity bridge
         run: lake build FalsifaiC7.PhysicalParity
       - name: Generate exact physical Q obligations
@@ -89,11 +89,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 17 two-coordinate graph isomorphism
+      - name: Resume verified run 18 complete ten-coordinate assembly
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-1af0ab2ab3d1fbafc778cc664021b39a648f3f66-two-iso
+          key: c7-ten-${{ runner.os }}-f4c92036962f262707aa4e9d9aabca84b06200e6-complete
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
