@@ -19,7 +19,8 @@ def avoidPair (p : Point) : Bool :=
 
 theorem farPair (S : Finset Point) : far G10 S evenPair = S.filter (fun p => avoidPair p = true) := by
   ext p
-  simp only [far,evenPair,evenProduct,hitUnion,hitProduct,avoidPair,Finset.mem_filter,Bool.not_eq_true]
+  have hnot (b : Bool) : ((!b) = true) ↔ b = false := by cases b <;> decide
+  simp only [far,evenPair,evenProduct,hitUnion,hitProduct,avoidPair,Finset.mem_filter,hnot]
 
 def tHist (i : Fin 21) : Counts :=
   Counts.ofProfile (profile (tSet i) (graphMask G5 evenBase oddBase))
@@ -30,14 +31,32 @@ def tExpected : Fin 7 → Counts :=
 
 theorem tHistMatches : ∀ i : Fin 7, tHist ⟨i.val,by omega⟩ = tExpected i := by native_decide
 
-theorem rectFarCard (i : Fin 7) : (far G10 (rect i) evenPair).card =
-    ((tHist (rectLabels i).1).mul (tHist (rectLabels i).2)).avoid := by
-  change ((rect i).filter (fun x => (graphMask G10 evenPair
-      (oddProduct evenBase oddBase evenBase oddBase) x).1 = false)).card = _
+/-- Exact rectangle avoidance follows from the already verified four-state
+    convolution, with all graph and set data abstract during elaboration. -/
+theorem productFarCard {V W : Type*} [Fintype V] [DecidableEq V]
+    [Fintype W] [DecidableEq W]
+    (G : SimpleGraph V) [DecidableRel G.Adj]
+    (H : SimpleGraph W) [DecidableRel H.Adj]
+    (S E O : Finset V) (T E' O' : Finset W) :
+    (far (strongProd G H) (S ×ˢ T) (evenProduct E O E' O')).card =
+      ((Counts.ofProfile (profile S (graphMask G E O))).mul
+        (Counts.ofProfile (profile T (graphMask H E' O')))).avoid := by
+  change ((S ×ˢ T).filter (fun x => (graphMask (strongProd G H)
+    (evenProduct E O E' O') (oddProduct E O E' O') x).1 = false)).card = _
   rw [cardAvoidEven]
-  unfold rect evenPair
-  rw [graphProfileProduct,graphProfileProduct]
-  simp [Counts.avoid,Counts.mul,Counts.ofProfile,tHist,Counts.get_ofProfile]
+  let a := Counts.ofProfile (profile S (graphMask G E O))
+  let b := Counts.ofProfile (profile T (graphMask H E' O'))
+  change _ = (a.mul b).get (false,false) + (a.mul b).get (false,true)
+  have ha : a.get = profile S (graphMask G E O) :=
+    funext (Counts.get_ofProfile _)
+  have hb : b.get = profile T (graphMask H E' O') :=
+    funext (Counts.get_ofProfile _)
+  rw [graphProfileProduct,graphProfileProduct,Counts.get_mul,Counts.get_mul,ha,hb]
+
+theorem rectFarCard (i : Fin 7) : (far G10 (rect i) evenPair).card =
+    ((tHist (rectLabels i).1).mul (tHist (rectLabels i).2)).avoid :=
+  productFarCard G5 G5 (tSet (rectLabels i).1) evenBase oddBase
+    (tSet (rectLabels i).2) evenBase oddBase
 
 theorem coreFarCard : (far G10 core evenPair).card = 27480 := by
   have hd : ∀ i ∈ (Finset.univ : Finset (Fin 7)), ∀ j ∈ (Finset.univ : Finset (Fin 7)), i ≠ j →
@@ -84,6 +103,9 @@ theorem coreFarCard : (far G10 core evenPair).card = 27480 := by
   decide
 
 
+#print axioms farPair
+#print axioms productFarCard
+#print axioms rectFarCard
 #print axioms coreFarCard
 
 end FalsifaiC7.TenSide
