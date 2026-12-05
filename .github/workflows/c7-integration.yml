@@ -79,11 +79,30 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Verify actual ten-coordinate exchanges, cardinality and avoidance
+      - name: Compile ten-coordinate rectangular core
+        run: lake build FalsifaiC7.TenSideCore
+      - name: Preserve rectangular core checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-core
+      - name: Verify exchange data and independence
+        run: lake build FalsifaiC7.TenSideExchange
+      - name: Preserve exchange checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-exchange
+      - name: Verify exact avoidance and assemble
         run: |
           set -o pipefail
           lake build FalsifaiC7.TenSide FalsifaiC7.Assembly 2>&1 | tee /tmp/ten.log
           if grep -q 'sorryAx' /tmp/ten.log; then exit 1; fi
+      - name: Preserve verified assembly checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-complete
   terminal:
     runs-on: ubuntu-latest
     timeout-minutes: 240
@@ -103,8 +122,13 @@ jobs:
           lake exe cache get
       - name: Reconstruct exact terminal data and witness relation
         run: python3 generate_recursive.py
-      - name: Compile terminal data
+      - name: Compile compact sharded terminal data
         run: lake build FalsifaiC7.GeneratedTerminal.Data
+      - name: Preserve terminal data checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-data
       - name: Check terminal batches 0-3
         timeout-minutes: 25
         run: lake build FalsifaiC7.GeneratedTerminal.Batch0 FalsifaiC7.GeneratedTerminal.Batch1 FalsifaiC7.GeneratedTerminal.Batch2 FalsifaiC7.GeneratedTerminal.Batch3
@@ -199,7 +223,13 @@ jobs:
           set -o pipefail
           lake build FalsifaiC7.GeneratedTerminal.Final 2>&1 | tee /tmp/terminal.log
           if grep -q 'sorryAx' /tmp/terminal.log; then exit 1; fi
+      - name: Preserve complete terminal checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-complete
   dag:
+    needs: [ten, parity]
     runs-on: ubuntu-latest
     timeout-minutes: 240
     defaults:
@@ -223,6 +253,11 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
+      - name: Restore verified assembly checkpoint
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-complete
       - name: Generate all frozen certificate proof obligations
         run: |
           python3 -m py_compile generate_sidebooks.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
@@ -237,6 +272,46 @@ jobs:
           set -o pipefail
           lake build FalsifaiC7.GeneratedDAG.Realisation 2>&1 | tee /tmp/dag.log
           if grep -q 'sorryAx' /tmp/dag.log; then exit 1; fi
+      - name: Preserve actual physical realization checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-complete
+  final:
+    needs: [dag, terminal]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies
+        run: |
+          lake update
+          lake exe cache get
+      - name: Restore terminal coverage checkpoint
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-terminal-${{ runner.os }}-${{ github.sha }}-complete
+      - name: Restore actual physical realization checkpoint
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-complete
+      - name: Regenerate frozen certificate proof obligations
+        run: |
+          python3 -m py_compile generate_sidebooks.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
+          python3 generate_sidebooks.py
+          python3 generate_physical_parity.py
+          python3 generate_recursive.py
+          python3 generate_physical_dag.py
       - name: Check unconditional capacity theorem and disclose transitive axioms
         run: |
           set -o pipefail

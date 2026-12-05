@@ -196,7 +196,7 @@ def emit_physical(spec, cert):
         return chunks
     node_import=flush_chunks("Nodes",split_decls(lines),[
         "import FalsifaiC7.TokenTransport","import FalsifaiC7.GeneratedPhysical",
-        "import FalsifaiC7.GeneratedTerminal.Data"])
+        "import FalsifaiC7.GeneratedTerminal.Tokens"])
     lines=[]
 
     # Canonical representatives use the exact same ordered operand list

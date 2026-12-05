@@ -205,9 +205,28 @@ def emit_terminal(spec):
            "set_option synthInstance.maxSize 8000","set_option exponentiation.threshold 50000"]
     nums = [sum(a*n**j for j,a in enumerate(row)) for row in rows]
     assert len(set(nums)) == m
-    data = ["import FalsifaiC7.BatchCheck","import FalsifaiC7.TerminalBridge",
-            f"namespace {ns}","open FalsifaiC7.BatchCheck FalsifaiC7.WordCheck"]+opt
-    data += [
+    # Store exact decimal rows and hexadecimal masks as compact strings.
+    # The decoder is not trusted for separation: the existing Lean checker
+    # checks every actual decoded row against all actual decoded masks.
+    def emit_module(name, imports, body):
+        lines = ["import "+p for p in imports] + [
+            f"namespace {ns}", "open FalsifaiC7.BatchCheck FalsifaiC7.WordCheck"
+        ] + opt + body + [f"end {ns}"]
+        (out/(name+".lean")).write_text("\n".join(lines)+"\n")
+
+    emit_module("Packed", ["FalsifaiC7.BatchCheck"], [
+        "def decodeRows (s : String) : Array Nat :=",
+        "  (s.toList.foldl (fun (acc : Array Nat × Nat) c =>",
+        "    if c = ',' then (acc.1.push acc.2, 0)",
+        "    else (acc.1, acc.2 * 10 + (c.toNat - '0'.toNat))) (#[], 0)).1",
+        "def decodeHex (s : String) : Nat :=",
+        "  s.toList.foldl (fun v c => v * 16 +",
+        "    (if c.toNat ≤ '9'.toNat then c.toNat - '0'.toNat",
+        "     else c.toNat - 'a'.toNat + 10)) 0",
+        "example : decodeRows \"0,42,12345,\" = #[0,42,12345] := by decide",
+        "example : decodeHex \"1a0f\" = 6671 := by decide",
+    ])
+    emit_module("Tokens", ["FalsifaiC7.BatchCheck", "FalsifaiC7.TerminalBridge"], [
         f"def tokenWidth : Fin {n} → Nat := "+lean_vec([p["width"] for p in ports]),
         f"def tokenWeight : Fin {n} → Nat := "+lean_vec([p["w"] for p in ports]),
         f"def sepMasks : Fin {n} → Nat := "+lean_vec([sum(1<<b for b in range(n) if (a,b) in reasons) for a in range(n)]),
@@ -215,19 +234,45 @@ def emit_terminal(spec):
         f"def alignedWeight (i : Fin 10) (a : Fin {n}) : Nat :=",
         "  if tokenWidth a = FalsifaiC7.widths i then tokenWeight a else 0",
         "theorem sepIrrefl : ∀ a, sep a a = false := by native_decide",
-    ]
-    chunks = [nums[i:i+128] for i in range(0,m,128)]
-    data += [f"def raw{i} : Array Nat := "+lean_array(c) for i,c in enumerate(chunks)]
-    data += [
+    ])
+    chunks = [nums[i:i+512] for i in range(0,m,512)]
+    raw_modules = []
+    for lo in range(0, len(chunks), 8):
+        name = f"Raw{lo//8}"
+        raw_modules.append(name)
+        body = []
+        for i, chunk in enumerate(chunks[lo:lo+8], lo):
+            packed = ",".join(map(str, chunk))+","
+            assert list(map(int, packed[:-1].split(","))) == chunk
+            body.append(f"opaque raw{i} : Array Nat := decodeRows "+json.dumps(packed))
+        emit_module(name, [ns+".Packed"], body)
+
+    mask_modules = []
+    for c, col in enumerate(masks):
+        name = f"Masks{c}"
+        mask_modules.append(name)
+        body = []
+        refs = []
+        for a, z in enumerate(col):
+            if z == 0:
+                refs.append("0")
+            else:
+                h = format(z, "x")
+                assert int(h,16) == z
+                ident = f"mask{c}_{a}"
+                body.append(f"opaque {ident} : Nat := decodeHex "+json.dumps(h))
+                refs.append(ident)
+        body.append(f"opaque column{c} : Vector Nat {n} := #v["+", ".join(refs)+"]")
+        emit_module(name, [ns+".Packed"], body)
+
+    emit_module("Data", [ns+".Tokens"]+[ns+"."+x for x in raw_modules+mask_modules], [
         "opaque raw : Array Nat := "+" ++ ".join(f"raw{i}" for i in range(len(chunks))),
         f"theorem rowCount : raw.size = {m} := by native_decide",
         f"def rowsVector : Vector (Fin {k} → Fin {n}) {m} :=",
         f"  ⟨raw.map (decode {n} {k} (by decide)), by simpa only [Array.size_map] using rowCount⟩",
         f"opaque labelBits : Vector (Vector Nat {n}) {k} :=",
-        "  #v["+",\n    ".join("#v["+", ".join(pack(z) for z in col)+"]" for col in masks)+"]",
-        f"end {ns}",
-    ]
-    (out/"Data.lean").write_text("\n".join(data)+"\n")
+        "  #v["+", ".join(f"column{i}" for i in range(k))+"]",
+    ])
     batches = [(lo,min(512,m-lo)) for lo in range(0,m,512)]
     for b,(lo,l) in enumerate(batches):
         lines = [f"import {ns}.Data",f"namespace {ns}","open FalsifaiC7.BatchCheck"]+opt+[
