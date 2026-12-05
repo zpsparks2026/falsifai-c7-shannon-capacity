@@ -104,6 +104,10 @@ theorem rectDisjoint (i j : Fin 7) (h : i ≠ j) : Disjoint (rect i) (rect j) :=
   intro p hp hq
   exact rectSep i j h p hp p hq (Or.inl rfl)
 
+/- The variable-name style linter attempts an expensive whnf of the concrete
+   core type and hit its separate 200000-heartbeat budget in run 10. The
+   theorem, proof elaboration, kernel checking and axiom audit are unchanged. -/
+set_option linter.constructorNameAsVariable false in
 theorem coreIndependent : G10.IsIndepSet ↑core := by
   intro x hx y hy hn ha
   obtain ⟨i,_,hxi⟩ := Finset.mem_biUnion.mp hx
