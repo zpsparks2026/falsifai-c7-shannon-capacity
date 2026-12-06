@@ -285,10 +285,10 @@ def emit_physical(spec, cert):
         f"def tokenBlocks (a : Fin {n}) : Nat := tokenBlocksTable[a.val]'a.isLt",
         f"theorem tokenWidthBlocks : ∀ a : Fin {n}, GeneratedTerminal.tokenWidth a = 5*tokenBlocks a := by decide",
         f"noncomputable def tokenSet (a : Fin {n}) : Finset (Fin (tokenBlocks a) → BaseC7.Code) :=",
-        *apply_cases([[f"{repnames[p['rep']]}.P {L(p['a'])}"] for p in ports],
+        *apply_cases([[f"({repnames[p['rep']]}.P Letter.{p['a']})"] for p in ports],
                      lambda a: f"Finset (Fin (tokenBlocks {a}) → BaseC7.Code)", "a"),
         f"theorem tokenIndependent (a : Fin {n}) : (strongPower G5 (tokenBlocks a)).IsIndepSet ↑(tokenSet a) :=",
-        *apply_cases([[f"{repnames[p['rep']]}.hindep {L(p['a'])}"] for p in ports],
+        *apply_cases([[f"({repnames[p['rep']]}.hindep Letter.{p['a']})"] for p in ports],
                      lambda a: f"(strongPower G5 (tokenBlocks {a})).IsIndepSet ↑(tokenSet {a})", "a"))
     weight_terms = []
     for p in ports:
