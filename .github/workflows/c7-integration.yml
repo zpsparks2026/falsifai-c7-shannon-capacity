@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Preflight all seven frozen side books and generate proof obligations
         run: |
-          python3 -m py_compile verify_sidebook_inputs.py generate_sidebooks.py generate_physical_parity.py
+          python3 -m py_compile verify_sidebook_inputs.py generate_sidebooks.py generate_side7_arithmetic.py generate_physical_parity.py
           python3 verify_sidebook_inputs.py
           python3 generate_sidebooks.py
           python3 generate_physical_parity.py
@@ -62,11 +62,11 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-7f2126383975a8c5e68bcbe572250b710e145fdb-complete
-      - name: Resume run 32 verified Side7 batches 0 through 8
+      - name: Resume run 33 all Side7 separation batches
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-53f3302585fea9e56be09e9b9109221992f27977-side7-b8
+          key: c7-parity-${{ runner.os }}-c75b95a3026362be185047ab5d728779e8122840-side7-b43
       - name: Resume partial physical parity checkpoint for this commit
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -285,6 +285,94 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b43
+      - name: Check complete Side7 sum transport and raw chunk equality
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7ArithmeticData 2>&1 | tee /tmp/side7-arithmetic-data.log
+          if grep -q 'sorryAx' /tmp/side7-arithmetic-data.log; then exit 1; fi
+      - name: Save side7-arithmetic-data parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-arithmetic-data
+      - name: Kernel-check Side7 Weight chunk groups 0 and 1
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7WeightPart0 FalsifaiC7.Generated.Side7WeightPart1 2>&1 | tee /tmp/side7-weight-g1.log
+          if grep -q 'sorryAx' /tmp/side7-weight-g1.log; then exit 1; fi
+      - name: Save side7-weight-g1 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-weight-g1
+      - name: Kernel-check Side7 Weight chunk groups 2 and 3
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7WeightPart2 FalsifaiC7.Generated.Side7WeightPart3 2>&1 | tee /tmp/side7-weight-g3.log
+          if grep -q 'sorryAx' /tmp/side7-weight-g3.log; then exit 1; fi
+      - name: Save side7-weight-g3 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-weight-g3
+      - name: Kernel-check Side7 Weight chunk groups 4 and 5
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7WeightPart4 FalsifaiC7.Generated.Side7WeightPart5 2>&1 | tee /tmp/side7-weight-g5.log
+          if grep -q 'sorryAx' /tmp/side7-weight-g5.log; then exit 1; fi
+      - name: Save side7-weight-g5 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-weight-g5
+      - name: Assemble exact Side7 physical weight
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7 2>&1 | tee /tmp/side7-weight-complete.log
+          if grep -q 'sorryAx' /tmp/side7-weight-complete.log; then exit 1; fi
+      - name: Save side7-weight-complete parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-weight-complete
+      - name: Kernel-check Side7 Q chunk groups 0 and 1
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7QPart0 FalsifaiC7.Generated.Side7QPart1 2>&1 | tee /tmp/side7-q-g1.log
+          if grep -q 'sorryAx' /tmp/side7-q-g1.log; then exit 1; fi
+      - name: Save side7-q-g1 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-q-g1
+      - name: Kernel-check Side7 Q chunk groups 2 and 3
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7QPart2 FalsifaiC7.Generated.Side7QPart3 2>&1 | tee /tmp/side7-q-g3.log
+          if grep -q 'sorryAx' /tmp/side7-q-g3.log; then exit 1; fi
+      - name: Save side7-q-g3 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-q-g3
+      - name: Kernel-check Side7 Q chunk groups 4 and 5
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7QPart4 FalsifaiC7.Generated.Side7QPart5 2>&1 | tee /tmp/side7-q-g5.log
+          if grep -q 'sorryAx' /tmp/side7-q-g5.log; then exit 1; fi
+      - name: Save side7-q-g5 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-q-g5
       - name: Complete Side7 physical weight and Q
         timeout-minutes: 25
         run: |
@@ -679,7 +767,7 @@ jobs:
             c7-dag-${{ runner.os }}-${{ github.sha }}-
       - name: Generate all frozen certificate proof obligations
         run: |
-          python3 -m py_compile generate_sidebooks.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
+          python3 -m py_compile generate_sidebooks.py generate_side7_arithmetic.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
           python3 generate_sidebooks.py
           python3 generate_physical_parity.py
           python3 generate_recursive.py
@@ -773,7 +861,7 @@ jobs:
           key: c7-dag-${{ runner.os }}-${{ github.sha }}-complete
       - name: Regenerate frozen certificate proof obligations
         run: |
-          python3 -m py_compile generate_sidebooks.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
+          python3 -m py_compile generate_sidebooks.py generate_side7_arithmetic.py generate_physical_parity.py generate_recursive.py generate_physical_dag.py
           python3 generate_sidebooks.py
           python3 generate_physical_parity.py
           python3 generate_recursive.py

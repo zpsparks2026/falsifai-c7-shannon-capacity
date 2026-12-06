@@ -255,6 +255,12 @@ for k in range(3, 10):
         '#print axioms transformedPhysicalIndependence',
         f'end {ns}',
     ]
+    if k == 7:
+        from generate_side7_arithmetic import emit_side7
+        emit_side7(root, out, rows, nums, certificate)
+        weight.insert(len(header)+1, f'import {ns}WeightParts')
+        old = f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof}'
+        weight[weight.index(old)] = old.replace(f'by {proof}', 'side7WeightChecked')
     (out / f'Side{k}.lean').write_text('\n'.join(weight) + '\n')
     imports.append(f'import {ns}')
     print(f'Side{k}: {m} rows; {len(ranges)} independently checked intervals, {m*(m-1)//2} unordered pairs')

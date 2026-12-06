@@ -1,0 +1,135 @@
+Run https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47637780192
+Commit c75b95a3026362be185047ab5d728779e8122840
+Parity job 146044858101
+Selected original log lines:
+
+2026-12-06T10:21:21.3237836Z info: FalsifaiC7/Generated/Side7Batch0.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:23.8253875Z info: FalsifaiC7/Generated/Side7Batch1.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:23.8255617Z info: FalsifaiC7/Generated/Side7Batch2.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:23.8257569Z info: FalsifaiC7/Generated/Side7Batch3.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:23.8258959Z info: FalsifaiC7/Generated/Side7Batch4.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:26.4832886Z info: FalsifaiC7/Generated/Side7Batch5.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:26.4834654Z info: FalsifaiC7/Generated/Side7Batch6.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:26.4836527Z info: FalsifaiC7/Generated/Side7Batch7.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered7' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:26.4838264Z info: FalsifaiC7/Generated/Side7Batch8.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered8' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:37.6503220Z ⚠ [3028/3028] Built FalsifaiC7.Generated.Side7Batch43 (8.7s)
+2026-12-06T10:21:37.6580421Z info: FalsifaiC7/Generated/Side7Batch43.lean:275:0: 'FalsifaiC7.Generated.Side7.batchCovered43' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:58.3287661Z ⚠ [3028/3031] Built FalsifaiC7.Generated.Side7Batch10 (18s)
+2026-12-06T10:21:58.3457511Z info: FalsifaiC7/Generated/Side7Batch10.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered10' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:58.4289127Z ⚠ [3029/3031] Built FalsifaiC7.Generated.Side7Batch9 (18s)
+2026-12-06T10:21:58.4373584Z info: FalsifaiC7/Generated/Side7Batch9.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered9' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:58.5281532Z ⚠ [3030/3031] Built FalsifaiC7.Generated.Side7Batch11 (18s)
+2026-12-06T10:21:58.5366312Z info: FalsifaiC7/Generated/Side7Batch11.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered11' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:21:58.6284830Z ⚠ [3031/3031] Built FalsifaiC7.Generated.Side7Batch12 (18s)
+2026-12-06T10:21:58.6392563Z info: FalsifaiC7/Generated/Side7Batch12.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered12' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:22:19.5669847Z ⚠ [3028/3031] Built FalsifaiC7.Generated.Side7Batch15 (18s)
+2026-12-06T10:22:19.5874137Z info: FalsifaiC7/Generated/Side7Batch15.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered15' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:22:19.8677522Z ⚠ [3029/3031] Built FalsifaiC7.Generated.Side7Batch16 (18s)
+2026-12-06T10:22:19.8802296Z info: FalsifaiC7/Generated/Side7Batch16.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered16' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:22:20.0680394Z ⚠ [3030/3031] Built FalsifaiC7.Generated.Side7Batch13 (18s)
+2026-12-06T10:22:20.0804728Z info: FalsifaiC7/Generated/Side7Batch13.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered13' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:22:20.2683482Z ⚠ [3031/3031] Built FalsifaiC7.Generated.Side7Batch14 (18s)
+2026-12-06T10:22:20.2804686Z info: FalsifaiC7/Generated/Side7Batch14.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered14' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:22:41.7813334Z ⚠ [3028/3031] Built FalsifaiC7.Generated.Side7Batch20 (18s)
+2026-12-06T10:22:41.7966296Z info: FalsifaiC7/Generated/Side7Batch20.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:22:42.0816050Z ⚠ [3029/3031] Built FalsifaiC7.Generated.Side7Batch17 (19s)
+2026-12-06T10:22:42.0909651Z info: FalsifaiC7/Generated/Side7Batch17.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered17' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:22:42.0910710Z ⚠ [3030/3031] Built FalsifaiC7.Generated.Side7Batch19 (19s)
+2026-12-06T10:22:42.0996407Z info: FalsifaiC7/Generated/Side7Batch19.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:22:42.1818216Z ⚠ [3031/3031] Built FalsifaiC7.Generated.Side7Batch18 (19s)
+2026-12-06T10:22:42.1940568Z info: FalsifaiC7/Generated/Side7Batch18.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered18' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:04.4471115Z ⚠ [3028/3031] Built FalsifaiC7.Generated.Side7Batch24 (19s)
+2026-12-06T10:23:04.4615213Z info: FalsifaiC7/Generated/Side7Batch24.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:04.6480533Z ⚠ [3029/3031] Built FalsifaiC7.Generated.Side7Batch23 (19s)
+2026-12-06T10:23:04.6609510Z info: FalsifaiC7/Generated/Side7Batch23.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered23' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:04.7481966Z ⚠ [3030/3031] Built FalsifaiC7.Generated.Side7Batch22 (19s)
+2026-12-06T10:23:04.7581535Z info: FalsifaiC7/Generated/Side7Batch22.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered22' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:04.8483258Z ⚠ [3031/3031] Built FalsifaiC7.Generated.Side7Batch21 (19s)
+2026-12-06T10:23:04.8574174Z info: FalsifaiC7/Generated/Side7Batch21.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered21' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:27.3749040Z ⚠ [3028/3031] Built FalsifaiC7.Generated.Side7Batch26 (19s)
+2026-12-06T10:23:27.3905403Z info: FalsifaiC7/Generated/Side7Batch26.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered26' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:27.5746015Z ⚠ [3029/3031] Built FalsifaiC7.Generated.Side7Batch27 (19s)
+2026-12-06T10:23:27.5871626Z info: FalsifaiC7/Generated/Side7Batch27.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered27' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:27.6747334Z ⚠ [3030/3031] Built FalsifaiC7.Generated.Side7Batch25 (19s)
+2026-12-06T10:23:27.6874988Z info: FalsifaiC7/Generated/Side7Batch25.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered25' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:27.7749322Z ⚠ [3031/3031] Built FalsifaiC7.Generated.Side7Batch28 (20s)
+2026-12-06T10:23:27.7868709Z info: FalsifaiC7/Generated/Side7Batch28.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered28' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:50.7311120Z ⚠ [3028/3031] Built FalsifaiC7.Generated.Side7Batch31 (20s)
+2026-12-06T10:23:50.7430624Z info: FalsifaiC7/Generated/Side7Batch31.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered31' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:50.9316013Z ⚠ [3029/3031] Built FalsifaiC7.Generated.Side7Batch30 (20s)
+2026-12-06T10:23:50.9404533Z info: FalsifaiC7/Generated/Side7Batch30.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered30' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:50.9405488Z ⚠ [3030/3031] Built FalsifaiC7.Generated.Side7Batch32 (20s)
+2026-12-06T10:23:50.9492589Z info: FalsifaiC7/Generated/Side7Batch32.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered32' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:23:51.1319931Z ⚠ [3031/3031] Built FalsifaiC7.Generated.Side7Batch29 (20s)
+2026-12-06T10:23:51.1448001Z info: FalsifaiC7/Generated/Side7Batch29.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered29' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:13.6491719Z ⚠ [3028/3031] Built FalsifaiC7.Generated.Side7Batch33 (19s)
+2026-12-06T10:24:13.6652392Z info: FalsifaiC7/Generated/Side7Batch33.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered33' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:14.0499878Z ⚠ [3029/3031] Built FalsifaiC7.Generated.Side7Batch34 (20s)
+2026-12-06T10:24:14.0631889Z info: FalsifaiC7/Generated/Side7Batch34.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered34' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:14.4503761Z ⚠ [3030/3031] Built FalsifaiC7.Generated.Side7Batch35 (20s)
+2026-12-06T10:24:14.4595195Z info: FalsifaiC7/Generated/Side7Batch35.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered35' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:14.6506045Z ⚠ [3031/3031] Built FalsifaiC7.Generated.Side7Batch36 (20s)
+2026-12-06T10:24:14.6609060Z info: FalsifaiC7/Generated/Side7Batch36.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered36' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:37.7248801Z ⚠ [3028/3031] Built FalsifaiC7.Generated.Side7Batch37 (20s)
+2026-12-06T10:24:37.7407603Z info: FalsifaiC7/Generated/Side7Batch37.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered37' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:38.1250666Z ⚠ [3029/3031] Built FalsifaiC7.Generated.Side7Batch40 (20s)
+2026-12-06T10:24:38.1343081Z info: FalsifaiC7/Generated/Side7Batch40.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered40' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:38.3253473Z ⚠ [3030/3031] Built FalsifaiC7.Generated.Side7Batch38 (21s)
+2026-12-06T10:24:38.3384100Z info: FalsifaiC7/Generated/Side7Batch38.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered38' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:38.6256615Z ⚠ [3031/3031] Built FalsifaiC7.Generated.Side7Batch39 (21s)
+2026-12-06T10:24:38.6384578Z info: FalsifaiC7/Generated/Side7Batch39.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered39' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:41.5667329Z info: FalsifaiC7/Generated/Side7Batch43.lean:275:0: 'FalsifaiC7.Generated.Side7.batchCovered43' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:53.5715641Z ⚠ [3029/3030] Built FalsifaiC7.Generated.Side7Batch41 (12s)
+2026-12-06T10:24:53.5839629Z info: FalsifaiC7/Generated/Side7Batch41.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered41' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:53.7718659Z ⚠ [3030/3030] Built FalsifaiC7.Generated.Side7Batch42 (12s)
+2026-12-06T10:24:53.7844602Z info: FalsifaiC7/Generated/Side7Batch42.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered42' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:55.2864209Z Cache saved with key: c7-parity-Linux-c75b95a3026362be185047ab5d728779e8122840-side7-b43
+2026-12-06T10:24:56.5590505Z info: FalsifaiC7/Generated/Side7Batch0.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5592793Z info: FalsifaiC7/Generated/Side7Batch1.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5594602Z info: FalsifaiC7/Generated/Side7Batch2.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5596138Z info: FalsifaiC7/Generated/Side7Batch3.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5598302Z info: FalsifaiC7/Generated/Side7Batch4.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5600340Z info: FalsifaiC7/Generated/Side7Batch5.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5602260Z info: FalsifaiC7/Generated/Side7Batch6.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5603830Z info: FalsifaiC7/Generated/Side7Batch7.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered7' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5605375Z info: FalsifaiC7/Generated/Side7Batch8.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered8' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5697360Z info: FalsifaiC7/Generated/Side7Batch9.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered9' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5792096Z info: FalsifaiC7/Generated/Side7Batch10.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered10' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.5902010Z info: FalsifaiC7/Generated/Side7Batch11.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered11' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6021226Z info: FalsifaiC7/Generated/Side7Batch12.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered12' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6173454Z info: FalsifaiC7/Generated/Side7Batch13.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered13' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6348321Z info: FalsifaiC7/Generated/Side7Batch14.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered14' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6492620Z info: FalsifaiC7/Generated/Side7Batch15.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered15' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6551942Z info: FalsifaiC7/Generated/Side7Batch16.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered16' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6592923Z info: FalsifaiC7/Generated/Side7Batch17.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered17' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6633539Z info: FalsifaiC7/Generated/Side7Batch18.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered18' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6674348Z info: FalsifaiC7/Generated/Side7Batch19.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered19' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6716239Z info: FalsifaiC7/Generated/Side7Batch20.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered20' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6763270Z info: FalsifaiC7/Generated/Side7Batch21.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered21' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6804972Z info: FalsifaiC7/Generated/Side7Batch22.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered22' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6846070Z info: FalsifaiC7/Generated/Side7Batch23.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered23' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6888135Z info: FalsifaiC7/Generated/Side7Batch24.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6928837Z info: FalsifaiC7/Generated/Side7Batch25.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered25' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.6976456Z info: FalsifaiC7/Generated/Side7Batch26.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered26' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7017597Z info: FalsifaiC7/Generated/Side7Batch27.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered27' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7058688Z info: FalsifaiC7/Generated/Side7Batch28.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered28' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7099579Z info: FalsifaiC7/Generated/Side7Batch29.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered29' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7140739Z info: FalsifaiC7/Generated/Side7Batch30.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered30' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7181491Z info: FalsifaiC7/Generated/Side7Batch31.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered31' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7223257Z info: FalsifaiC7/Generated/Side7Batch32.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered32' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7264164Z info: FalsifaiC7/Generated/Side7Batch33.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered33' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7307285Z info: FalsifaiC7/Generated/Side7Batch34.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered34' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7348658Z info: FalsifaiC7/Generated/Side7Batch35.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered35' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7389822Z info: FalsifaiC7/Generated/Side7Batch36.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered36' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7442877Z info: FalsifaiC7/Generated/Side7Batch37.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered37' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7488775Z info: FalsifaiC7/Generated/Side7Batch38.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered38' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7532029Z info: FalsifaiC7/Generated/Side7Batch39.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered39' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7573457Z info: FalsifaiC7/Generated/Side7Batch40.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered40' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7615258Z info: FalsifaiC7/Generated/Side7Batch41.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered41' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7657589Z info: FalsifaiC7/Generated/Side7Batch42.lean:374:0: 'FalsifaiC7.Generated.Side7.batchCovered42' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:56.7687249Z info: FalsifaiC7/Generated/Side7Batch43.lean:275:0: 'FalsifaiC7.Generated.Side7.batchCovered43' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:58.3562936Z ℹ [3076/3078] Built FalsifaiC7.Generated.Side7Separation (1.8s)
+2026-12-06T10:24:58.3564194Z info: FalsifaiC7/Generated/Side7Separation.lean:144:0: 'FalsifaiC7.Generated.Side7.allCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:24:58.3565267Z info: FalsifaiC7/Generated/Side7Separation.lean:145:0: 'FalsifaiC7.Generated.Side7.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:28:07.5435256Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-06T10:28:07.5442433Z ##[error]Process completed with exit code 143.
