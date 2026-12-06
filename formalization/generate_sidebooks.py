@@ -27,7 +27,7 @@ for k in range(3, 10):
     # Side6 keeps its successful run-29 proofs unchanged. Side7 uses the
     # run-29 kernel-checked conflict-column table for every original row.
     # Preserve the verified first 16-row batch and stage the rest in 32s.
-    kernel = k <= 8
+    kernel = k <= 9
     decl = 'def' if kernel else 'opaque'
     proof = 'decide +kernel' if kernel else 'native_decide'
     ns = f'FalsifaiC7.Generated.Side{k}'
@@ -97,7 +97,7 @@ for k in range(3, 10):
     # must be imported by the final coverage proof.
     batch_size = 32 if kernel and k > 3 else 512
     ranges = [(lo, min(batch_size, m-lo)) for lo in range(0, m, batch_size)]
-    if k in (7, 8):
+    if k in (7, 8, 9):
         # Literal conflict masks are merely hints. The exact vector equality
         # below must be proved by Lean before any kernel batch uses them.
         # The matrix is copied from Factors.separation; a mismatch fails CI.
@@ -147,9 +147,9 @@ for k in range(3, 10):
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
         ] + options
-        if k in (7, 8):
+        if k in (7, 8, 9):
             part.insert(len(header)+1, f'import {ns}Columns')
-        if (k == 7 and b >= 9) or k == 8:
+        if (k == 7 and b >= 9) or k in (8, 9):
             # Avoid repeatedly reducing Vector.ofFn at a high global row index.
             # Prove the raw lookup once and transport both original checks to
             # the same literal decoded word. No unchecked row hints.
@@ -268,6 +268,12 @@ for k in range(3, 10):
         weight.insert(len(header)+1, f'import {ns}WeightParts')
         old = f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof}'
         weight[weight.index(old)] = old.replace(f'by {proof}', 'side8WeightChecked')
+    if k == 9:
+        from generate_side9_arithmetic import emit_side9
+        emit_side9(root, out, rows, nums, certificate)
+        weight.insert(len(header)+1, f'import {ns}WeightParts')
+        old = f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof}'
+        weight[weight.index(old)] = old.replace(f'by {proof}', 'side9WeightChecked')
     (out / f'Side{k}.lean').write_text('\n'.join(weight) + '\n')
     imports.append(f'import {ns}')
     print(f'Side{k}: {m} rows; {len(ranges)} independently checked intervals, {m*(m-1)//2} unordered pairs')

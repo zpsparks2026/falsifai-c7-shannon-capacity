@@ -43,6 +43,10 @@ for k in range(3,10):
         lines.insert(1, f"import {prev}QParts")
         old = f"theorem physicalQArithmetic : (∑ x ∈ code.C, (rowProfile {k-1} x).avoid) = {q} := by {proof}"
         lines[lines.index(old)] = old.replace(f"by {proof}", f"{prev}.side8QChecked")
+    if k == 9:
+        lines.insert(1, f"import {prev}QParts")
+        old = f"theorem physicalQArithmetic : (∑ x ∈ code.C, (rowProfile {k-1} x).avoid) = {q} := by {proof}"
+        lines[lines.index(old)] = old.replace(f"by {proof}", f"{prev}.side9QChecked")
     (out / f"Side{k}.lean").write_text("\n".join(lines)+"\n")
     imports.append(f"import {ns}")
 (root / "formalization/FalsifaiC7/GeneratedPhysical.lean").write_text("\n".join(imports)+"\n")
