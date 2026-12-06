@@ -89,7 +89,7 @@ def core : Finset Point := Finset.univ.biUnion rect
 
 theorem rectLabelSep : ∀ i j : Fin 7, i ≠ j →
     (separation (rectLabels i).1 (rectLabels j).1 ||
-      separation (rectLabels i).2 (rectLabels j).2) = true := by native_decide
+      separation (rectLabels i).2 (rectLabels j).2) = true := by decide
 
 theorem rectSep (i j : Fin 7) (h : i ≠ j) : Sep G10 (rect i) (rect j) := by
   apply FalsifaiC7.Mixed.rectSeparated
@@ -126,9 +126,11 @@ theorem coreCard : core.card = 134753 := by
     intro i _
     simp [rect,Finset.card_product,tSize]
   rw [h]
-  native_decide
+  decide
 
 
+#print axioms rectLabelSep
+#print axioms coreCard
 #print axioms coreIndependent
 #print axioms coreCard
 

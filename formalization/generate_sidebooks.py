@@ -23,6 +23,10 @@ for k in range(3, 10):
     assert len(nums) == len(set(nums))
     j = c['sideCounts'][str(k)][0]
     m = len(nums)
+    # Kernel pilot on the smallest complete side book; larger data stay opaque
+    # until this exact full-book check is measured by Lean.
+    decl = 'def' if k == 3 else 'opaque'
+    proof = 'decide' if k == 3 else 'native_decide'
     ns = f'FalsifaiC7.Generated.Side{k}'
     header = [
         '/- Generated solely from the frozen public C7 certificate and LVfa/Inan inputs.',
@@ -34,6 +38,8 @@ for k in range(3, 10):
         'set_option synthInstance.maxSize 8000',
         'set_option exponentiation.threshold 30000',
     ]
+    if k == 3:
+        options += ['set_option maxHeartbeats 8000000']
     data = header + [
         'import FalsifaiC7.WordCheck',
         'import FalsifaiC7.BatchCheck',
@@ -44,8 +50,8 @@ for k in range(3, 10):
     for i, chunk in enumerate(chunks):
         data.append(f'def raw{i} : Array Nat := #[' + ', '.join(map(str,chunk)) + ']')
     data += [
-        'opaque raw : Array Nat := ' + ' ++ '.join(f'raw{i}' for i in range(len(chunks))),
-        f'theorem rowCount : raw.size = {m} := by native_decide',
+        f'{decl} raw : Array Nat := ' + ' ++ '.join(f'raw{i}' for i in range(len(chunks))),
+        f'theorem rowCount : raw.size = {m} := by {proof}',
         f'def rowsVector : Vector (Fin {k} → Fin 21) {m} :=',
         f'  ⟨raw.map (decode 21 {k} (by decide)), by simpa only [Array.size_map] using rowCount⟩',
     ]
@@ -62,7 +68,7 @@ for k in range(3, 10):
             bits >>= 512
         return 'packBits [' + ', '.join(map(str, words)) + ']'
     data += [
-        f'opaque labelBits : Vector (Vector Nat 21) {k} :=',
+        f'{decl} labelBits : Vector (Vector Nat 21) {k} :=',
         '  #v[' + ',\n    '.join('#v[' + ', '.join(packed(x) for x in col) + ']' for col in masks) + ']',
         f'end {ns}',
     ]
@@ -80,7 +86,7 @@ for k in range(3, 10):
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
         ] + options + [
-            f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by native_decide',
+            f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by {proof}',
             f'theorem batchCovered{b} : RangeOK separation rowsVector labelBits {lo} {hi} :=',
             f'  checkRange_sound separation rowsVector labelBits {lo} {length} (by decide) batchCheck{b}',
             f'#print axioms batchCovered{b}',
@@ -93,7 +99,7 @@ for k in range(3, 10):
         f'namespace {ns}',
         'open ShannonBounds FalsifaiC7.Factors FalsifaiC7.BatchCheck',
     ] + options + [
-        'theorem sepIrrefl : ∀ a : Fin 21, separation a a = false := by native_decide',
+        'theorem sepIrrefl : ∀ a : Fin 21, separation a a = false := by decide',
         f'theorem covered0 : RangeOK separation rowsVector labelBits 0 {ranges[0][1]} := batchCovered0',
     ]
     for b, (lo, length) in enumerate(ranges[1:], 1):
@@ -116,7 +122,7 @@ for k in range(3, 10):
         'open ShannonBounds FalsifaiC7.Factors FalsifaiC7.FactorMasks',
         'open scoped BigOperators',
     ] + options + [
-        f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by native_decide',
+        f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof}',
         f'theorem physicalSize : (codeSet realisation code).card = {j} := by',
         '  rw [card_codeSet]',
         '  simpa only [Realisation.w, realisation, allSizes] using weightSum',

@@ -55,7 +55,7 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-54c45ece3ffa5b8e85eb9fe0de5c851cc62e5673-complete
+          key: c7-parity-${{ runner.os }}-d14e29922f5be45fedf54bc7a8b03427dbcdaa0a-complete
       - name: Compile geometric parity bridge
         run: lake build FalsifaiC7.PhysicalParity
       - name: Generate exact physical Q obligations
@@ -93,7 +93,7 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-54c45ece3ffa5b8e85eb9fe0de5c851cc62e5673-complete
+          key: c7-ten-${{ runner.os }}-d14e29922f5be45fedf54bc7a8b03427dbcdaa0a-complete
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -429,7 +429,7 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-dag-${{ runner.os }}-1dab073013d2855b2524a7b10b9de502d30e5697-complete
+          key: c7-dag-${{ runner.os }}-d14e29922f5be45fedf54bc7a8b03427dbcdaa0a-complete
       - name: Resume same-commit physical DAG checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:

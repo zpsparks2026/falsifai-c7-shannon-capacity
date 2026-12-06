@@ -34,7 +34,10 @@ def auxPairs : Letter → Letter → List (Fin 14 × Fin 14)
 theorem auxTable :
     ∀ a b : Letter, fixed a = false → fixed b = false → Letter.sep a b = true →
       ∀ p ∈ Mixed.table a, ∀ q ∈ Mixed.table b,
-        Letter.sep p.2 q.2 = true ∨ (p.1,q.1) ∈ auxPairs a b := by native_decide
+        Letter.sep p.2 q.2 = true ∨ (p.1,q.1) ∈ auxPairs a b := by
+  intro a b
+  cases a <;> cases b <;>
+    simp only [Mixed.table, Finset.forall_mem_insert, Finset.mem_singleton, forall_eq] <;> decide
 
 theorem mixedAuxSep (L S T : Seven G) (R : Seven H) (hs : Frame L S) (ht : Frame L T)
     (JH JV KH KV : Side L) (a b : Letter)
@@ -107,6 +110,7 @@ theorem mixedPowerAuxSep {m n : Nat} (L S T : Seven (strongPower F m))
   sepImage _ (mixedAuxSep L S T R hs ht JH JV KH KV a b ha hb hab hsource hH hV)
 
 end Powers
+#print axioms auxTable
 #print axioms mixedAuxSep
 #print axioms mixedPowerAuxSep
 end FalsifaiC7.Gadget

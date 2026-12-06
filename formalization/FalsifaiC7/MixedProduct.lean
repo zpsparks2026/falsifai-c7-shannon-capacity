@@ -62,11 +62,17 @@ def table : Letter → Finset (Fin 14 × Letter)
 
 theorem withinTable :
     ∀ a : Letter, ∀ p ∈ table a, ∀ q ∈ table a,
-      p ≠ q → pieceSep p q = true := by native_decide
+      p ≠ q → pieceSep p q = true := by
+  intro a
+  cases a <;>
+    simp only [table, Finset.forall_mem_insert, Finset.mem_singleton, forall_eq] <;> decide
 
 theorem acrossTable :
     ∀ a b : Letter, Letter.sep a b = true →
-      ∀ p ∈ table a, ∀ q ∈ table b, pieceSep p q = true := by native_decide
+      ∀ p ∈ table a, ∀ q ∈ table b, pieceSep p q = true := by
+  intro a b
+  cases a <;> cases b <;>
+    simp only [table, Finset.forall_mem_insert, Finset.mem_singleton, forall_eq] <;> decide
 
 def piece (L : Realisation (Fin 14) leftSep G)
     (R : Realisation Letter Letter.sep H) (p : Fin 14 × Letter) : Finset (V × W) :=
@@ -149,6 +155,8 @@ theorem crossFamily (L L' : Realisation (Fin 14) leftSep G)
     · exact Or.inr (R.hsep _ _ hr)
   exact rectSeparated hs x hx' y hy' hc
 
+#print axioms withinTable
+#print axioms acrossTable
 #print axioms assemble
 #print axioms familyCard
 #print axioms crossFamily
