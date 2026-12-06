@@ -15,7 +15,7 @@ for k in range(3,10):
     ns = f"FalsifaiC7.GeneratedPhysical.Side{k}"
     prev = f"FalsifaiC7.Generated.Side{k}"
     q = cert["sideCounts"][str(k)][1]
-    proof = 'decide' if k == 3 else 'native_decide'
+    proof = 'decide +kernel' if k == 3 else 'native_decide'
     lines = [
         f"import {prev}",
         "import FalsifaiC7.PhysicalParity",

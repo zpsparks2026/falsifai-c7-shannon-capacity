@@ -26,7 +26,7 @@ for k in range(3, 10):
     # Kernel pilot on the smallest complete side book; larger data stay opaque
     # until this exact full-book check is measured by Lean.
     decl = 'def' if k == 3 else 'opaque'
-    proof = 'decide' if k == 3 else 'native_decide'
+    proof = 'decide +kernel' if k == 3 else 'native_decide'
     ns = f'FalsifaiC7.Generated.Side{k}'
     header = [
         '/- Generated solely from the frozen public C7 certificate and LVfa/Inan inputs.',
@@ -52,9 +52,19 @@ for k in range(3, 10):
     data += [
         f'{decl} raw : Array Nat := ' + ' ++ '.join(f'raw{i}' for i in range(len(chunks))),
         f'theorem rowCount : raw.size = {m} := by {proof}',
-        f'def rowsVector : Vector (Fin {k} → Fin 21) {m} :=',
-        f'  ⟨raw.map (decode 21 {k} (by decide)), by simpa only [Array.size_map] using rowCount⟩',
     ]
+    if k == 3:
+        # Same encoded rows, same order; avoid well-founded Array.map reduction
+        # on the small kernel pilot. The bound follows from the exact raw count.
+        data += [
+            f'def rowsVector : Vector (Fin {k} → Fin 21) {m} :=',
+            f'  Vector.ofFn (fun i => decode 21 {k} (by decide) (raw[i.val]\' (by rw [rowCount]; exact i.isLt)))',
+        ]
+    else:
+        data += [
+            f'def rowsVector : Vector (Fin {k} → Fin 21) {m} :=',
+            f'  ⟨raw.map (decode 21 {k} (by decide)), by simpa only [Array.size_map] using rowCount⟩',
+        ]
     # Untrusted label-mask hints. Lean checks actual membership at every
     # index before using them. An extra bit cannot hide a conflict.
     masks = [[0] * 21 for _ in range(k)]
@@ -62,6 +72,9 @@ for k in range(3, 10):
         for coord, a in enumerate(row):
             masks[coord][a] |= 1 << i
     def packed(bits):
+        if k == 3:
+            # A single small natural is exactly its little-endian packed value.
+            return str(bits)
         words = []
         while bits:
             words.append(bits & ((1 << 512) - 1))
@@ -85,8 +98,23 @@ for k in range(3, 10):
             'import FalsifaiC7.Factors',
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
-        ] + options + [
-            f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by {proof}',
+        ] + options
+        if k == 3:
+            part += [
+                f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by',
+                '  unfold checkRange',
+                '  apply List.all_eq_true.mpr',
+                '  intro t ht',
+                '  clear ht',
+                '  fin_cases t <;>',
+                '    simp only [checkAt, Bool.and_eq_true, Nat.beq_eq_true_eq] <;>',
+                '    constructor <;> decide +kernel',
+            ]
+        else:
+            part += [
+                f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by {proof}',
+            ]
+        part += [
             f'theorem batchCovered{b} : RangeOK separation rowsVector labelBits {lo} {hi} :=',
             f'  checkRange_sound separation rowsVector labelBits {lo} {length} (by decide) batchCheck{b}',
             f'#print axioms batchCovered{b}',

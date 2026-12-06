@@ -65,7 +65,9 @@ theorem withinTable :
       p ≠ q → pieceSep p q = true := by
   intro a
   cases a <;>
-    simp only [table, Finset.forall_mem_insert, Finset.mem_singleton, forall_eq] <;> decide
+    simp only [table, Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]
+  all_goals (repeat' apply And.intro)
+  all_goals (intro h; first | exact (h rfl).elim | decide)
 
 theorem acrossTable :
     ∀ a b : Letter, Letter.sep a b = true →

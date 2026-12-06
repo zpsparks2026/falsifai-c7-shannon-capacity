@@ -1,0 +1,177 @@
+job 145915865867
+2026-12-06T02:15:25.5999554Z error: FalsifaiC7/MixedProduct.lean:68:85: failed to synthesize
+2026-12-06T02:15:25.5999886Z   Decidable
+2026-12-06T02:15:25.6000275Z     ((((0, B) ≠ (0, B) → pieceSep (0, B) (0, B) = true) ∧
+2026-12-06T02:15:25.6000663Z         ((0, B) ≠ (5, D) → pieceSep (0, B) (5, D) = true) ∧
+2026-12-06T02:15:25.6001031Z           ((0, B) ≠ (6, A) → pieceSep (0, B) (6, A) = true) ∧
+2026-12-06T02:15:25.6001917Z             ((0, B) ≠ (3, V) → pieceSep (0, B) (3, V) = true) ∧ ((0, B) ≠ (2, H) → pieceSep (0, B) (2, H) = true)) ∧
+2026-12-06T02:15:25.6002401Z       (((5, D) ≠ (0, B) → pieceSep (5, D) (0, B) = true) ∧
+2026-12-06T02:15:25.6002766Z           ((5, D) ≠ (5, D) → pieceSep (5, D) (5, D) = true) ∧
+2026-12-06T02:15:25.6003130Z             ((5, D) ≠ (6, A) → pieceSep (5, D) (6, A) = true) ∧
+2026-12-06T02:15:25.6003635Z               ((5, D) ≠ (3, V) → pieceSep (5, D) (3, V) = true) ∧ ((5, D) ≠ (2, H) → pieceSep (5, D) (2, H) = true)) ∧
+2026-12-06T02:15:25.6004113Z         (((6, A) ≠ (0, B) → pieceSep (6, A) (0, B) = true) ∧
+2026-12-06T02:15:25.6004478Z             ((6, A) ≠ (5, D) → pieceSep (6, A) (5, D) = true) ∧
+2026-12-06T02:15:25.6004849Z               ((6, A) ≠ (6, A) → pieceSep (6, A) (6, A) = true) ∧
+2026-12-06T02:15:25.6005376Z                 ((6, A) ≠ (3, V) → pieceSep (6, A) (3, V) = true) ∧ ((6, A) ≠ (2, H) → pieceSep (6, A) (2, H) = true)) ∧
+2026-12-06T02:15:25.6005868Z           (((3, V) ≠ (0, B) → pieceSep (3, V) (0, B) = true) ∧
+2026-12-06T02:15:25.6006240Z               ((3, V) ≠ (5, D) → pieceSep (3, V) (5, D) = true) ∧
+2026-12-06T02:15:25.6006615Z                 ((3, V) ≠ (6, A) → pieceSep (3, V) (6, A) = true) ∧
+2026-12-06T02:15:25.6007010Z                   ((3, V) ≠ (3, V) → pieceSep (3, V) (3, V) = true) ∧
+2026-12-06T02:15:25.6007413Z                     ((3, V) ≠ (2, H) → pieceSep (3, V) (2, H) = true)) ∧
+2026-12-06T02:15:25.6007795Z             ((2, H) ≠ (0, B) → pieceSep (2, H) (0, B) = true) ∧
+2026-12-06T02:15:25.6008177Z               ((2, H) ≠ (5, D) → pieceSep (2, H) (5, D) = true) ∧
+2026-12-06T02:15:25.6008549Z                 ((2, H) ≠ (6, A) → pieceSep (2, H) (6, A) = true) ∧
+2026-12-06T02:15:25.6009067Z                   ((2, H) ≠ (3, V) → pieceSep (2, H) (3, V) = true) ∧ ((2, H) ≠ (2, H) → pieceSep (2, H) (2, H) = true))
+2026-12-06T02:15:25.6009402Z 
+2026-12-06T02:15:25.6009728Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-06T02:15:25.6010548Z info: FalsifaiC7/MixedProduct.lean:158:0: 'FalsifaiC7.Mixed.withinTable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T02:15:25.6011664Z info: FalsifaiC7/MixedProduct.lean:159:0: 'FalsifaiC7.Mixed.acrossTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:15:25.6012888Z info: FalsifaiC7/MixedProduct.lean:160:0: 'FalsifaiC7.Mixed.assemble' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T02:15:25.6013780Z info: FalsifaiC7/MixedProduct.lean:161:0: 'FalsifaiC7.Mixed.familyCard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T02:15:25.6014650Z info: FalsifaiC7/MixedProduct.lean:162:0: 'FalsifaiC7.Mixed.crossFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:15:25.6015416Z error: Lean exited with code 1
+2026-12-06T02:15:25.6015678Z Some required targets logged failures:
+2026-12-06T02:15:25.6015958Z - FalsifaiC7.MixedProduct
+2026-12-06T02:15:25.6016221Z error: build failed
+2026-12-06T02:15:25.6466593Z ##[error]Process completed with exit code 1.
+2026-12-06T02:15:25.6610627Z Post job cleanup.
+2026-12-06T02:15:25.7324270Z [command]/usr/bin/git version
+2026-12-06T02:15:25.7393623Z git version 2.56.1
+2026-12-06T02:15:25.7427291Z Temporarily overriding HOME='/home/runner/work/_temp/941c25d0-e0e5-4374-b8eb-fd49308bdfa5' before making global git config changes
+2026-12-06T02:15:25.7428579Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:15:25.7430673Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/falsifai-c7-shannon-capacity/falsifai-c7-shannon-capacity
+2026-12-06T02:15:25.7481672Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:15:25.7520837Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:15:25.7812864Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:15:25.7859347Z http.https://github.com/.extraheader
+2026-12-06T02:15:25.7863298Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:15:25.7908513Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:15:25.8347612Z Cleaning up orphan processes
+2026-12-06T02:15:25.8641513Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
+
+job 145915866086
+2026-12-06T02:14:05.9858974Z error: FalsifaiC7/MixedProduct.lean:68:85: failed to synthesize
+2026-12-06T02:14:05.9859379Z   Decidable
+2026-12-06T02:14:05.9859882Z     ((((0, B) ≠ (0, B) → pieceSep (0, B) (0, B) = true) ∧
+2026-12-06T02:14:05.9860325Z         ((0, B) ≠ (5, D) → pieceSep (0, B) (5, D) = true) ∧
+2026-12-06T02:14:05.9860737Z           ((0, B) ≠ (6, A) → pieceSep (0, B) (6, A) = true) ∧
+2026-12-06T02:14:05.9861356Z             ((0, B) ≠ (3, V) → pieceSep (0, B) (3, V) = true) ∧ ((0, B) ≠ (2, H) → pieceSep (0, B) (2, H) = true)) ∧
+2026-12-06T02:14:05.9861936Z       (((5, D) ≠ (0, B) → pieceSep (5, D) (0, B) = true) ∧
+2026-12-06T02:14:05.9862323Z           ((5, D) ≠ (5, D) → pieceSep (5, D) (5, D) = true) ∧
+2026-12-06T02:14:05.9862770Z             ((5, D) ≠ (6, A) → pieceSep (5, D) (6, A) = true) ∧
+2026-12-06T02:14:05.9863322Z               ((5, D) ≠ (3, V) → pieceSep (5, D) (3, V) = true) ∧ ((5, D) ≠ (2, H) → pieceSep (5, D) (2, H) = true)) ∧
+2026-12-06T02:14:05.9863865Z         (((6, A) ≠ (0, B) → pieceSep (6, A) (0, B) = true) ∧
+2026-12-06T02:14:05.9864276Z             ((6, A) ≠ (5, D) → pieceSep (6, A) (5, D) = true) ∧
+2026-12-06T02:14:05.9864684Z               ((6, A) ≠ (6, A) → pieceSep (6, A) (6, A) = true) ∧
+2026-12-06T02:14:05.9865273Z                 ((6, A) ≠ (3, V) → pieceSep (6, A) (3, V) = true) ∧ ((6, A) ≠ (2, H) → pieceSep (6, A) (2, H) = true)) ∧
+2026-12-06T02:14:05.9865784Z           (((3, V) ≠ (0, B) → pieceSep (3, V) (0, B) = true) ∧
+2026-12-06T02:14:05.9866223Z               ((3, V) ≠ (5, D) → pieceSep (3, V) (5, D) = true) ∧
+2026-12-06T02:14:05.9866669Z                 ((3, V) ≠ (6, A) → pieceSep (3, V) (6, A) = true) ∧
+2026-12-06T02:14:05.9867102Z                   ((3, V) ≠ (3, V) → pieceSep (3, V) (3, V) = true) ∧
+2026-12-06T02:14:05.9867545Z                     ((3, V) ≠ (2, H) → pieceSep (3, V) (2, H) = true)) ∧
+2026-12-06T02:14:05.9868144Z             ((2, H) ≠ (0, B) → pieceSep (2, H) (0, B) = true) ∧
+2026-12-06T02:14:05.9868641Z               ((2, H) ≠ (5, D) → pieceSep (2, H) (5, D) = true) ∧
+2026-12-06T02:14:05.9869049Z                 ((2, H) ≠ (6, A) → pieceSep (2, H) (6, A) = true) ∧
+2026-12-06T02:14:05.9869806Z                   ((2, H) ≠ (3, V) → pieceSep (2, H) (3, V) = true) ∧ ((2, H) ≠ (2, H) → pieceSep (2, H) (2, H) = true))
+2026-12-06T02:14:05.9870243Z 
+2026-12-06T02:14:05.9870565Z Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2026-12-06T02:14:05.9871341Z info: FalsifaiC7/MixedProduct.lean:158:0: 'FalsifaiC7.Mixed.withinTable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T02:14:05.9872209Z info: FalsifaiC7/MixedProduct.lean:159:0: 'FalsifaiC7.Mixed.acrossTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:14:05.9873022Z info: FalsifaiC7/MixedProduct.lean:160:0: 'FalsifaiC7.Mixed.assemble' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T02:14:05.9873928Z info: FalsifaiC7/MixedProduct.lean:161:0: 'FalsifaiC7.Mixed.familyCard' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T02:14:05.9874813Z info: FalsifaiC7/MixedProduct.lean:162:0: 'FalsifaiC7.Mixed.crossFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:14:05.9875364Z error: Lean exited with code 1
+2026-12-06T02:14:06.0838580Z Some required targets logged failures:
+2026-12-06T02:14:06.0839068Z - FalsifaiC7.MixedProduct
+2026-12-06T02:14:06.0842150Z error: build failed
+2026-12-06T02:14:06.1086228Z ##[error]Process completed with exit code 1.
+2026-12-06T02:14:06.1375873Z Post job cleanup.
+2026-12-06T02:14:06.2040782Z [command]/usr/bin/git version
+2026-12-06T02:14:06.2094059Z git version 2.56.1
+2026-12-06T02:14:06.2119372Z Temporarily overriding HOME='/home/runner/work/_temp/abea5782-32e3-464d-a067-b446cab85458' before making global git config changes
+2026-12-06T02:14:06.2120248Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:14:06.2123307Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/falsifai-c7-shannon-capacity/falsifai-c7-shannon-capacity
+2026-12-06T02:14:06.2153364Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:14:06.2178749Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:14:06.2383076Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:14:06.2410206Z http.https://github.com/.extraheader
+2026-12-06T02:14:06.2418458Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:14:06.2442557Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:14:06.2761967Z Cleaning up orphan processes
+2026-12-06T02:14:06.2996293Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
+
+job 145915866158
+2026-12-06T02:13:23.0936418Z error: FalsifaiC7/Generated/Side3Batch0.lean:12:95: Tactic `decide` failed for proposition
+2026-12-06T02:13:23.0937520Z   checkRange separation rowsVector labelBits 0 21 ⋯ = true
+2026-12-06T02:13:23.0938124Z because its `Decidable` instance
+2026-12-06T02:13:23.0938881Z   instDecidableEqBool (checkRange separation rowsVector labelBits 0 21 ⋯) true
+2026-12-06T02:13:23.0939625Z did not reduce to `isTrue` or `isFalse`.
+2026-12-06T02:13:23.0939955Z 
+2026-12-06T02:13:23.0940757Z After unfolding the instances `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-06T02:13:23.0942145Z   match checkRange separation rowsVector labelBits 0 21 ⋯, true with
+2026-12-06T02:13:23.0942772Z   | false, false => isTrue ⋯
+2026-12-06T02:13:23.0943183Z   | false, true => isFalse ⋯
+2026-12-06T02:13:23.0943586Z   | true, false => isFalse ⋯
+2026-12-06T02:13:23.0944216Z   | true, true => isTrue ⋯
+2026-12-06T02:13:23.0945236Z info: FalsifaiC7/Generated/Side3Batch0.lean:15:0: 'FalsifaiC7.Generated.Side3.batchCovered0' depends on axioms: [propext, sorryAx, Quot.sound]
+2026-12-06T02:13:23.0946324Z error: Lean exited with code 1
+2026-12-06T02:13:23.2855688Z ℹ [3050/3058] Built FalsifaiC7.Generated.Side6 (6.1s)
+2026-12-06T02:13:23.2925466Z info: FalsifaiC7/Generated/Side6.lean:25:0: 'FalsifaiC7.Generated.Side6.physicalSize' depends on axioms: [propext,
+2026-12-06T02:13:23.2954876Z  Classical.choice,
+2026-12-06T02:13:23.3064973Z  Quot.sound,
+2026-12-06T02:13:23.3104909Z  allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3155096Z  allSizes._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3174935Z  crossChecks._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3244890Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3314855Z  BaseC7.sconf_symm._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3344706Z  batchCheck0._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3399218Z  rowCount._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3424770Z  weightSum._native.native_decide.ax_1_1]
+2026-12-06T02:13:23.3485733Z info: FalsifaiC7/Generated/Side6.lean:26:0: 'FalsifaiC7.Generated.Side6.physicalIndependence' depends on axioms: [propext,
+2026-12-06T02:13:23.3514645Z  Classical.choice,
+2026-12-06T02:13:23.3544587Z  Quot.sound,
+2026-12-06T02:13:23.3574641Z  allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3604574Z  crossChecks._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3634584Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3664563Z  BaseC7.sconf_symm._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3694942Z  batchCheck0._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3724535Z  rowCount._native.native_decide.ax_1_1]
+2026-12-06T02:13:23.3745602Z info: FalsifaiC7/Generated/Side6.lean:27:0: 'FalsifaiC7.Generated.Side6.transformedPhysicalSize' depends on axioms: [propext,
+2026-12-06T02:13:23.3776641Z  Classical.choice,
+2026-12-06T02:13:23.3814479Z  Quot.sound,
+2026-12-06T02:13:23.3844504Z  sigmaDigits._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3845034Z  sigma_inverse._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3874538Z  allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3904862Z  allSizes._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3934520Z  crossChecks._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3935133Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3964573Z  BaseC7.sconf_symm._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3994543Z  batchCheck0._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.3997055Z  rowCount._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.4014652Z  weightSum._native.native_decide.ax_1_1]
+2026-12-06T02:13:23.4055073Z info: FalsifaiC7/Generated/Side6.lean:28:0: 'FalsifaiC7.Generated.Side6.transformedPhysicalIndependence' depends on axioms: [propext,
+2026-12-06T02:13:23.4056112Z  Classical.choice,
+2026-12-06T02:13:23.4082200Z  Quot.sound,
+2026-12-06T02:13:23.4111618Z  sigmaDigits._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.4144686Z  allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.4174624Z  crossChecks._native.native_decide.ax_1_1,
+2026-12-06T02:13:23.4195319Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+
+job 145915866087
+2026-12-06T02:13:25.4386471Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:27.2344395Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:28.9893791Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:30.7452226Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:32.5507934Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:34.3096808Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:36.0640042Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:37.7925616Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:39.5992884Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:41.3480790Z Build completed successfully (3065 jobs).
+2026-12-06T02:13:43.0952000Z Build completed successfully (3064 jobs).
+2026-12-06T02:13:44.7976600Z info: FalsifaiC7/GeneratedTerminal/Final.lean:18:0: 'FalsifaiC7.GeneratedTerminal.exactWeight' depends on axioms: [propext,
+2026-12-06T02:13:44.7988458Z  exactWeight._native.native_decide.ax_1_1,
+2026-12-06T02:13:44.8007135Z  exactWeight._native.native_decide.ax_1_1,
+2026-12-06T02:13:44.8146125Z Build completed successfully (3106 jobs).
