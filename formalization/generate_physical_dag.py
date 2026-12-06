@@ -211,6 +211,26 @@ def emit_physical(spec, cert):
         "import FalsifaiC7.GeneratedTerminal.Tokens"])
     lines=[]
 
+    # Fin.cases eliminates into Sort, unlike the membership-based fin_cases
+    # tactic. Emit a dependent function, preserving the original index order.
+    # Its zero/succ reductions are definitional (Fin.cases_zero/cases_succ).
+    def dependent_cases(terms, family):
+        n = len(terms)
+        assert n > 0
+        result = ["(fun j : Fin 0 => Fin.elim0 j)"]
+        for k in reversed(range(n)):
+            index = "(j" + ".succ"*k + ")"
+            result = [f"(@Fin.cases {n-k-1} (fun j : Fin {n-k} => {family(index)})",
+                      *["  "+s for s in terms[k]],
+                      *["  "+s for s in result[:-1]],
+                      "  "+result[-1]+")"]
+        return result
+
+    def apply_cases(terms, family, arg):
+        body = dependent_cases(terms, family)
+        body[-1] += " " + arg
+        return ["  "+s for s in body]
+
     # Canonical representatives use the exact same ordered operand list
     # whenever the certificate identifies them as identical.
     rep_memo={}
@@ -232,12 +252,13 @@ def emit_physical(spec, cert):
         repnames.append(f"rep{ri}"); repweight.append(f"repWeight{ri}")
         a,b,c=ids
         weights_def(f"repWeights{ri}",r["s"])
-        put(f"noncomputable def repInputs{ri} (i : Fin 3) : Block (repDims i) := by",
-            "  fin_cases i",f"  · exact node{a}",f"  · exact node{b}",f"  · exact node{c}",
+        put(f"noncomputable def repInputs{ri} (i : Fin 3) : Block (repDims i) :=",
+            *apply_cases([[f"node{j}"] for j in ids], lambda i: f"Block (repDims {i})", "i"),
             f"def repInputWeights{ri} : Fin 3 → Letter → Nat := ![weights{a},weights{b},weights{c}]",
             f"theorem repInputWeight{ri} (i : Fin 3) (a : Letter) :",
             f"    (repInputs{ri} i).w a = repInputWeights{ri} i a := by",
-            "  fin_cases i",f"  · exact nodeWeight{a} a",f"  · exact nodeWeight{b} a",f"  · exact nodeWeight{c} a",
+            "  fin_cases i",
+            *[f"  · exact nodeWeight{j} a" for j in ids],
             f"noncomputable def rep{ri} : Block 35 :=",
             f"  resizeBlock repDims_sum (Realisation.multiSubst repDims repInputs{ri} Substitutions.S3b)",
             f"theorem repWeight{ri} (a : Letter) : rep{ri}.w a = repWeights{ri} a := by",
@@ -263,21 +284,22 @@ def emit_physical(spec, cert):
     put(f"def tokenBlocksTable : Vector Nat {n} := #v["+",".join(str(p["width"]//5) for p in ports)+"]",
         f"def tokenBlocks (a : Fin {n}) : Nat := tokenBlocksTable[a.val]'a.isLt",
         f"theorem tokenWidthBlocks : ∀ a : Fin {n}, GeneratedTerminal.tokenWidth a = 5*tokenBlocks a := by decide",
-        f"noncomputable def tokenSet (a : Fin {n}) : Finset (Fin (tokenBlocks a) → BaseC7.Code) := by",
-        "  fin_cases a",
-        *[f"  · exact {repnames[p['rep']]}.P {L(p['a'])}" for p in ports],
-        f"theorem tokenIndependent (a : Fin {n}) : (strongPower G5 (tokenBlocks a)).IsIndepSet ↑(tokenSet a) := by",
-        "  fin_cases a",
-        *[f"  · exact {repnames[p['rep']]}.hindep {L(p['a'])}" for p in ports],
-        f"theorem tokenWeightSound (a : Fin {n}) : (tokenSet a).card = GeneratedTerminal.tokenWeight a := by",
-        "  fin_cases a")
+        f"noncomputable def tokenSet (a : Fin {n}) : Finset (Fin (tokenBlocks a) → BaseC7.Code) :=",
+        *apply_cases([[f"{repnames[p['rep']]}.P {L(p['a'])}"] for p in ports],
+                     lambda a: f"Finset (Fin (tokenBlocks {a}) → BaseC7.Code)", "a"),
+        f"theorem tokenIndependent (a : Fin {n}) : (strongPower G5 (tokenBlocks a)).IsIndepSet ↑(tokenSet a) :=",
+        *apply_cases([[f"{repnames[p['rep']]}.hindep {L(p['a'])}"] for p in ports],
+                     lambda a: f"(strongPower G5 (tokenBlocks {a})).IsIndepSet ↑(tokenSet {a})", "a"))
+    weight_terms = []
     for p in ports:
         # Exact numeric equality is a separate pure-arithmetic goal; the
         # physical side is reduced only through the proved weight lemma.
         name=repnames[p["rep"]]
         wlemma=repweight[p["rep"]]
-        put(f"  · change {name}.w {L(p['a'])} = {p['w']}",
-            f"    rw [{wlemma}]", "    decide")
+        weight_terms.append(["(by", f"  change {name}.w {L(p['a'])} = {p['w']}",
+                             f"  rw [{wlemma}]", "  decide)"])
+    put(f"theorem tokenWeightSound (a : Fin {n}) : (tokenSet a).card = GeneratedTerminal.tokenWeight a :=",
+        *apply_cases(weight_terms, lambda a: f"(tokenSet {a}).card = GeneratedTerminal.tokenWeight {a}", "a"))
     put(f"noncomputable def atWidth (k : Nat) (a : Fin {n}) : Finset (Fin k → BaseC7.Code) :=",
         "  pad k (tokenSet a)",
         "structure EdgeWitness where",
