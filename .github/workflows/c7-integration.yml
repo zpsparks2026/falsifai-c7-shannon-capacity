@@ -425,11 +425,11 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
-      - name: Resume verified run 21 physical representatives
+      - name: Resume verified run 22 end-to-end DAG
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-dag-${{ runner.os }}-da977b4722a1eb661a00e7d6265e0e15fa2bd996-reps
+          key: c7-dag-${{ runner.os }}-1dab073013d2855b2524a7b10b9de502d30e5697-complete
       - name: Resume same-commit physical DAG checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:

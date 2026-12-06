@@ -237,7 +237,11 @@ def emit_physical(spec, cert):
     repnames=[]
     repweight=[]
     put("def repDims : Fin 3 → Nat := ![8,16,11]",
-        "theorem repDims_sum : (∑ i, repDims i) = 35 := by decide")
+        "theorem repDims_sum : (∑ i, repDims i) = 35 := by decide",
+        "/-- Same upstream T3b words; admissibility checked by the kernel. -/",
+        "def checkedS3b : Subst Letter Letter.sep 3 :=",
+        "  ⟨Substitutions.T3b, by decide, by decide⟩",
+        "#print axioms checkedS3b")
     for ri,r in enumerate(reps):
         ids=tuple(r["ids"])
         if len(ids)==1:
@@ -260,11 +264,12 @@ def emit_physical(spec, cert):
             "  fin_cases i",
             *[f"  · exact nodeWeight{j} a" for j in ids],
             f"noncomputable def rep{ri} : Block 35 :=",
-            f"  resizeBlock repDims_sum (Realisation.multiSubst repDims repInputs{ri} Substitutions.S3b)",
+            f"  resizeBlock repDims_sum (Realisation.multiSubst repDims repInputs{ri} checkedS3b)",
             f"theorem repWeight{ri} (a : Letter) : rep{ri}.w a = repWeights{ri} a := by",
             f"  rw [rep{ri},resizeBlockWeight,w_multiSubst]",
             f"  simp_rw [repInputWeight{ri}]",
-            "  cases a <;> native_decide")
+            "  cases a <;> decide",
+            f"#print axioms repWeight{ri}")
     # Generate all recursive proofs needed by terminal positive entries.
     # Each positive pair gets a real theorem before the Boolean relation
     # can be admitted as a physical Realisation.
