@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Emit exact Side8 weight and physical-Q chunk proofs; all hints checked in Lean.
+No optimization, new input, or unchecked numerical assumption.
+"""
+import math
+import re
+
+
+def emit_side8(root, out, rows, nums, certificate):
+    assert len(rows) == len(nums) == 4104
+    assert all(len(row) == 8 for row in rows)
+    fs = (root / 'formalization/FalsifaiC7/Factors.lean').read_text()
+    ms = (root / 'formalization/FalsifaiC7/FactorMasks.lean').read_text()
+    sizes = [int(x) for x in re.search(
+        r'def expectedSizes : Fin 21 → Nat := !\[([^\]]+)\]', fs).group(1).split(',')]
+    hs = ms.split('def expected :', 1)[1].split('theorem histMatches', 1)[0]
+    hist = [tuple(map(int, g)) for g in re.findall(
+        r'⟨\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\s*⟩', hs)]
+    assert len(sizes) == len(hist) == 21
+
+    def mul(a, b):
+        c = [0, 0, 0, 0]
+        for i in range(4):
+            for j in range(4):
+                e = bool((i & 1 and j & 1) or (i & 2 and j & 2))
+                o = bool((i & 1 and j & 2) or (i & 2 and j & 1))
+                c[int(e) + 2*int(o)] += a[i]*b[j]
+        return c
+
+    weights, qs = [], []
+    for row in rows:
+        weights.append(math.prod(sizes[a] for a in row))
+        h = hist[row[0]]
+        for a in row[1:]:
+            h = mul(h, hist[a])
+        qs.append(h[0] + h[2])
+    total_w, total_q = map(int, certificate['sideCounts']['8'])
+    assert sum(weights) == total_w and sum(qs) == total_q
+    # Literal chunk lists are hints. Lean proves their exact concatenation
+    # equals raw.toList and proves each arithmetic subtotal.
+    chunks = [(i, min(i+32, len(nums))) for i in range(0, len(nums), 32)]
+    assert len(chunks) == 129
+    ns = 'FalsifaiC7.Generated.Side8'
+    opt = ['set_option maxRecDepth 1000000', 'set_option maxHeartbeats 64000000',
+           'set_option synthInstance.maxSize 8000', 'set_option exponentiation.threshold 30000']
+    def write(suffix, imports, body):
+        lines = ['/- Frozen Side8 arithmetic; generated proof code MIT. -/']
+        lines += [f'import {x}' for x in imports]
+        lines += [f'namespace {ns}',
+                  'open FalsifaiC7.WordCheck FalsifaiC7.BatchCheck FalsifaiC7.Factors',
+                  'open FalsifaiC7.PhysicalParity FalsifaiC7.Parity',
+                  'open scoped BigOperators'] + opt + body + [f'end {ns}']
+        (out / f'Side8{suffix}.lean').write_text('\n'.join(lines) + '\n')
+
+    body = [
+        'private theorem decodedList {α : Type*} {m : Nat} (a : Array Nat)',
+        '    (ha : a.size = m) (f : Nat → α) :',
+        "    (Vector.ofFn (fun i : Fin m => f (a[i.val]'(by rw [ha]; exact i.isLt)))).toList =",
+        '      a.toList.map f := by',
+        '  apply List.ext_getElem',
+        '  · simp [ha]',
+        '  · intro i hi hj',
+        '    simp only [Vector.getElem_toList, Vector.getElem_ofFn, List.getElem_map, Array.getElem_toList]',
+        'private theorem rowsToRawList : rowsVector.toList = raw.toList.map (decode 21 8 (by decide)) :=',
+        '  decodedList raw rowCount (decode 21 8 (by decide))',
+        'private theorem sumCodeRows {n k m : Nat} (sep : Fin n → Fin n → Bool)',
+        '    (hirr : ∀ a, sep a a = false) (rows : Vector (Fin k → Fin n) m)',
+        '    (labels : Vector (Vector Nat n) k) (h : RangeOK sep rows labels 0 m)',
+        '    (f : (Fin k → Fin n) → Nat) :',
+        '    (∑ x ∈ (codeOfRanges sep hirr rows labels h).C, f x) = (rows.toList.map f).sum := by',
+        '  change (Multiset.map f (rows.toList : Multiset (Fin k → Fin n))).sum = _',
+        '  rw [Multiset.map_coe, Multiset.sum_coe]',
+        'theorem side8SumRaw (f : (Fin 8 → Fin 21) → Nat) :',
+        '    (∑ x ∈ code.C, f x) = (raw.toList.map (fun z => f (decode 21 8 (by decide) z))).sum := by',
+        '  calc',
+        '    (∑ x ∈ code.C, f x) = (rowsVector.toList.map f).sum :=',
+        '      sumCodeRows separation sepIrrefl rowsVector labelBits allCovered f',
+        '    _ = _ := by simp only [rowsToRawList, List.map_map, Function.comp_def]',
+        'def side8WeightAt (z : Nat) : Nat := ∏ i : Fin 8, expectedSizes (decode 21 8 (by decide) z i)',
+        'def side8QAt (z : Nat) : Nat := (rowProfile 7 (decode 21 8 (by decide) z)).avoid',
+    ]
+    for b, (lo, hi) in enumerate(chunks):
+        body.append(f'def arithmeticChunk{b} : List Nat := [' + ', '.join(map(str, nums[lo:hi])) + ']')
+    body += [
+        'theorem side8RawChunks : raw.toList =',
+        '  ' + ' ++ '.join(f'arithmeticChunk{b}' for b in range(len(chunks))) + ' := by decide +kernel',
+        '#print axioms side8SumRaw',
+        '#print axioms side8RawChunks',
+    ]
+    write('ArithmeticData', [ns+'Separation', 'FalsifaiC7.PhysicalParity'], body)
+    for kind, values, func, total, rowfunc, theorem in [
+        ('Weight', weights, 'side8WeightAt', total_w, 'fun x => ∏ i : Fin 8, expectedSizes (x i)', 'side8WeightChecked'),
+        ('Q', qs, 'side8QAt', total_q, 'fun x => (rowProfile 7 x).avoid', 'side8QChecked'),
+    ]:
+        names = []
+        groups = []
+        for g, start in enumerate(range(0, len(chunks), 8)):
+            lines = []
+            suffix = f'{kind}Part{g}'
+            groups.append(ns+suffix)
+            for b in range(start, min(start+8, len(chunks))):
+                lo, hi = chunks[b]
+                name = f'side8{kind}Part{b}'
+                names.append(name)
+                lines += [
+                    f'theorem {name} : (arithmeticChunk{b}.map {func}).sum = {sum(values[lo:hi])} := by decide +kernel',
+                    f'#print axioms {name}',
+                ]
+            write(suffix, [ns+'ArithmeticData'], lines)
+        summand = rowfunc.removeprefix('fun x => ')
+        lines = [
+            f'theorem {theorem} : (∑ x ∈ code.C, {summand}) = {total} := by',
+            f'  rw [side8SumRaw ({rowfunc})]',
+            f'  change (raw.toList.map {func}).sum = {total}',
+            '  simp only [side8RawChunks, List.map_append, List.sum_append,',
+            '    ' + ', '.join(names) + '] <;> decide +kernel',
+            f'#print axioms {theorem}',
+        ]
+        write(kind+'Parts', groups, lines)
+    print(f'Side8 arithmetic preflight: 129 chunks, {len(rows)} exact rows, weight {total_w}, Q {total_q}. Lean checks remain required.')

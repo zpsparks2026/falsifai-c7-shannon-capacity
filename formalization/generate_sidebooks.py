@@ -27,7 +27,7 @@ for k in range(3, 10):
     # Side6 keeps its successful run-29 proofs unchanged. Side7 uses the
     # run-29 kernel-checked conflict-column table for every original row.
     # Preserve the verified first 16-row batch and stage the rest in 32s.
-    kernel = k <= 7
+    kernel = k <= 8
     decl = 'def' if kernel else 'opaque'
     proof = 'decide +kernel' if kernel else 'native_decide'
     ns = f'FalsifaiC7.Generated.Side{k}'
@@ -97,7 +97,7 @@ for k in range(3, 10):
     # must be imported by the final coverage proof.
     batch_size = 32 if kernel and k > 3 else 512
     ranges = [(lo, min(batch_size, m-lo)) for lo in range(0, m, batch_size)]
-    if k == 7:
+    if k in (7, 8):
         # Literal conflict masks are merely hints. The exact vector equality
         # below must be proved by Lean before any kernel batch uses them.
         # The matrix is copied from Factors.separation; a mismatch fails CI.
@@ -133,8 +133,9 @@ for k in range(3, 10):
             '#print axioms columnsEq',
             f'end {ns}',
         ]
-        (out / 'Side7Columns.lean').write_text('\n'.join(colsrc) + '\n')
-        ranges = [(0, 16)] + [(lo, min(32, m-lo)) for lo in range(16, m, 32)]
+        (out / f'Side{k}Columns.lean').write_text('\n'.join(colsrc) + '\n')
+        if k == 7:
+            ranges = [(0, 16)] + [(lo, min(32, m-lo)) for lo in range(16, m, 32)]
     assert sum(length for _, length in ranges) == m
     assert ranges[0][0] == 0 and all(a + n == b for (a,n),(b,_) in zip(ranges,ranges[1:]))
     assert ranges[-1][0] + ranges[-1][1] == m
@@ -146,19 +147,19 @@ for k in range(3, 10):
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
         ] + options
-        if k == 7:
+        if k in (7, 8):
             part.insert(len(header)+1, f'import {ns}Columns')
-        if k == 7 and b >= 9:
+        if (k == 7 and b >= 9) or k == 8:
             # Avoid repeatedly reducing Vector.ofFn at a high global row index.
             # Prove the raw lookup once and transport both original checks to
             # the same literal decoded word. No unchecked row hints.
             # Decide closed literal propositions OUTSIDE the dependent
             # rewrite context (run 32: free variables in the rewritten goal).
-            decode = 'FalsifaiC7.WordCheck.decode 21 7 (by decide)'
+            decode = f'FalsifaiC7.WordCheck.decode 21 {k} (by decide)'
             for idx in range(lo, hi):
                 z = nums[idx]
                 part += [
-                    f'private theorem literalCover{idx} : (List.finRange 7).all (fun c : Fin 7 => labelBits[c.val][({decode} {z} c).val].testBit {idx}) = true := by decide +kernel',
+                    f'private theorem literalCover{idx} : (List.finRange {k}).all (fun c : Fin {k} => labelBits[c.val][({decode} {z} c).val].testBit {idx}) = true := by decide +kernel',
                     f'private theorem literalMask{idx} : FalsifaiC7.FastCheck.rowMask {m} checkedColumns ({decode} {z}) = 2 ^ {idx} := by decide +kernel',
                 ]
             part += [
@@ -172,14 +173,14 @@ for k in range(3, 10):
             ]
             for idx in range(lo, hi):
                 z = nums[idx]
-                decode = 'FalsifaiC7.WordCheck.decode 21 7 (by decide)'
+                decode = f'FalsifaiC7.WordCheck.decode 21 {k} (by decide)'
                 part += [
                     f'  · change checkAt rowsVector labelBits checkedColumns (⟨{idx}, by decide⟩ : Fin {m}) = true',
                     f"    have hraw : raw[{idx}]'(by rw [rowCount]; decide) = {z} := by decide +kernel",
                     f'    have hword : rowsVector[{idx}] = {decode} {z} := by',
                     '      simp only [rowsVector, Vector.getElem_ofFn] <;>',
                     f'        exact congrArg ({decode}) hraw',
-                    f'    change ((List.finRange 7).all (fun c => labelBits[c.val][(rowsVector[{idx}] c).val].testBit {idx}) &&',
+                    f'    change ((List.finRange {k}).all (fun c => labelBits[c.val][(rowsVector[{idx}] c).val].testBit {idx}) &&',
                     f'      (FalsifaiC7.FastCheck.rowMask {m} checkedColumns rowsVector[{idx}] == 2 ^ {idx})) = true',
                     '    simp only [hword, Bool.and_eq_true, Nat.beq_eq_true_eq] <;>',
                     f'      exact ⟨literalCover{idx}, literalMask{idx}⟩',
@@ -261,6 +262,12 @@ for k in range(3, 10):
         weight.insert(len(header)+1, f'import {ns}WeightParts')
         old = f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof}'
         weight[weight.index(old)] = old.replace(f'by {proof}', 'side7WeightChecked')
+    if k == 8:
+        from generate_side8_arithmetic import emit_side8
+        emit_side8(root, out, rows, nums, certificate)
+        weight.insert(len(header)+1, f'import {ns}WeightParts')
+        old = f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof}'
+        weight[weight.index(old)] = old.replace(f'by {proof}', 'side8WeightChecked')
     (out / f'Side{k}.lean').write_text('\n'.join(weight) + '\n')
     imports.append(f'import {ns}')
     print(f'Side{k}: {m} rows; {len(ranges)} independently checked intervals, {m*(m-1)//2} unordered pairs')

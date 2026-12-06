@@ -1,0 +1,6 @@
+Side8/9 independent frozen-input exact replay, 2026-12-06.
+Source 1bfc0acbc26caa00789241f9690e38e40140e9e9; gzip decoded independently using JavaScript DEFLATE with CRC32 ecb07b05 and ISIZE checked. Reconstructed all edited rows. Parsed all 441 separation entries, 21 factor sizes and 21 four-state histograms from pinned Lean sources. For each row checked every membership bit and intersected all full-book conflict columns; exact singleton index required. Independently multiplied factor sizes and convolved histogram bins using Boolean XOR reachability, summing empty and odd-only bins. Both totals match frozen certificate.
+Side8: 4104 rows, 8419356 unordered pairs, 129 chunks; J=331856013687169784897; Q=119958746068547995552.
+Side9: 14189 rows, 100656766 unordered pairs, 444 chunks; J=121990575700318209708015; Q=44484509805051759687207.
+Static workflow coverage: every Side8 batch index 0..128 exactly once, including first/last pilots; 17 groups of up to 8 arithmetic chunks per sum.
+Not a Lean proof, native falsIF.ai receipt, or independent third-party verification. Actual generator and kernel acceptance pending CI.
