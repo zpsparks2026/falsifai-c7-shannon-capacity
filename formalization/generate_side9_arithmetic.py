@@ -79,15 +79,58 @@ def emit_side9(root, out, rows, nums, certificate):
         'def side9WeightAt (z : Nat) : Nat := ∏ i : Fin 9, expectedSizes (decode 21 9 (by decide) z i)',
         'def side9QAt (z : Nat) : Nat := (rowProfile 8 (decode 21 9 (by decide) z)).avoid',
     ]
+    body += ['#print axioms side9SumRaw']
+    write('ArithmeticTransport', [ns+'Separation', 'FalsifaiC7.PhysicalParity'], body)
+    # Keep the exact original raw array and row proofs. The 444 literal lists
+    # are checked against bounded extracts, then joined symbolically.
+    body = []
     for b, (lo, hi) in enumerate(chunks):
         body.append(f'def arithmeticChunk{b} : List Nat := [' + ', '.join(map(str, nums[lo:hi])) + ']')
+    write('RawChunkData', [ns+'ArithmeticTransport'], body)
+    groups = []
+    for g, start in enumerate(range(0, len(chunks), 8)):
+        body = []
+        suffix = f'RawPart{g}'
+        groups.append(ns+suffix)
+        for b in range(start, min(start+8, len(chunks))):
+            lo, hi = chunks[b]
+            body += [
+                f'theorem side9RawPart{b} : (raw.extract {lo} {hi}).toList = arithmeticChunk{b} := by decide +kernel',
+                f'#print axioms side9RawPart{b}',
+            ]
+        write(suffix, [ns+'RawChunkData'], body)
+    body = [
+        'private theorem joinRawSlices (a : Array Nat) (lo mid hi : Nat)',
+        '    (h1 : lo ≤ mid) (h2 : mid ≤ hi) (xs ys : List Nat)',
+        '    (hx : (a.extract lo mid).toList = xs) (hy : (a.extract mid hi).toList = ys) :',
+        '    (a.extract lo hi).toList = xs ++ ys := by',
+        '  have h : a.extract lo mid ++ a.extract mid hi = a.extract lo hi := by',
+        '    simpa only [Nat.min_eq_left h1, Nat.max_eq_right h2] using',
+        '      (Array.extract_append_extract (as := a) (i := lo) (j := mid) (k := hi))',
+        '  rw [← h, Array.toList_append, hx, hy]',
+    ]
+    def join(lo, hi):
+        if hi == lo+1:
+            return f'arithmeticChunk{lo}', f'side9RawPart{lo}'
+        mid = (lo+hi)//2
+        left, lt = join(lo, mid)
+        right, rt = join(mid, hi)
+        expr = f'({left} ++ {right})'
+        a, b, c = chunks[lo][0], chunks[mid][0], chunks[hi-1][1]
+        name = f'rawJoin{lo}_{hi}'
+        body.extend([
+            f'private theorem {name} : (raw.extract {a} {c}).toList = {expr} :=',
+            f'  joinRawSlices raw {a} {b} {c} (by decide) (by decide) _ _ {lt} {rt}',
+        ])
+        return expr, name
+    expr, name = join(0, len(chunks))
     body += [
-        'theorem side9RawChunks : raw.toList =',
-        '  ' + ' ++ '.join(f'arithmeticChunk{b}' for b in range(len(chunks))) + ' := by decide +kernel',
-        '#print axioms side9SumRaw',
+        f'theorem side9RawChunks : raw.toList = {expr} := by',
+        '  have h : raw.extract 0 14189 = raw := Array.extract_eq_self_of_le (by rw [rowCount])',
+        f'  simpa only [h] using {name}',
         '#print axioms side9RawChunks',
     ]
-    write('ArithmeticData', [ns+'Separation', 'FalsifaiC7.PhysicalParity'], body)
+    write('ArithmeticData', groups, body)
     for kind, values, func, total, rowfunc, theorem in [
         ('Weight', weights, 'side9WeightAt', total_w, 'fun x => ∏ i : Fin 9, expectedSizes (x i)', 'side9WeightChecked'),
         ('Q', qs, 'side9QAt', total_q, 'fun x => (rowProfile 8 x).avoid', 'side9QChecked'),
