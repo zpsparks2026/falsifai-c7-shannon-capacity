@@ -235,20 +235,86 @@ def emit_terminal_kernel(spec):
         "    _ = _ := by simp only [rowsToRawList, List.map_map, Function.comp_def]",
         f"def terminalWeightAt (z : Nat) : Nat := ∏ i : Fin {k}, alignedWeight i (decode {n} {k} (by decide) z i)",
     ]
+    body += ["#print axioms terminalSumRaw"]
+    emit_module("ArithmeticTransport", [ns+".Separation"], body, extra=("open scoped BigOperators",))
+    # Run 38 proved the indexed extract approach. Do not repeat the failed
+    # monolithic raw-list decision or the slow full extract evaluation.
+    body = []
     chunk_totals = []
     for b, (lo, length) in enumerate(batches):
         body.append(f"def arithmeticChunk{b} : List Nat := [" + ", ".join(map(str, nums[lo:lo+length])) + "]")
         chunk_totals.append(sum(row_weights[lo:lo+length]))
     groups = [list(range(g, min(g+8, len(batches)))) for g in range(0, len(batches), 8)]
     assert len(groups) == 86
+    def balanced(xs):
+        if len(xs) == 1:
+            return xs[0]
+        mid = len(xs)//2
+        return f"({balanced(xs[:mid])} ++ {balanced(xs[mid:])})"
     for g, ids in enumerate(groups):
-        body.append(f"def arithmeticGroup{g} : List Nat := " + " ++ ".join(f"arithmeticChunk{b}" for b in ids))
-    body += [
-        "theorem terminalRawGroups : raw.toList =",
-        "  " + " ++ ".join(f"arithmeticGroup{g}" for g in range(len(groups))) + " := by decide +kernel",
-        "#print axioms terminalSumRaw", "#print axioms terminalRawGroups",
+        body.append(f"def arithmeticGroup{g} : List Nat := " + balanced([f"arithmeticChunk{b}" for b in ids]))
+    emit_module("RawChunkData", [ns+".ArithmeticTransport"], body)
+    for g, ids in enumerate(groups):
+        body = []
+        for b in ids:
+            lo, length = batches[b]
+            hi = lo + length
+            body += [
+                f"theorem terminalRawPart{b} : (raw.extract {lo} {hi}).toList = arithmeticChunk{b} := by",
+                "  apply List.ext_getElem",
+                f"  · rw [Array.length_toList, Array.size_extract_of_le (by rw [rowCount]; decide : {hi} ≤ raw.size)]",
+                "    rfl",
+                "  · intro i hi hj",
+                f"    have hlt : i < {length} := hj",
+                "    simp only [Array.getElem_toList, Array.getElem_extract]",
+                "    interval_cases i <;> rfl",
+                f"#print axioms terminalRawPart{b}",
+            ]
+        emit_module(f"RawPart{g}", [ns+".RawChunkData"], body)
+    body = [
+        "private theorem joinRawSlices (a : Array Nat) (lo mid hi : Nat)",
+        "    (h1 : lo ≤ mid) (h2 : mid ≤ hi) (xs ys : List Nat)",
+        "    (hx : (a.extract lo mid).toList = xs) (hy : (a.extract mid hi).toList = ys) :",
+        "    (a.extract lo hi).toList = xs ++ ys := by",
+        "  have h : a.extract lo mid ++ a.extract mid hi = a.extract lo hi := by",
+        "    simpa only [Nat.min_eq_left h1, Nat.max_eq_right h2] using",
+        "      (Array.extract_append_extract (as := a) (i := lo) (j := mid) (k := hi))",
+        "  rw [← h, Array.toList_append, hx, hy]",
     ]
-    emit_module("ArithmeticData", [ns+".Separation"], body, extra=("open scoped BigOperators",))
+    def join(items, prefix):
+        # Each item is an exact contiguous interval and a proved list.
+        if len(items) == 1:
+            return items[0]
+        mid = len(items)//2
+        lo, mid1, left, lt = join(items[:mid], prefix)
+        mid2, hi, right, rt = join(items[mid:], prefix)
+        assert mid1 == mid2
+        expr = f"({left} ++ {right})"
+        name = f"{prefix}{lo}_{hi}"
+        body.extend([
+            f"private theorem {name} : (raw.extract {lo} {hi}).toList = {expr} :=",
+            f"  joinRawSlices raw {lo} {mid1} {hi} (by decide) (by decide) _ _ {lt} {rt}",
+        ])
+        return lo, hi, expr, name
+    group_items = []
+    for g, ids in enumerate(groups):
+        lo, hi, expr, name = join([
+            (batches[b][0], sum(batches[b]), f"arithmeticChunk{b}", f"terminalRawPart{b}")
+            for b in ids], "rawJoin")
+        group_name = f"rawGroup{g}"
+        body += [
+            f"private theorem {group_name} : (raw.extract {lo} {hi}).toList = arithmeticGroup{g} := {name}",
+        ]
+        group_items.append((lo, hi, f"arithmeticGroup{g}", group_name))
+    lo, hi, expr, name = join(group_items, "groupJoin")
+    assert lo == 0 and hi == m
+    body += [
+        f"theorem terminalRawGroups : raw.toList = {expr} := by",
+        f"  have h : raw.extract 0 {m} = raw := Array.extract_eq_self_of_le (by rw [rowCount])",
+        f"  simpa only [h] using {name}",
+        "#print axioms terminalRawGroups",
+    ]
+    emit_module("ArithmeticData", [ns+f".RawPart{g}" for g in range(len(groups))], body)
     for g, ids in enumerate(groups):
         body = []
         for b in ids:
@@ -262,8 +328,8 @@ def emit_terminal_kernel(spec):
             "    " + ", ".join(f"weightPart{b}" for b in ids) + "] <;> decide +kernel",
             f"#print axioms weightGroup{g}",
         ]
-        emit_module(f"WeightPart{g}", [ns+".ArithmeticData"], body)
-    emit_module("WeightParts", [ns+f".WeightPart{g}" for g in range(len(groups))], [
+        emit_module(f"WeightPart{g}", [ns+".RawChunkData"], body)
+    emit_module("WeightParts", [ns+".ArithmeticData"] + [ns+f".WeightPart{g}" for g in range(len(groups))], [
         "theorem terminalWeightChecked : (∑ x ∈ code.C, ∏ i, alignedWeight i (x i)) = FalsifaiC7.M := by",
         "  rw [terminalSumRaw (fun x => ∏ i, alignedWeight i (x i))]",
         "  change (raw.toList.map terminalWeightAt).sum = FalsifaiC7.M",
