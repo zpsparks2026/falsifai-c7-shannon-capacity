@@ -1,0 +1,11 @@
+2026-12-06T06:06:36.6023805Z Side3: 21 rows; 1 independently checked intervals, 210 unordered pairs
+2026-12-06T06:06:36.6024211Z Side4: 59 rows; 2 independently checked intervals, 1711 unordered pairs
+2026-12-06T06:06:36.6024474Z Side5: 166 rows; 6 independently checked intervals, 13695 unordered pairs
+2026-12-06T06:06:36.6024742Z Side6: 493 rows; 16 independently checked intervals, 121278 unordered pairs
+2026-12-06T06:06:36.6025042Z Side7: 1383 rows; 4 independently checked intervals, 955653 unordered pairs
+2026-12-06T06:06:36.6631566Z Traceback (most recent call last):
+2026-12-06T06:06:36.6632729Z   File "/home/runner/work/falsifai-c7-shannon-capacity/falsifai-c7-shannon-capacity/formalization/generate_sidebooks.py", line 18, in <module>
+2026-12-06T06:06:36.6633291Z     for i, j, a in c['edits'][str(k)]:
+2026-12-06T06:06:36.6633624Z TypeError: 'int' object is not subscriptable
+2026-12-06T06:06:36.6835787Z ##[error]Process completed with exit code 1.
+2026-12-06T06:06:37.8191912Z Cache saved with key: c7-parity-Linux-65fb923bffceba27cad456cec02881540547f2b5-partial-1

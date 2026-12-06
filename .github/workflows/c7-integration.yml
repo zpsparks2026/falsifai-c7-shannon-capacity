@@ -35,6 +35,12 @@ jobs:
         working-directory: formalization
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Preflight all seven frozen side books and generate proof obligations
+        run: |
+          python3 -m py_compile verify_sidebook_inputs.py generate_sidebooks.py generate_physical_parity.py
+          python3 verify_sidebook_inputs.py
+          python3 generate_sidebooks.py
+          python3 generate_physical_parity.py
       - name: Install pinned Lean toolchain
         run: |
           curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
@@ -72,10 +78,6 @@ jobs:
             c7-parity-${{ runner.os }}-${{ github.sha }}-partial-
       - name: Compile geometric parity bridge
         run: lake build FalsifaiC7.PhysicalParity
-      - name: Generate exact physical Q obligations
-        run: |
-          python3 generate_sidebooks.py
-          python3 generate_physical_parity.py
       - name: Kernel Side6 rows, batches 0 through 3
         timeout-minutes: 25
         run: |

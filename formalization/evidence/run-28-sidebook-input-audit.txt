@@ -1,0 +1,11 @@
+Independent exact integer replay (JavaScript, gzip CRC32 verified, no Lean or falsIF.ai native admission claim).
+Input upstream/data/side_codes.json.gz blob e66c796b4ad93b4c81a17204b287bdcf73a73277, certificate.json blob a7e8275916f11875a635848aabc2a37ac1fa4572, pinned Factors.lean at 65fb923bffceba27cad456cec02881540547f2b5.
+Gzip decoded size 235590 bytes; CRC32 3970988805. Matrix matched all 441 pinned booleans, symmetric and irreflexive. Checked all edited row widths/ranges, encoded uniqueness, exact label inclusion, full-book conflict masks and exact weighted mass against certificate:
+Side3 21 rows 210 pairs 49496015
+Side4 59 rows 1711 pairs 18185380033
+Side5 166 rows 13695 pairs 6682859200815
+Side6 493 rows 121278 pairs 2456189457170401
+Side7 1383 rows 955653 pairs 902811977422685903
+Side8 4104 rows 8419356 pairs 331856013687169784897
+Side9 14189 rows 100656766 pairs 121990575700318209708015
+Total: 110168669 side-book pairs; all masks and exact weights pass. This is separate from the 242011000 terminal pairs and does not prove physical Q or eliminate any Lean axiom.

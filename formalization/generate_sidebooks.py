@@ -7,7 +7,7 @@ import gzip, json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-c = json.loads((root / 'certificate.json').read_text())
+certificate = json.loads((root / 'certificate.json').read_text())
 with gzip.open(root / 'upstream/data/side_codes.json.gz', 'rt') as f:
     upstream = json.load(f)
 out = root / 'formalization/FalsifaiC7/Generated'
@@ -15,13 +15,13 @@ out.mkdir(parents=True, exist_ok=True)
 imports = []
 for k in range(3, 10):
     rows = [[ 'BNADOHVZ'.index(x) for x in row ] for row in upstream[str(k)]]
-    for i, j, a in c['edits'][str(k)]:
+    for i, j, a in certificate['edits'][str(k)]:
         assert 0 <= i < len(rows) and 0 <= j < k and 0 <= a < 21
         rows[i][j] = a
     assert all(len(row) == k and all(0 <= x < 21 for x in row) for row in rows)
     nums = [sum(x * 21**j for j, x in enumerate(row)) for row in rows]
     assert len(nums) == len(set(nums))
-    j = c['sideCounts'][str(k)][0]
+    j = certificate['sideCounts'][str(k)][0]
     m = len(nums)
     # Runs 25/26 established the per-row kernel method on Side3/4/5.
     # Side6 keeps the successful run-27 proofs unchanged. Side7 pilots a
@@ -103,13 +103,13 @@ for k in range(3, 10):
         # The matrix is copied from Factors.separation; a mismatch fails CI.
         sep = [[0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],[0,1,0,1,0,1,0,1,1,1,0,1,1,0,1,1,1,0,0,1,0],[0,1,1,0,0,0,1,1,0,0,1,1,0,1,0,0,0,1,1,0,1],[1,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],[1,1,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0],[1,1,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],[0,0,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1],[0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1],[0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1],[0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,0,0,1,0],[0,0,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1],[0,0,1,0,1,1,1,0,0,0,0,0,0,1,0,0,0,1,1,0,1],[0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,1,0,1],[0,1,0,1,0,0,0,0,0,0,0,0,1,0,1,1,1,0,0,1,0],[0,1,0,1,0,0,0,1,1,1,0,1,1,0,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,1,0,0],[0,1,0,1,0,0,0,1,1,1,0,1,1,0,0,0,1,0,0,0,0]]
         cols = []
-        for c in range(k):
+        for coord in range(k):
             col = []
             for a in range(21):
                 bits = 0
                 for z in range(21):
                     if not sep[a][z]:
-                        bits |= masks[c][z]
+                        bits |= masks[coord][z]
                 assert bits.bit_length() <= m
                 col.append(bits)
             cols.append(col)
@@ -117,9 +117,9 @@ for k in range(3, 10):
         # nonseparated index against the entire original book.
         for i, row in enumerate(rows):
             bits = (1 << m) - 1
-            for c, a in enumerate(row):
-                assert masks[c][a] & (1 << i)
-                bits &= cols[c][a]
+            for coord, a in enumerate(row):
+                assert masks[coord][a] & (1 << i)
+                bits &= cols[coord][a]
             assert bits == 1 << i
         colsrc = header + [
             f'import {ns}Data',
