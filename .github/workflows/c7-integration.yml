@@ -62,11 +62,11 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-526b51b622150091aa086de9493a6a44e62a1c1d-complete
-      - name: Recover all 444 verified Side9 separation batches from run 36
+      - name: Recover all Side9 separation and 276 verified raw chunks from run 37
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-271810fb3b0285377e7739b18e4e1c12561a2a83-side9-b442
+          key: c7-parity-${{ runner.os }}-3ded1d8c845b99cec21b9785d0483fa4b599656f-side9-raw-g33
           fail-on-cache-miss: true
       - name: Resume partial physical parity checkpoint for this commit
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -89,102 +89,138 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-sum-transport
-      - name: Pilot first middle last Side9 raw extract groups
+      - name: Kernel indexed Side9 raw extract groups 54
         timeout-minutes: 25
         run: |
           set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart0 FalsifaiC7.Generated.Side9RawPart27 FalsifaiC7.Generated.Side9RawPart55 2>&1 | tee /tmp/side9-raw-pilot.log
-          if grep -q 'sorryAx' /tmp/side9-raw-pilot.log; then exit 1; fi
-          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-pilot.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Save side9-raw-pilot parity checkpoint
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart54 2>&1 | tee /tmp/side9-raw-indexed-g54.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g54.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g54.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g54 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-pilot
-      - name: Check Side9 raw extract groups 1 2 3 4 5 6 7 8
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g54
+      - name: Kernel indexed Side9 raw extract groups 34 35
         timeout-minutes: 25
         run: |
           set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart1 FalsifaiC7.Generated.Side9RawPart2 FalsifaiC7.Generated.Side9RawPart3 FalsifaiC7.Generated.Side9RawPart4 FalsifaiC7.Generated.Side9RawPart5 FalsifaiC7.Generated.Side9RawPart6 FalsifaiC7.Generated.Side9RawPart7 FalsifaiC7.Generated.Side9RawPart8 2>&1 | tee /tmp/side9-raw-g8.log
-          if grep -q 'sorryAx' /tmp/side9-raw-g8.log; then exit 1; fi
-          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-g8.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Save side9-raw-g8 parity checkpoint
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart34 FalsifaiC7.Generated.Side9RawPart35 2>&1 | tee /tmp/side9-raw-indexed-g35.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g35.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g35.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g35 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-g8
-      - name: Check Side9 raw extract groups 9 10 11 12 13 14 15 16
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g35
+      - name: Kernel indexed Side9 raw extract groups 36 37
         timeout-minutes: 25
         run: |
           set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart9 FalsifaiC7.Generated.Side9RawPart10 FalsifaiC7.Generated.Side9RawPart11 FalsifaiC7.Generated.Side9RawPart12 FalsifaiC7.Generated.Side9RawPart13 FalsifaiC7.Generated.Side9RawPart14 FalsifaiC7.Generated.Side9RawPart15 FalsifaiC7.Generated.Side9RawPart16 2>&1 | tee /tmp/side9-raw-g16.log
-          if grep -q 'sorryAx' /tmp/side9-raw-g16.log; then exit 1; fi
-          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-g16.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Save side9-raw-g16 parity checkpoint
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart36 FalsifaiC7.Generated.Side9RawPart37 2>&1 | tee /tmp/side9-raw-indexed-g37.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g37.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g37.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g37 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-g16
-      - name: Check Side9 raw extract groups 17 18 19 20 21 22 23 24
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g37
+      - name: Kernel indexed Side9 raw extract groups 38 39
         timeout-minutes: 25
         run: |
           set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart17 FalsifaiC7.Generated.Side9RawPart18 FalsifaiC7.Generated.Side9RawPart19 FalsifaiC7.Generated.Side9RawPart20 FalsifaiC7.Generated.Side9RawPart21 FalsifaiC7.Generated.Side9RawPart22 FalsifaiC7.Generated.Side9RawPart23 FalsifaiC7.Generated.Side9RawPart24 2>&1 | tee /tmp/side9-raw-g24.log
-          if grep -q 'sorryAx' /tmp/side9-raw-g24.log; then exit 1; fi
-          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-g24.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Save side9-raw-g24 parity checkpoint
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart38 FalsifaiC7.Generated.Side9RawPart39 2>&1 | tee /tmp/side9-raw-indexed-g39.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g39.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g39.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g39 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-g24
-      - name: Check Side9 raw extract groups 25 26 28 29 30 31 32 33
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g39
+      - name: Kernel indexed Side9 raw extract groups 40 41
         timeout-minutes: 25
         run: |
           set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart25 FalsifaiC7.Generated.Side9RawPart26 FalsifaiC7.Generated.Side9RawPart28 FalsifaiC7.Generated.Side9RawPart29 FalsifaiC7.Generated.Side9RawPart30 FalsifaiC7.Generated.Side9RawPart31 FalsifaiC7.Generated.Side9RawPart32 FalsifaiC7.Generated.Side9RawPart33 2>&1 | tee /tmp/side9-raw-g33.log
-          if grep -q 'sorryAx' /tmp/side9-raw-g33.log; then exit 1; fi
-          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-g33.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Save side9-raw-g33 parity checkpoint
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart40 FalsifaiC7.Generated.Side9RawPart41 2>&1 | tee /tmp/side9-raw-indexed-g41.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g41.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g41.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g41 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-g33
-      - name: Check Side9 raw extract groups 34 35 36 37 38 39 40 41
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g41
+      - name: Kernel indexed Side9 raw extract groups 42 43
         timeout-minutes: 25
         run: |
           set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart34 FalsifaiC7.Generated.Side9RawPart35 FalsifaiC7.Generated.Side9RawPart36 FalsifaiC7.Generated.Side9RawPart37 FalsifaiC7.Generated.Side9RawPart38 FalsifaiC7.Generated.Side9RawPart39 FalsifaiC7.Generated.Side9RawPart40 FalsifaiC7.Generated.Side9RawPart41 2>&1 | tee /tmp/side9-raw-g41.log
-          if grep -q 'sorryAx' /tmp/side9-raw-g41.log; then exit 1; fi
-          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-g41.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Save side9-raw-g41 parity checkpoint
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart42 FalsifaiC7.Generated.Side9RawPart43 2>&1 | tee /tmp/side9-raw-indexed-g43.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g43.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g43.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g43 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-g41
-      - name: Check Side9 raw extract groups 42 43 44 45 46 47 48 49
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g43
+      - name: Kernel indexed Side9 raw extract groups 44 45
         timeout-minutes: 25
         run: |
           set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart42 FalsifaiC7.Generated.Side9RawPart43 FalsifaiC7.Generated.Side9RawPart44 FalsifaiC7.Generated.Side9RawPart45 FalsifaiC7.Generated.Side9RawPart46 FalsifaiC7.Generated.Side9RawPart47 FalsifaiC7.Generated.Side9RawPart48 FalsifaiC7.Generated.Side9RawPart49 2>&1 | tee /tmp/side9-raw-g49.log
-          if grep -q 'sorryAx' /tmp/side9-raw-g49.log; then exit 1; fi
-          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-g49.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Save side9-raw-g49 parity checkpoint
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart44 FalsifaiC7.Generated.Side9RawPart45 2>&1 | tee /tmp/side9-raw-indexed-g45.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g45.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g45.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g45 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-g49
-      - name: Check Side9 raw extract groups 50 51 52 53 54
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g45
+      - name: Kernel indexed Side9 raw extract groups 46 47
         timeout-minutes: 25
         run: |
           set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart50 FalsifaiC7.Generated.Side9RawPart51 FalsifaiC7.Generated.Side9RawPart52 FalsifaiC7.Generated.Side9RawPart53 FalsifaiC7.Generated.Side9RawPart54 2>&1 | tee /tmp/side9-raw-g54.log
-          if grep -q 'sorryAx' /tmp/side9-raw-g54.log; then exit 1; fi
-          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-g54.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Save side9-raw-g54 parity checkpoint
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart46 FalsifaiC7.Generated.Side9RawPart47 2>&1 | tee /tmp/side9-raw-indexed-g47.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g47.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g47.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g47 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-g54
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g47
+      - name: Kernel indexed Side9 raw extract groups 48 49
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart48 FalsifaiC7.Generated.Side9RawPart49 2>&1 | tee /tmp/side9-raw-indexed-g49.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g49.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g49.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g49 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g49
+      - name: Kernel indexed Side9 raw extract groups 50 51
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart50 FalsifaiC7.Generated.Side9RawPart51 2>&1 | tee /tmp/side9-raw-indexed-g51.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g51.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g51.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g51 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g51
+      - name: Kernel indexed Side9 raw extract groups 52 53
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9RawPart52 FalsifaiC7.Generated.Side9RawPart53 2>&1 | tee /tmp/side9-raw-indexed-g53.log
+          if grep -q 'sorryAx' /tmp/side9-raw-indexed-g53.log; then exit 1; fi
+          if grep -E 'Side9[^:]*\.lean:.*(batchCovered|columnsEq|side9SumRaw|side9RawPart|side9RawChunks|side9WeightPart|side9QPart|side9WeightChecked|side9QChecked|allCovered)' /tmp/side9-raw-indexed-g53.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
+      - name: Save side9-raw-indexed-g53 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side9-raw-indexed-g53
       - name: Join all bounded Side9 raw extracts symbolically
         timeout-minutes: 25
         run: |

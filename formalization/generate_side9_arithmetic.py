@@ -94,10 +94,25 @@ def emit_side9(root, out, rows, nums, certificate):
         groups.append(ns+suffix)
         for b in range(start, min(start+8, len(chunks))):
             lo, hi = chunks[b]
-            body += [
-                f'theorem side9RawPart{b} : (raw.extract {lo} {hi}).toList = arithmeticChunk{b} := by decide +kernel',
-                f'#print axioms side9RawPart{b}',
-            ]
+            if 34 <= g <= 54:
+                # Avoid reducing the full extract loop. Kernel checks each
+                # indexed equality against the same raw array and literal list.
+                body += [
+                    f'theorem side9RawPart{b} : (raw.extract {lo} {hi}).toList = arithmeticChunk{b} := by',
+                    '  apply List.ext_getElem',
+                    f'  · rw [Array.length_toList, Array.size_extract_of_le (by rw [rowCount]; decide : {hi} ≤ raw.size)]',
+                    '    rfl',
+                    '  · intro i hi hj',
+                    f'    have hlt : i < {hi-lo} := hj',
+                    '    simp only [Array.getElem_toList, Array.getElem_extract]',
+                    '    interval_cases i <;> rfl',
+                    f'#print axioms side9RawPart{b}',
+                ]
+            else:
+                body += [
+                    f'theorem side9RawPart{b} : (raw.extract {lo} {hi}).toList = arithmeticChunk{b} := by decide +kernel',
+                    f'#print axioms side9RawPart{b}',
+                ]
         write(suffix, [ns+'RawChunkData'], body)
     body = [
         'private theorem joinRawSlices (a : Array Nat) (lo mid hi : Nat)',
