@@ -1,0 +1,21 @@
+Run https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47626086721
+Commit dbc2a3085f6fb30dfa6671642b515733d8da887c; parity job 146007733452
+Selected original log lines:
+2026-12-06T08:05:44.6486478Z Side3: 21 rows; 210 pairs; exact weight 49496015; all masks pass
+2026-12-06T08:05:44.6487677Z Side4: 59 rows; 1711 pairs; exact weight 18185380033; all masks pass
+2026-12-06T08:05:44.6488703Z Side5: 166 rows; 13695 pairs; exact weight 6682859200815; all masks pass
+2026-12-06T08:05:44.6489871Z Side6: 493 rows; 121278 pairs; exact weight 2456189457170401; all masks pass
+2026-12-06T08:05:44.6491099Z Side7: 1383 rows; 955653 pairs; exact weight 902811977422685903; all masks pass
+2026-12-06T08:05:44.6492283Z Side8: 4104 rows; 8419356 pairs; exact weight 331856013687169784897; all masks pass
+2026-12-06T08:05:44.6493168Z Side9: 14189 rows; 100656766 pairs; exact weight 121990575700318209708015; all masks pass
+2026-12-06T08:05:44.6493840Z Input audit passed: 110168669 side-book pairs; no Lean verification claimed.
+2026-12-06T08:05:44.7997794Z Side3: 21 rows; 1 independently checked intervals, 210 unordered pairs
+2026-12-06T08:05:44.7998700Z Side4: 59 rows; 2 independently checked intervals, 1711 unordered pairs
+2026-12-06T08:05:44.7999367Z Side5: 166 rows; 6 independently checked intervals, 13695 unordered pairs
+2026-12-06T08:05:44.8000050Z Side6: 493 rows; 16 independently checked intervals, 121278 unordered pairs
+2026-12-06T08:05:44.8000869Z Side7: 1383 rows; 44 independently checked intervals, 955653 unordered pairs
+2026-12-06T08:05:44.8001684Z Side8: 4104 rows; 9 independently checked intervals, 8419356 unordered pairs
+2026-12-06T08:05:44.8002513Z Side9: 14189 rows; 28 independently checked intervals, 100656766 unordered pairs
+2026-12-06T08:07:32.9230331Z Cache restored from key: c7-parity-Linux-7f2126383975a8c5e68bcbe572250b710e145fdb-complete
+2026-12-06T08:07:33.0525085Z ##[error]Key Validation Error: Keys are limited to a maximum of 10.
+2026-12-06T08:07:34.8609236Z Cache saved with key: c7-parity-Linux-dbc2a3085f6fb30dfa6671642b515733d8da887c-partial-1

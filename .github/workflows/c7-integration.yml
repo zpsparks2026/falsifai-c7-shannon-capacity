@@ -68,26 +68,7 @@ jobs:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
           restore-keys: |
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-complete
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b43
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b40
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b36
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b32
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b28
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b24
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b20
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b16
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b12
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b8
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b4
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-pilot
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-columns
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-complete
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b15
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b11
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b7
-            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b3
-            c7-parity-${{ runner.os }}-${{ github.sha }}-partial-
+            c7-parity-${{ runner.os }}-${{ github.sha }}-
       - name: Compile geometric parity bridge
         run: lake build FalsifaiC7.PhysicalParity
       - name: Kernel Side6 rows, batches 0 through 3
