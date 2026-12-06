@@ -1,0 +1,6 @@
+Run 47690160188, commit 88c99e59ad117d3a5b5ef0f8a80773975b891f41, terminal job 146210560199.
+All 688 distinct batchCovered axioms exactly [propext, Classical.choice, Quot.sound]; ten coordinate equalities reported; allCovered, code, terminalSumRaw likewise only standard axioms. Geometry/parity/ten/DAG success; final skipped. RawPart0 compiled 17s; RawPart42 423s; RawPart85 failed 776s. 
+2026-12-06T22:03:54.5025679Z error: FalsifaiC7/GeneratedTerminal/RawPart85.lean:74:73: No goals to be solved
+2026-12-06T22:03:54.5038640Z error: Lean exited with code 1
+2026-12-06T22:04:03.7412643Z Cache saved with key: c7-terminal-Linux-470f95cd4f835c9a17770294b8b7b2ffb6d573ad338e8b23c2d6c83f04e5977f-partial-1
+Exact full log: https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47690160188/job/146210560199

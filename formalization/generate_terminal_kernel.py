@@ -262,8 +262,8 @@ def emit_terminal_kernel(spec):
             body += [
                 f"theorem terminalRawPart{b} : (raw.extract {lo} {hi}).toList = arithmeticChunk{b} := by",
                 "  apply List.ext_getElem",
-                f"  · rw [Array.length_toList, Array.size_extract_of_le (by rw [rowCount]; decide : {hi} ≤ raw.size)]",
-                "    rfl",
+                f"  · rw [Array.length_toList, Array.size_extract_of_le (by rw [rowCount]; decide : {hi} ≤ raw.size)]" + (" <;> rfl" if b == len(batches)-1 else ""),
+                *(["    rfl"] if b != len(batches)-1 else []),
                 "  · intro i hi hj",
                 f"    have hlt : i < {length} := hj",
                 "    simp only [Array.getElem_toList, Array.getElem_extract]",
@@ -314,7 +314,17 @@ def emit_terminal_kernel(spec):
         f"  simpa only [h] using {name}",
         "#print axioms terminalRawGroups",
     ]
-    emit_module("ArithmeticData", [ns+f".RawPart{g}" for g in range(len(groups))], body)
+    # Keep indexed fallback source separate; it is not on the direct proof path.
+    emit_module("ArithmeticIndexedFallback", [ns+f".RawPart{g}" for g in range(len(groups))],
+                [line.replace("terminalRawGroups", "terminalRawGroupsIndexed") for line in body])
+    # Array.toList is the constructor projection in the pinned kernel. The
+    # ordered literal and balanced append are definitionally the same list.
+    # Unlike decide on list equality, rfl does not call a per-element Decidable.
+    emit_module("ArithmeticData", [ns+".RawChunkData"], [
+        f"theorem terminalRawGroups : raw.toList = {expr} := by",
+        "  rfl",
+        "#print axioms terminalRawGroups",
+    ])
     for g, ids in enumerate(groups):
         body = []
         for b in ids:
