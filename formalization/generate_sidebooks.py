@@ -23,9 +23,9 @@ for k in range(3, 10):
     assert len(nums) == len(set(nums))
     j = c['sideCounts'][str(k)][0]
     m = len(nums)
-    # Run 25 established the per-row kernel method on Side3. Extend to
-    # Side4/5; retain opaque large books pending measured scaling.
-    kernel = k <= 5
+    # Runs 25/26 established the per-row kernel method on Side3/4/5.
+    # Extend to Side6/7 with bounded per-batch work; leave Side8/9 unchanged.
+    kernel = k <= 7
     decl = 'def' if kernel else 'opaque'
     proof = 'decide +kernel' if kernel else 'native_decide'
     ns = f'FalsifaiC7.Generated.Side{k}'
@@ -40,7 +40,7 @@ for k in range(3, 10):
         'set_option exponentiation.threshold 30000',
     ]
     if kernel:
-        options += [f'set_option maxHeartbeats {8000000 if k == 3 else 32000000}']
+        options += [f'set_option maxHeartbeats {8000000 if k == 3 else 32000000 if k <= 5 else 64000000}']
     data = header + [
         'import FalsifaiC7.WordCheck',
         'import FalsifaiC7.BatchCheck',
@@ -75,8 +75,9 @@ for k in range(3, 10):
             masks[coord][a] |= 1 << i
     def packed(bits):
         if kernel:
-            # All three selected books have fewer than 512 rows.
-            assert m < 512
+            # Direct Nat literals are exactly the same mask as packBits.
+            # Side7 exceeds one 512-bit chunk; no bits are discarded.
+            assert bits.bit_length() <= m
             return str(bits)
         words = []
         while bits:
@@ -92,7 +93,7 @@ for k in range(3, 10):
     # Each batch proves a distinct, adjacent index interval against the whole
     # codebook. Its theorem, not a Boolean claim supplied by the generator,
     # must be imported by the final coverage proof.
-    batch_size = 32 if kernel and k > 3 else 512
+    batch_size = (16 if k == 7 else 32) if kernel and k > 3 else 512
     ranges = [(lo, min(batch_size, m-lo)) for lo in range(0, m, batch_size)]
     assert sum(length for _, length in ranges) == m
     for b, (lo, length) in enumerate(ranges):

@@ -15,7 +15,7 @@ for k in range(3,10):
     ns = f"FalsifaiC7.GeneratedPhysical.Side{k}"
     prev = f"FalsifaiC7.Generated.Side{k}"
     q = cert["sideCounts"][str(k)][1]
-    proof = 'decide +kernel' if k <= 5 else 'native_decide'
+    proof = 'decide +kernel' if k <= 7 else 'native_decide'
     lines = [
         f"import {prev}",
         "import FalsifaiC7.PhysicalParity",
@@ -27,7 +27,7 @@ for k in range(3,10):
         "set_option maxRecDepth 1000000",
         "set_option maxHeartbeats 0",
         "set_option synthInstance.maxSize 8000",
-        f"set_option maxHeartbeats {(8000000 if k == 3 else 32000000) if k <= 5 else 0} in",
+        f"set_option maxHeartbeats {(8000000 if k == 3 else 32000000 if k <= 5 else 64000000) if k <= 7 else 0} in",
         f"theorem physicalQArithmetic : (∑ x ∈ code.C, (rowProfile {k-1} x).avoid) = {q} := by {proof}",
         f"theorem physicalQ : (far (strongPower G5 {k}) (codeSet transformedRealisation code)",
         f"    (paritySet evenBase oddBase {k} false)).card = {q} := by",
