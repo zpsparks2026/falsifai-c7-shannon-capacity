@@ -23,10 +23,11 @@ for k in range(3, 10):
     assert len(nums) == len(set(nums))
     j = c['sideCounts'][str(k)][0]
     m = len(nums)
-    # Kernel pilot on the smallest complete side book; larger data stay opaque
-    # until this exact full-book check is measured by Lean.
-    decl = 'def' if k == 3 else 'opaque'
-    proof = 'decide +kernel' if k == 3 else 'native_decide'
+    # Run 25 established the per-row kernel method on Side3. Extend to
+    # Side4/5; retain opaque large books pending measured scaling.
+    kernel = k <= 5
+    decl = 'def' if kernel else 'opaque'
+    proof = 'decide +kernel' if kernel else 'native_decide'
     ns = f'FalsifaiC7.Generated.Side{k}'
     header = [
         '/- Generated solely from the frozen public C7 certificate and LVfa/Inan inputs.',
@@ -38,24 +39,25 @@ for k in range(3, 10):
         'set_option synthInstance.maxSize 8000',
         'set_option exponentiation.threshold 30000',
     ]
-    if k == 3:
-        options += ['set_option maxHeartbeats 8000000']
+    if kernel:
+        options += [f'set_option maxHeartbeats {8000000 if k == 3 else 32000000}']
     data = header + [
         'import FalsifaiC7.WordCheck',
         'import FalsifaiC7.BatchCheck',
         f'namespace {ns}',
         'open FalsifaiC7.WordCheck FalsifaiC7.BatchCheck',
     ] + options
-    chunks = [nums[i:i+128] for i in range(0, m, 128)]
+    chunk_size = m if kernel else 128
+    chunks = [nums[i:i+chunk_size] for i in range(0, m, chunk_size)]
     for i, chunk in enumerate(chunks):
         data.append(f'def raw{i} : Array Nat := #[' + ', '.join(map(str,chunk)) + ']')
     data += [
         f'{decl} raw : Array Nat := ' + ' ++ '.join(f'raw{i}' for i in range(len(chunks))),
         f'theorem rowCount : raw.size = {m} := by {proof}',
     ]
-    if k == 3:
+    if kernel:
         # Same encoded rows, same order; avoid well-founded Array.map reduction
-        # on the small kernel pilot. The bound follows from the exact raw count.
+        # on the kernel-checked books. The bound follows from the exact raw count.
         data += [
             f'def rowsVector : Vector (Fin {k} → Fin 21) {m} :=',
             f'  Vector.ofFn (fun i => decode 21 {k} (by decide) (raw[i.val]\' (by rw [rowCount]; exact i.isLt)))',
@@ -72,8 +74,9 @@ for k in range(3, 10):
         for coord, a in enumerate(row):
             masks[coord][a] |= 1 << i
     def packed(bits):
-        if k == 3:
-            # A single small natural is exactly its little-endian packed value.
+        if kernel:
+            # All three selected books have fewer than 512 rows.
+            assert m < 512
             return str(bits)
         words = []
         while bits:
@@ -89,7 +92,8 @@ for k in range(3, 10):
     # Each batch proves a distinct, adjacent index interval against the whole
     # codebook. Its theorem, not a Boolean claim supplied by the generator,
     # must be imported by the final coverage proof.
-    ranges = [(lo, min(512, m-lo)) for lo in range(0, m, 512)]
+    batch_size = 32 if kernel and k > 3 else 512
+    ranges = [(lo, min(batch_size, m-lo)) for lo in range(0, m, batch_size)]
     assert sum(length for _, length in ranges) == m
     for b, (lo, length) in enumerate(ranges):
         hi = lo + length
@@ -99,7 +103,7 @@ for k in range(3, 10):
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
         ] + options
-        if k == 3:
+        if kernel:
             part += [
                 f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by',
                 '  unfold checkRange',
