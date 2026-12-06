@@ -1,0 +1,26 @@
+2026-12-06T22:27:19.7084106Z ℹ [4859/4859] Built FalsifaiC7.GeneratedDAG.Final (3.3s)
+2026-12-06T22:27:19.7084571Z info: FalsifaiC7/GeneratedDAG/Final.lean:10:0: 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-06T22:27:19.7084900Z  Classical.choice,
+2026-12-06T22:27:19.7085069Z  Quot.sound,
+2026-12-06T22:27:19.7085238Z  FactorMasks.histMatches._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7085496Z  FactorMasks.sigmaDigits._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7085732Z  FactorMasks.sigma_inverse._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7085984Z  Factors.allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7086238Z  Factors.allSizes._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7086454Z  Factors.crossChecks._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7086667Z  relationMatches._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7086877Z  TenSide.addCard._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7087084Z  TenSide.addFarCard._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7087298Z  TenSide.addedOK._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7087505Z  TenSide.allFibresOK._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7087718Z  TenSide.dropCard._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7087930Z  TenSide.dropFarCard._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7088138Z  TenSide.dropOK._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7088391Z  TenSide.tHistMatches._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7088610Z  TenSide.tauDigits._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7089067Z  TenSide.tauInverse._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7089351Z  BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7089575Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-06T22:27:19.7089909Z  BaseC7.sconf_symm._native.native_decide.ax_1_1]
+2026-12-06T22:27:19.7269884Z Build completed successfully (4859 jobs).
+2026-12-06T22:27:19.7737510Z End-to-end development theorem built. Inspect the transitive axiom report before any registry submission.

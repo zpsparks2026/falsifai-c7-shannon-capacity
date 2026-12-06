@@ -3,6 +3,7 @@
    Native finite evaluation is explicit; no registry-grade claim. -/
 import FalsifaiC7.Factors
 import FalsifaiC7.Parity
+import FalsifaiC7.DigitArithmetic
 
 namespace FalsifaiC7.FactorMasks
 open ShannonBounds SimpleGraph FalsifaiC7.Factors FalsifaiC7.Parity
@@ -20,19 +21,38 @@ def unsigma (x : BaseC7.Code) : BaseC7.Code :=
   ⟨(dgt 1 x + 7 * dgt 343 x + 49 * ((9 - dgt 7 x) % 7) +
     343 * ((9 - dgt 2401 x) % 7) + 2401 * dgt 49 x) % 16807, Nat.mod_lt _ (by decide)⟩
 
-theorem sigma_inverse : ∀ x : BaseC7.Code, unsigma (sigma x) = x := by native_decide
+theorem sigmaDigits : ∀ x : BaseC7.Code,
+    dgt 1 (sigma x) = dgt 1 x ∧
+    dgt 7 (sigma x) = (9 - dgt 49 x) % 7 ∧
+    dgt 49 (sigma x) = dgt 2401 x ∧
+    dgt 343 (sigma x) = dgt 7 x ∧
+    dgt 2401 (sigma x) = (9 - dgt 343 x) % 7 := by
+  intro x
+  simpa only [sigma, dgt] using
+    FalsifaiC7.DigitArithmetic.digitsOfPack
+      (dgt 1 x) ((9-dgt 49 x)%7) (dgt 2401 x) (dgt 7 x) ((9-dgt 343 x)%7)
+      (dgt_lt 1 x) (Nat.mod_lt _ (by decide)) (dgt_lt 2401 x)
+      (dgt_lt 7 x) (Nat.mod_lt _ (by decide))
+
+theorem sigma_inverse : ∀ x : BaseC7.Code, unsigma (sigma x) = x := by
+  intro x
+  apply Fin.ext
+  change (dgt 1 (sigma x) + 7*dgt 343 (sigma x) +
+    49*((9-dgt 7 (sigma x))%7) + 343*((9-dgt 2401 (sigma x))%7) +
+    2401*dgt 49 (sigma x)) % 16807 = x.val
+  rcases sigmaDigits x with ⟨h0,h1,h2,h3,h4⟩
+  rw [h0,h1,h2,h3,h4,
+    FalsifaiC7.DigitArithmetic.reflectionTwice _ (dgt_lt 49 x),
+    FalsifaiC7.DigitArithmetic.reflectionTwice _ (dgt_lt 343 x)]
+  exact FalsifaiC7.DigitArithmetic.codeReconstruction x
 
 theorem sigma_injective : Function.Injective sigma := by
   intro x y h
   have hh := congrArg unsigma h
   simpa only [sigma_inverse] using hh
 
-theorem sigmaDigits : ∀ x : BaseC7.Code,
-    dgt 1 (sigma x) = dgt 1 x ∧
-    dgt 7 (sigma x) = (9 - dgt 49 x) % 7 ∧
-    dgt 49 (sigma x) = dgt 2401 x ∧
-    dgt 343 (sigma x) = dgt 7 x ∧
-    dgt 2401 (sigma x) = (9 - dgt 343 x) % 7 := by native_decide
+#print axioms sigmaDigits
+#print axioms sigma_inverse
 
 theorem reflectPreserves : ∀ a b : Fin 7,
     sconf ((9 - a.val) % 7) ((9 - b.val) % 7) = sconf a.val b.val := by decide

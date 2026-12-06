@@ -5,6 +5,7 @@
    axiom-free certificate. Compilation pending. -/
 import ShannonBounds.BaseC7Data
 import ShannonBounds.Layered
+import Mathlib.Tactic
 
 namespace FalsifaiC7.Factors
 open SimpleGraph ShannonBounds
@@ -48,8 +49,18 @@ def factorSet (i : Fin 21) : Finset BaseC7.Code :=
 theorem allIndependentChecks :
     ∀ i : Fin 21, pairwiseOK (factorLists i) = true := by native_decide
 
+theorem factorListsNodup : ∀ i : Fin 21, (factorLists i).Nodup := by
+  intro i
+  fin_cases i <;> decide +kernel
+
 theorem allSizes :
-    ∀ i : Fin 21, (factorSet i).card = expectedSizes i := by native_decide
+    ∀ i : Fin 21, (factorSet i).card = expectedSizes i := by
+  intro i
+  rw [factorSet, List.toFinset_card_of_nodup (factorListsNodup i)] <;>
+    fin_cases i <;> rfl
+
+#print axioms factorListsNodup
+#print axioms allSizes
 
 theorem factorIndependent (i : Fin 21) :
     G5.IsIndepSet ↑(factorSet i) := by

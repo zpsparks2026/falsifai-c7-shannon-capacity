@@ -29,19 +29,38 @@ def untau (x : BaseC7.Code) : BaseC7.Code :=
   ⟨(dgt 49 x + 7*((9-dgt 1 x)%7) + 49*((9-dgt 343 x)%7) +
       343*dgt 7 x + 2401*dgt 2401 x)%16807, Nat.mod_lt _ (by decide)⟩
 
-theorem tauInverse : ∀ x : BaseC7.Code, untau (tau x) = x := by native_decide
+theorem tauDigits : ∀ x : BaseC7.Code,
+    dgt 1 (tau x) = (9-dgt 7 x)%7 ∧
+    dgt 7 (tau x) = dgt 343 x ∧
+    dgt 49 (tau x) = dgt 1 x ∧
+    dgt 343 (tau x) = (9-dgt 49 x)%7 ∧
+    dgt 2401 (tau x) = dgt 2401 x := by
+  intro x
+  simpa only [tau, dgt] using
+    FalsifaiC7.DigitArithmetic.digitsOfPack
+      ((9-dgt 7 x)%7) (dgt 343 x) (dgt 1 x) ((9-dgt 49 x)%7) (dgt 2401 x)
+      (Nat.mod_lt _ (by decide)) (dgt_lt 343 x) (dgt_lt 1 x)
+      (Nat.mod_lt _ (by decide)) (dgt_lt 2401 x)
+
+theorem tauInverse : ∀ x : BaseC7.Code, untau (tau x) = x := by
+  intro x
+  apply Fin.ext
+  change (dgt 49 (tau x) + 7*((9-dgt 1 (tau x))%7) +
+    49*((9-dgt 343 (tau x))%7) + 343*dgt 7 (tau x) +
+    2401*dgt 2401 (tau x)) % 16807 = x.val
+  rcases tauDigits x with ⟨h0,h1,h2,h3,h4⟩
+  rw [h0,h1,h2,h3,h4,
+    FalsifaiC7.DigitArithmetic.reflectionTwice _ (dgt_lt 7 x),
+    FalsifaiC7.DigitArithmetic.reflectionTwice _ (dgt_lt 49 x)]
+  exact FalsifaiC7.DigitArithmetic.codeReconstruction x
 
 theorem tauInjective : Function.Injective tau := by
   intro x y h
   have hh := congrArg untau h
   simpa only [tauInverse] using hh
 
-theorem tauDigits : ∀ x : BaseC7.Code,
-    dgt 1 (tau x) = (9-dgt 7 x)%7 ∧
-    dgt 7 (tau x) = dgt 343 x ∧
-    dgt 49 (tau x) = dgt 1 x ∧
-    dgt 343 (tau x) = (9-dgt 49 x)%7 ∧
-    dgt 2401 (tau x) = dgt 2401 x := by native_decide
+#print axioms tauDigits
+#print axioms tauInverse
 
 theorem tauConf (x y : BaseC7.Code) : wconf (tau x) (tau y) = wconf x y := by
   have hx := tauDigits x

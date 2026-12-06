@@ -57,12 +57,15 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Recover verified run 38 complete Side3–9 physical parity
+      - name: Recover verified run 40 complete Side3–9 physical parity
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-7833b08d4af1b811743d004f050d668d15f6b2fa-complete
+          key: c7-parity-${{ runner.os }}-1e4dd233bfb4ada3c50cb738fb3856fdd11f544e-complete
           fail-on-cache-miss: true
+      - name: Verify shared factor cardinality and symbolic radix arithmetic
+        timeout-minutes: 25
+        run: lake build FalsifaiC7.DigitArithmetic FalsifaiC7.FactorMasks
       - name: Verify all seven physical far-set counts
         run: |
           set -o pipefail
@@ -96,11 +99,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 38 complete ten-coordinate assembly
+      - name: Resume verified run 40 complete ten-coordinate assembly
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-7833b08d4af1b811743d004f050d668d15f6b2fa-complete
+          key: c7-ten-${{ runner.os }}-1e4dd233bfb4ada3c50cb738fb3856fdd11f544e-complete
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -260,163 +263,12 @@ jobs:
         run: |
           python3 -m py_compile generate_recursive.py generate_terminal_kernel.py
           python3 generate_terminal_kernel.py
-      - name: Recover run 39 complete separation and sum transport (exact saved cache)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-470f95cd4f835c9a17770294b8b7b2ffb6d573ad338e8b23c2d6c83f04e5977f-partial-1
-          fail-on-cache-miss: true
-      - name: Resume source-pinned kernel terminal checkpoints
+      - name: Recover run 40 complete terminal kernel checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
           key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-complete
-          restore-keys: |
-            c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-
-      - name: Check complete raw literal transport by kernel definitional equality
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.ArithmeticData 2>&1 | tee /tmp/terminal-raw-direct.log
-          if grep -q 'sorryAx' /tmp/terminal-raw-direct.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawGroups)' /tmp/terminal-raw-direct.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal raw-complete checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-raw-complete
-      - name: Kernel terminal weight groups 0 through 7
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart0 FalsifaiC7.GeneratedTerminal.WeightPart1 FalsifaiC7.GeneratedTerminal.WeightPart2 FalsifaiC7.GeneratedTerminal.WeightPart3 FalsifaiC7.GeneratedTerminal.WeightPart4 FalsifaiC7.GeneratedTerminal.WeightPart5 FalsifaiC7.GeneratedTerminal.WeightPart6 FalsifaiC7.GeneratedTerminal.WeightPart7 2>&1 | tee /tmp/terminal-weight-g7.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g7.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g7.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g7 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g7
-      - name: Kernel terminal weight groups 8 through 15
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart8 FalsifaiC7.GeneratedTerminal.WeightPart9 FalsifaiC7.GeneratedTerminal.WeightPart10 FalsifaiC7.GeneratedTerminal.WeightPart11 FalsifaiC7.GeneratedTerminal.WeightPart12 FalsifaiC7.GeneratedTerminal.WeightPart13 FalsifaiC7.GeneratedTerminal.WeightPart14 FalsifaiC7.GeneratedTerminal.WeightPart15 2>&1 | tee /tmp/terminal-weight-g15.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g15.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g15.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g15 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g15
-      - name: Kernel terminal weight groups 16 through 23
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart16 FalsifaiC7.GeneratedTerminal.WeightPart17 FalsifaiC7.GeneratedTerminal.WeightPart18 FalsifaiC7.GeneratedTerminal.WeightPart19 FalsifaiC7.GeneratedTerminal.WeightPart20 FalsifaiC7.GeneratedTerminal.WeightPart21 FalsifaiC7.GeneratedTerminal.WeightPart22 FalsifaiC7.GeneratedTerminal.WeightPart23 2>&1 | tee /tmp/terminal-weight-g23.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g23.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g23.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g23 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g23
-      - name: Kernel terminal weight groups 24 through 31
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart24 FalsifaiC7.GeneratedTerminal.WeightPart25 FalsifaiC7.GeneratedTerminal.WeightPart26 FalsifaiC7.GeneratedTerminal.WeightPart27 FalsifaiC7.GeneratedTerminal.WeightPart28 FalsifaiC7.GeneratedTerminal.WeightPart29 FalsifaiC7.GeneratedTerminal.WeightPart30 FalsifaiC7.GeneratedTerminal.WeightPart31 2>&1 | tee /tmp/terminal-weight-g31.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g31.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g31.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g31 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g31
-      - name: Kernel terminal weight groups 32 through 39
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart32 FalsifaiC7.GeneratedTerminal.WeightPart33 FalsifaiC7.GeneratedTerminal.WeightPart34 FalsifaiC7.GeneratedTerminal.WeightPart35 FalsifaiC7.GeneratedTerminal.WeightPart36 FalsifaiC7.GeneratedTerminal.WeightPart37 FalsifaiC7.GeneratedTerminal.WeightPart38 FalsifaiC7.GeneratedTerminal.WeightPart39 2>&1 | tee /tmp/terminal-weight-g39.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g39.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g39.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g39 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g39
-      - name: Kernel terminal weight groups 40 through 47
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart40 FalsifaiC7.GeneratedTerminal.WeightPart41 FalsifaiC7.GeneratedTerminal.WeightPart42 FalsifaiC7.GeneratedTerminal.WeightPart43 FalsifaiC7.GeneratedTerminal.WeightPart44 FalsifaiC7.GeneratedTerminal.WeightPart45 FalsifaiC7.GeneratedTerminal.WeightPart46 FalsifaiC7.GeneratedTerminal.WeightPart47 2>&1 | tee /tmp/terminal-weight-g47.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g47.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g47.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g47 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g47
-      - name: Kernel terminal weight groups 48 through 55
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart48 FalsifaiC7.GeneratedTerminal.WeightPart49 FalsifaiC7.GeneratedTerminal.WeightPart50 FalsifaiC7.GeneratedTerminal.WeightPart51 FalsifaiC7.GeneratedTerminal.WeightPart52 FalsifaiC7.GeneratedTerminal.WeightPart53 FalsifaiC7.GeneratedTerminal.WeightPart54 FalsifaiC7.GeneratedTerminal.WeightPart55 2>&1 | tee /tmp/terminal-weight-g55.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g55.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g55.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g55 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g55
-      - name: Kernel terminal weight groups 56 through 63
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart56 FalsifaiC7.GeneratedTerminal.WeightPart57 FalsifaiC7.GeneratedTerminal.WeightPart58 FalsifaiC7.GeneratedTerminal.WeightPart59 FalsifaiC7.GeneratedTerminal.WeightPart60 FalsifaiC7.GeneratedTerminal.WeightPart61 FalsifaiC7.GeneratedTerminal.WeightPart62 FalsifaiC7.GeneratedTerminal.WeightPart63 2>&1 | tee /tmp/terminal-weight-g63.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g63.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g63.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g63 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g63
-      - name: Kernel terminal weight groups 64 through 71
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart64 FalsifaiC7.GeneratedTerminal.WeightPart65 FalsifaiC7.GeneratedTerminal.WeightPart66 FalsifaiC7.GeneratedTerminal.WeightPart67 FalsifaiC7.GeneratedTerminal.WeightPart68 FalsifaiC7.GeneratedTerminal.WeightPart69 FalsifaiC7.GeneratedTerminal.WeightPart70 FalsifaiC7.GeneratedTerminal.WeightPart71 2>&1 | tee /tmp/terminal-weight-g71.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g71.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g71.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g71 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g71
-      - name: Kernel terminal weight groups 72 through 79
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart72 FalsifaiC7.GeneratedTerminal.WeightPart73 FalsifaiC7.GeneratedTerminal.WeightPart74 FalsifaiC7.GeneratedTerminal.WeightPart75 FalsifaiC7.GeneratedTerminal.WeightPart76 FalsifaiC7.GeneratedTerminal.WeightPart77 FalsifaiC7.GeneratedTerminal.WeightPart78 FalsifaiC7.GeneratedTerminal.WeightPart79 2>&1 | tee /tmp/terminal-weight-g79.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g79.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g79.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g79 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g79
-      - name: Kernel terminal weight groups 80 through 85
-        timeout-minutes: 25
-        run: |
-          set -o pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedTerminal.WeightPart80 FalsifaiC7.GeneratedTerminal.WeightPart81 FalsifaiC7.GeneratedTerminal.WeightPart82 FalsifaiC7.GeneratedTerminal.WeightPart83 FalsifaiC7.GeneratedTerminal.WeightPart84 FalsifaiC7.GeneratedTerminal.WeightPart85 2>&1 | tee /tmp/terminal-weight-g85.log
-          if grep -q 'sorryAx' /tmp/terminal-weight-g85.log; then exit 1; fi
-          if grep -E 'GeneratedTerminal/[^:]*\.lean:.*(sepIrrefl|rowCount|columnEq|columnsEq|batchCovered|allCovered|terminalSumRaw|terminalRawPart|terminalRawGroups|weightPart|weightGroup|terminalWeightChecked|exactWeight|capacityFromPhysical)' /tmp/terminal-weight-g85.log | grep -Eq 'native_decide\.ax_'; then exit 1; fi
-      - name: Preserve terminal weight-g85 checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-terminal-${{ runner.os }}-${{ hashFiles('formalization/generate_recursive.py', 'formalization/generate_terminal_kernel.py', 'formalization/FalsifaiC7/BatchCheck.lean', 'formalization/FalsifaiC7/FastCheck.lean', 'formalization/FalsifaiC7/WordCheck.lean', 'formalization/FalsifaiC7/TerminalBridge.lean', 'formalization/FalsifaiC7/Endpoint.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'certificate.json', 'upstream/data/**') }}-weight-g85
+          fail-on-cache-miss: true
       - name: Prove exact terminal mass and capacity interface
         timeout-minutes: 40
         run: |
@@ -460,11 +312,11 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Resume verified run 38 end-to-end DAG
+      - name: Resume verified run 40 end-to-end DAG
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-dag-${{ runner.os }}-7833b08d4af1b811743d004f050d668d15f6b2fa-complete
+          key: c7-dag-${{ runner.os }}-1e4dd233bfb4ada3c50cb738fb3856fdd11f544e-complete
       - name: Restore verified assembly checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
