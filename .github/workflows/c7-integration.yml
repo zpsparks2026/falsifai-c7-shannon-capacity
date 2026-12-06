@@ -57,17 +57,29 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Resume verified run 26 physical parity
+      - name: Resume verified run 29 physical parity
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-ffe33848d491f0cedfb26d5ad1e92d06d49b3e12-complete
+          key: c7-parity-${{ runner.os }}-7f2126383975a8c5e68bcbe572250b710e145fdb-complete
       - name: Resume partial physical parity checkpoint for this commit
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
           restore-keys: |
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-complete
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b43
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b40
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b36
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b32
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b28
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b24
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b20
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b16
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b12
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b8
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b4
             c7-parity-${{ runner.os }}-${{ github.sha }}-side7-pilot
             c7-parity-${{ runner.os }}-${{ github.sha }}-side7-columns
             c7-parity-${{ runner.os }}-${{ github.sha }}-side6-complete
@@ -155,6 +167,138 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-pilot
+      - name: Kernel Side7 rows, batches 1 through 4
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch1 FalsifaiC7.Generated.Side7Batch2 FalsifaiC7.Generated.Side7Batch3 FalsifaiC7.Generated.Side7Batch4 2>&1 | tee /tmp/side7-b4.log
+          if grep -q 'sorryAx' /tmp/side7-b4.log; then exit 1; fi
+      - name: Save side7-b4 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b4
+      - name: Kernel Side7 rows, batches 5 through 8
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch5 FalsifaiC7.Generated.Side7Batch6 FalsifaiC7.Generated.Side7Batch7 FalsifaiC7.Generated.Side7Batch8 2>&1 | tee /tmp/side7-b8.log
+          if grep -q 'sorryAx' /tmp/side7-b8.log; then exit 1; fi
+      - name: Save side7-b8 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b8
+      - name: Kernel Side7 rows, batches 9 through 12
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch9 FalsifaiC7.Generated.Side7Batch10 FalsifaiC7.Generated.Side7Batch11 FalsifaiC7.Generated.Side7Batch12 2>&1 | tee /tmp/side7-b12.log
+          if grep -q 'sorryAx' /tmp/side7-b12.log; then exit 1; fi
+      - name: Save side7-b12 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b12
+      - name: Kernel Side7 rows, batches 13 through 16
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch13 FalsifaiC7.Generated.Side7Batch14 FalsifaiC7.Generated.Side7Batch15 FalsifaiC7.Generated.Side7Batch16 2>&1 | tee /tmp/side7-b16.log
+          if grep -q 'sorryAx' /tmp/side7-b16.log; then exit 1; fi
+      - name: Save side7-b16 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b16
+      - name: Kernel Side7 rows, batches 17 through 20
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch17 FalsifaiC7.Generated.Side7Batch18 FalsifaiC7.Generated.Side7Batch19 FalsifaiC7.Generated.Side7Batch20 2>&1 | tee /tmp/side7-b20.log
+          if grep -q 'sorryAx' /tmp/side7-b20.log; then exit 1; fi
+      - name: Save side7-b20 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b20
+      - name: Kernel Side7 rows, batches 21 through 24
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch21 FalsifaiC7.Generated.Side7Batch22 FalsifaiC7.Generated.Side7Batch23 FalsifaiC7.Generated.Side7Batch24 2>&1 | tee /tmp/side7-b24.log
+          if grep -q 'sorryAx' /tmp/side7-b24.log; then exit 1; fi
+      - name: Save side7-b24 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b24
+      - name: Kernel Side7 rows, batches 25 through 28
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch25 FalsifaiC7.Generated.Side7Batch26 FalsifaiC7.Generated.Side7Batch27 FalsifaiC7.Generated.Side7Batch28 2>&1 | tee /tmp/side7-b28.log
+          if grep -q 'sorryAx' /tmp/side7-b28.log; then exit 1; fi
+      - name: Save side7-b28 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b28
+      - name: Kernel Side7 rows, batches 29 through 32
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch29 FalsifaiC7.Generated.Side7Batch30 FalsifaiC7.Generated.Side7Batch31 FalsifaiC7.Generated.Side7Batch32 2>&1 | tee /tmp/side7-b32.log
+          if grep -q 'sorryAx' /tmp/side7-b32.log; then exit 1; fi
+      - name: Save side7-b32 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b32
+      - name: Kernel Side7 rows, batches 33 through 36
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch33 FalsifaiC7.Generated.Side7Batch34 FalsifaiC7.Generated.Side7Batch35 FalsifaiC7.Generated.Side7Batch36 2>&1 | tee /tmp/side7-b36.log
+          if grep -q 'sorryAx' /tmp/side7-b36.log; then exit 1; fi
+      - name: Save side7-b36 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b36
+      - name: Kernel Side7 rows, batches 37 through 40
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch37 FalsifaiC7.Generated.Side7Batch38 FalsifaiC7.Generated.Side7Batch39 FalsifaiC7.Generated.Side7Batch40 2>&1 | tee /tmp/side7-b40.log
+          if grep -q 'sorryAx' /tmp/side7-b40.log; then exit 1; fi
+      - name: Save side7-b40 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b40
+      - name: Kernel Side7 rows, batches 41 through 43
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch41 FalsifaiC7.Generated.Side7Batch42 FalsifaiC7.Generated.Side7Batch43 2>&1 | tee /tmp/side7-b43.log
+          if grep -q 'sorryAx' /tmp/side7-b43.log; then exit 1; fi
+      - name: Save side7-b43 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b43
+      - name: Complete Side7 physical weight and Q
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.GeneratedPhysical.Side7 2>&1 | tee /tmp/side7-complete.log
+          if grep -q 'sorryAx' /tmp/side7-complete.log; then exit 1; fi
+      - name: Save side7-complete parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-complete
       - name: Verify all seven physical far-set counts
         run: |
           set -o pipefail
@@ -188,11 +332,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 19 complete ten-coordinate assembly
+      - name: Resume verified run 29 complete ten-coordinate assembly
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-ffe33848d491f0cedfb26d5ad1e92d06d49b3e12-complete
+          key: c7-ten-${{ runner.os }}-7f2126383975a8c5e68bcbe572250b710e145fdb-complete
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -514,6 +658,11 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
+      - name: Resume verified run 29 end-to-end DAG
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-7f2126383975a8c5e68bcbe572250b710e145fdb-complete
       - name: Restore verified assembly checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -524,11 +673,6 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
-      - name: Resume verified run 22 end-to-end DAG
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-dag-${{ runner.os }}-ffe33848d491f0cedfb26d5ad1e92d06d49b3e12-complete
       - name: Resume same-commit physical DAG checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:

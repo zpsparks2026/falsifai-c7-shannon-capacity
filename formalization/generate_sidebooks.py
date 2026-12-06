@@ -24,9 +24,9 @@ for k in range(3, 10):
     j = certificate['sideCounts'][str(k)][0]
     m = len(nums)
     # Runs 25/26 established the per-row kernel method on Side3/4/5.
-    # Side6 keeps the successful run-27 proofs unchanged. Side7 pilots a
-    # precomputed, kernel-checked conflict-column table on its first 16 rows.
-    # Remaining Side7 ranges retain full native checks pending pilot evidence.
+    # Side6 keeps its successful run-29 proofs unchanged. Side7 uses the
+    # run-29 kernel-checked conflict-column table for every original row.
+    # Preserve the verified first 16-row batch and stage the rest in 32s.
     kernel = k <= 7
     decl = 'def' if kernel else 'opaque'
     proof = 'decide +kernel' if kernel else 'native_decide'
@@ -99,7 +99,7 @@ for k in range(3, 10):
     ranges = [(lo, min(batch_size, m-lo)) for lo in range(0, m, batch_size)]
     if k == 7:
         # Literal conflict masks are merely hints. The exact vector equality
-        # below must be proved by Lean before the kernel pilot uses them.
+        # below must be proved by Lean before any kernel batch uses them.
         # The matrix is copied from Factors.separation; a mismatch fails CI.
         sep = [[0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],[0,1,0,1,0,1,0,1,1,1,0,1,1,0,1,1,1,0,0,1,0],[0,1,1,0,0,0,1,1,0,0,1,1,0,1,0,0,0,1,1,0,1],[1,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],[1,1,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0],[1,1,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],[0,0,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1],[0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1],[0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1],[0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,0,0,1,0],[0,0,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1],[0,0,1,0,1,1,1,0,0,0,0,0,0,1,0,0,0,1,1,0,1],[0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,1,0,1],[0,1,0,1,0,0,0,0,0,0,0,0,1,0,1,1,1,0,0,1,0],[0,1,0,1,0,0,0,1,1,1,0,1,1,0,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,1,0,0],[0,1,0,1,0,0,0,1,1,1,0,1,1,0,0,0,1,0,0,0,0]]
         cols = []
@@ -134,7 +134,7 @@ for k in range(3, 10):
             f'end {ns}',
         ]
         (out / 'Side7Columns.lean').write_text('\n'.join(colsrc) + '\n')
-        ranges = [(0, 16)] + [(lo, min(512, m-lo)) for lo in range(16, m, 512)]
+        ranges = [(0, 16)] + [(lo, min(32, m-lo)) for lo in range(16, m, 32)]
     assert sum(length for _, length in ranges) == m
     assert ranges[0][0] == 0 and all(a + n == b for (a,n),(b,_) in zip(ranges,ranges[1:]))
     assert ranges[-1][0] + ranges[-1][1] == m
@@ -146,9 +146,9 @@ for k in range(3, 10):
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
         ] + options
-        if k == 7 and b == 0:
+        if k == 7:
             part.insert(len(header)+1, f'import {ns}Columns')
-        if kernel and (k != 7 or b == 0):
+        if kernel:
             part += [
                 f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by',
                 '  unfold checkRange',
@@ -200,7 +200,7 @@ for k in range(3, 10):
         'open ShannonBounds FalsifaiC7.Factors FalsifaiC7.FactorMasks',
         'open scoped BigOperators',
     ] + options + [
-        f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof if k != 7 else "native_decide"}',
+        f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof}',
         f'theorem physicalSize : (codeSet realisation code).card = {j} := by',
         '  rw [card_codeSet]',
         '  simpa only [Realisation.w, realisation, allSizes] using weightSum',

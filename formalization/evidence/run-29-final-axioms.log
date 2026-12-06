@@ -1,0 +1,154 @@
+Run: https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47621764829
+Commit: 7f2126383975a8c5e68bcbe572250b710e145fdb
+Final job: 146002571945; parity job: 145994210503
+Original selected log lines (timestamps retained):
+
+2026-12-06T07:48:16.3524313Z info: FalsifaiC7/GeneratedDAG/Final.lean:10:0: 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-06T07:48:16.3524832Z  Classical.choice,
+2026-12-06T07:48:16.3525038Z  Quot.sound,
+2026-12-06T07:48:16.3525316Z  FactorMasks.histMatches._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3525600Z  FactorMasks.sigmaDigits._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3525879Z  FactorMasks.sigma_inverse._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3526184Z  Factors.allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3526495Z  Factors.allSizes._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3527013Z  Factors.crossChecks._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3527338Z  relationMatches._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3527665Z  GeneratedTerminal.batchCheck0._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3527975Z  GeneratedTerminal.batchCheck1._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3528297Z  GeneratedTerminal.batchCheck10._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3528773Z  GeneratedTerminal.batchCheck11._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3529085Z  GeneratedTerminal.batchCheck12._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3529385Z  GeneratedTerminal.batchCheck13._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3529688Z  GeneratedTerminal.batchCheck14._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3529987Z  GeneratedTerminal.batchCheck15._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3530290Z  GeneratedTerminal.batchCheck16._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3530588Z  GeneratedTerminal.batchCheck17._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3530880Z  GeneratedTerminal.batchCheck18._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3531182Z  GeneratedTerminal.batchCheck19._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3531482Z  GeneratedTerminal.batchCheck2._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3531778Z  GeneratedTerminal.batchCheck20._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3532087Z  GeneratedTerminal.batchCheck21._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3532379Z  GeneratedTerminal.batchCheck22._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3532684Z  GeneratedTerminal.batchCheck23._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3532975Z  GeneratedTerminal.batchCheck24._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3533283Z  GeneratedTerminal.batchCheck25._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3533575Z  GeneratedTerminal.batchCheck26._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3533867Z  GeneratedTerminal.batchCheck27._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3534169Z  GeneratedTerminal.batchCheck28._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3534465Z  GeneratedTerminal.batchCheck29._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3534760Z  GeneratedTerminal.batchCheck3._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3535101Z  GeneratedTerminal.batchCheck30._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3535405Z  GeneratedTerminal.batchCheck31._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3535794Z  GeneratedTerminal.batchCheck32._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3536095Z  GeneratedTerminal.batchCheck33._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3536400Z  GeneratedTerminal.batchCheck34._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3536849Z  GeneratedTerminal.batchCheck35._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3537264Z  GeneratedTerminal.batchCheck36._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3537641Z  GeneratedTerminal.batchCheck37._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3538023Z  GeneratedTerminal.batchCheck38._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3538399Z  GeneratedTerminal.batchCheck39._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3538768Z  GeneratedTerminal.batchCheck4._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3539145Z  GeneratedTerminal.batchCheck40._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3539522Z  GeneratedTerminal.batchCheck41._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3539906Z  GeneratedTerminal.batchCheck42._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3540292Z  GeneratedTerminal.batchCheck5._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3540668Z  GeneratedTerminal.batchCheck6._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3541096Z  GeneratedTerminal.batchCheck7._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3541494Z  GeneratedTerminal.batchCheck8._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3541872Z  GeneratedTerminal.batchCheck9._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3542254Z  GeneratedTerminal.exactWeight._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3542626Z  GeneratedTerminal.rowCount._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3542995Z  GeneratedTerminal.sepIrrefl._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3543335Z  TenSide.addCard._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3543637Z  TenSide.addFarCard._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3543951Z  TenSide.addedOK._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3544422Z  TenSide.allFibresOK._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3544742Z  TenSide.dropCard._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3545042Z  TenSide.dropFarCard._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3545339Z  TenSide.dropOK._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3545643Z  TenSide.tHistMatches._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3545949Z  TenSide.tauDigits._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3546251Z  TenSide.tauInverse._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3546572Z  BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3547099Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3547398Z  BaseC7.sconf_symm._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3547732Z  Generated.Side7.batchCheck1._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3548092Z  Generated.Side7.batchCheck2._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3548468Z  Generated.Side7.batchCheck3._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3548820Z  Generated.Side7.weightSum._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3549167Z  Generated.Side8.batchCheck0._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3549525Z  Generated.Side8.batchCheck1._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3549877Z  Generated.Side8.batchCheck2._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3550229Z  Generated.Side8.batchCheck3._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3550574Z  Generated.Side8.batchCheck4._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3550925Z  Generated.Side8.batchCheck5._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3551276Z  Generated.Side8.batchCheck6._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3551625Z  Generated.Side8.batchCheck7._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3551978Z  Generated.Side8.batchCheck8._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3552435Z  Generated.Side8.rowCount._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3552991Z  Generated.Side8.weightSum._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3553348Z  Generated.Side9.batchCheck0._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3553697Z  Generated.Side9.batchCheck1._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3554065Z  Generated.Side9.batchCheck10._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3554431Z  Generated.Side9.batchCheck11._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3554792Z  Generated.Side9.batchCheck12._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3555162Z  Generated.Side9.batchCheck13._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3555519Z  Generated.Side9.batchCheck14._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3555879Z  Generated.Side9.batchCheck15._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3556229Z  Generated.Side9.batchCheck16._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3556589Z  Generated.Side9.batchCheck17._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3557235Z  Generated.Side9.batchCheck18._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3557663Z  Generated.Side9.batchCheck19._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3557956Z  Generated.Side9.batchCheck2._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3558247Z  Generated.Side9.batchCheck20._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3558528Z  Generated.Side9.batchCheck21._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3558817Z  Generated.Side9.batchCheck22._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3559095Z  Generated.Side9.batchCheck23._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3559376Z  Generated.Side9.batchCheck24._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3559668Z  Generated.Side9.batchCheck25._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3559951Z  Generated.Side9.batchCheck26._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3560244Z  Generated.Side9.batchCheck27._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3560523Z  Generated.Side9.batchCheck3._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3560927Z  Generated.Side9.batchCheck4._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3561222Z  Generated.Side9.batchCheck5._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3561506Z  Generated.Side9.batchCheck6._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3561800Z  Generated.Side9.batchCheck7._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3562084Z  Generated.Side9.batchCheck8._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3562369Z  Generated.Side9.batchCheck9._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3562659Z  Generated.Side9.rowCount._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3562939Z  Generated.Side9.weightSum._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3563277Z  GeneratedPhysical.Side7.physicalQArithmetic._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3563657Z  GeneratedPhysical.Side8.physicalQArithmetic._native.native_decide.ax_1_1,
+2026-12-06T07:48:16.3564038Z  GeneratedPhysical.Side9.physicalQArithmetic._native.native_decide.ax_1_1]
+2026-12-06T07:48:16.3571611Z Build completed successfully (3315 jobs).
+
+Parity selected lines:
+2026-12-06T07:15:47.6299220Z ℹ [3027/3030] Built FalsifaiC7.Generated.Side6Batch0 (33s)
+2026-12-06T07:16:21.0961397Z ℹ [3028/3030] Built FalsifaiC7.Generated.Side6Batch1 (66s)
+2026-12-06T07:17:01.5390564Z ℹ [3029/3030] Built FalsifaiC7.Generated.Side6Batch2 (106s)
+2026-12-06T07:17:28.9770796Z ℹ [3030/3030] Built FalsifaiC7.Generated.Side6Batch3 (134s)
+2026-12-06T07:21:03.8844722Z ℹ [3027/3030] Built FalsifaiC7.Generated.Side6Batch4 (211s)
+2026-12-06T07:21:41.8332035Z ℹ [3028/3030] Built FalsifaiC7.Generated.Side6Batch5 (249s)
+2026-12-06T07:22:03.3535868Z ℹ [3029/3030] Built FalsifaiC7.Generated.Side6Batch6 (271s)
+2026-12-06T07:22:24.9755181Z ℹ [3030/3030] Built FalsifaiC7.Generated.Side6Batch7 (292s)
+2026-12-06T07:28:15.7998240Z ℹ [3027/3030] Built FalsifaiC7.Generated.Side6Batch8 (347s)
+2026-12-06T07:28:31.2212496Z ℹ [3028/3030] Built FalsifaiC7.Generated.Side6Batch9 (362s)
+2026-12-06T07:28:46.2396434Z ℹ [3029/3030] Built FalsifaiC7.Generated.Side6Batch10 (378s)
+2026-12-06T07:28:53.0463784Z ℹ [3030/3030] Built FalsifaiC7.Generated.Side6Batch11 (384s)
+2026-12-06T07:31:45.5177202Z ℹ [3027/3030] Built FalsifaiC7.Generated.Side6Batch15 (168s)
+2026-12-06T07:34:49.0960923Z ℹ [3028/3030] Built FalsifaiC7.Generated.Side6Batch12 (352s)
+2026-12-06T07:35:11.8209362Z ℹ [3029/3030] Built FalsifaiC7.Generated.Side6Batch13 (375s)
+2026-12-06T07:35:29.3355490Z ℹ [3030/3030] Built FalsifaiC7.Generated.Side6Batch14 (392s)
+2026-12-06T07:35:34.0860499Z info: FalsifaiC7/Generated/Side6Separation.lean:60:0: 'FalsifaiC7.Generated.Side6.allCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:35:48.8005740Z ℹ [3048/3049] Built FalsifaiC7.Generated.Side6 (14s)
+2026-12-06T07:36:08.5164656Z ℹ [3049/3049] Built FalsifaiC7.GeneratedPhysical.Side6 (19s)
+2026-12-06T07:36:10.6549446Z Cache saved with key: c7-parity-Linux-7f2126383975a8c5e68bcbe572250b710e145fdb-side6-complete
+2026-12-06T07:36:16.4594581Z ℹ [3027/3027] Built FalsifaiC7.Generated.Side7Columns (2.5s)
+2026-12-06T07:36:16.4595393Z info: FalsifaiC7/Generated/Side7Columns.lean:21:0: 'FalsifaiC7.Generated.Side7.columnsEq' depends on axioms: [propext, Quot.sound]
+2026-12-06T07:36:19.7956563Z info: FalsifaiC7/Generated/Side7Columns.lean:21:0: 'FalsifaiC7.Generated.Side7.columnsEq' depends on axioms: [propext, Quot.sound]
+2026-12-06T07:36:33.6064692Z ℹ [3028/3028] Built FalsifaiC7.Generated.Side7Batch0 (13s)
+2026-12-06T07:36:33.6065549Z info: FalsifaiC7/Generated/Side7Batch0.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:36:36.9956303Z info: FalsifaiC7/Generated/Side6Separation.lean:60:0: 'FalsifaiC7.Generated.Side6.allCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:36:36.9986157Z info: FalsifaiC7/Generated/Side7Columns.lean:21:0: 'FalsifaiC7.Generated.Side7.columnsEq' depends on axioms: [propext, Quot.sound]
+2026-12-06T07:36:36.9988315Z info: FalsifaiC7/Generated/Side7Batch0.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:37:55.6914748Z Cache saved with key: c7-parity-Linux-7f2126383975a8c5e68bcbe572250b710e145fdb-complete
