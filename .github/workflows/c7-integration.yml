@@ -62,6 +62,11 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-7f2126383975a8c5e68bcbe572250b710e145fdb-complete
+      - name: Resume run 31 verified Side7 batches 0 through 8
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-50940f36148bb18ed2da379b36cc0591f8d66771-side7-b8
       - name: Resume partial physical parity checkpoint for this commit
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -170,11 +175,22 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-b8
+      - name: Pilot high-index Side7 batch 43 with literal row transport
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch43 2>&1 | tee /tmp/side7-high-pilot.log
+          if grep -q 'sorryAx' /tmp/side7-high-pilot.log; then exit 1; fi
+      - name: Save side7-high-pilot parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-high-pilot
       - name: Kernel Side7 rows, batches 9 through 12
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch9 FalsifaiC7.Generated.Side7Batch10 FalsifaiC7.Generated.Side7Batch11 FalsifaiC7.Generated.Side7Batch12 2>&1 | tee /tmp/side7-b12.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch9 FalsifaiC7.Generated.Side7Batch10 FalsifaiC7.Generated.Side7Batch11 FalsifaiC7.Generated.Side7Batch12 2>&1 | tee /tmp/side7-b12.log
           if grep -q 'sorryAx' /tmp/side7-b12.log; then exit 1; fi
       - name: Save side7-b12 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -185,7 +201,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch13 FalsifaiC7.Generated.Side7Batch14 FalsifaiC7.Generated.Side7Batch15 FalsifaiC7.Generated.Side7Batch16 2>&1 | tee /tmp/side7-b16.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch13 FalsifaiC7.Generated.Side7Batch14 FalsifaiC7.Generated.Side7Batch15 FalsifaiC7.Generated.Side7Batch16 2>&1 | tee /tmp/side7-b16.log
           if grep -q 'sorryAx' /tmp/side7-b16.log; then exit 1; fi
       - name: Save side7-b16 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -196,7 +212,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch17 FalsifaiC7.Generated.Side7Batch18 FalsifaiC7.Generated.Side7Batch19 FalsifaiC7.Generated.Side7Batch20 2>&1 | tee /tmp/side7-b20.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch17 FalsifaiC7.Generated.Side7Batch18 FalsifaiC7.Generated.Side7Batch19 FalsifaiC7.Generated.Side7Batch20 2>&1 | tee /tmp/side7-b20.log
           if grep -q 'sorryAx' /tmp/side7-b20.log; then exit 1; fi
       - name: Save side7-b20 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -207,7 +223,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch21 FalsifaiC7.Generated.Side7Batch22 FalsifaiC7.Generated.Side7Batch23 FalsifaiC7.Generated.Side7Batch24 2>&1 | tee /tmp/side7-b24.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch21 FalsifaiC7.Generated.Side7Batch22 FalsifaiC7.Generated.Side7Batch23 FalsifaiC7.Generated.Side7Batch24 2>&1 | tee /tmp/side7-b24.log
           if grep -q 'sorryAx' /tmp/side7-b24.log; then exit 1; fi
       - name: Save side7-b24 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -218,7 +234,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch25 FalsifaiC7.Generated.Side7Batch26 FalsifaiC7.Generated.Side7Batch27 FalsifaiC7.Generated.Side7Batch28 2>&1 | tee /tmp/side7-b28.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch25 FalsifaiC7.Generated.Side7Batch26 FalsifaiC7.Generated.Side7Batch27 FalsifaiC7.Generated.Side7Batch28 2>&1 | tee /tmp/side7-b28.log
           if grep -q 'sorryAx' /tmp/side7-b28.log; then exit 1; fi
       - name: Save side7-b28 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -229,7 +245,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch29 FalsifaiC7.Generated.Side7Batch30 FalsifaiC7.Generated.Side7Batch31 FalsifaiC7.Generated.Side7Batch32 2>&1 | tee /tmp/side7-b32.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch29 FalsifaiC7.Generated.Side7Batch30 FalsifaiC7.Generated.Side7Batch31 FalsifaiC7.Generated.Side7Batch32 2>&1 | tee /tmp/side7-b32.log
           if grep -q 'sorryAx' /tmp/side7-b32.log; then exit 1; fi
       - name: Save side7-b32 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -240,7 +256,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch33 FalsifaiC7.Generated.Side7Batch34 FalsifaiC7.Generated.Side7Batch35 FalsifaiC7.Generated.Side7Batch36 2>&1 | tee /tmp/side7-b36.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch33 FalsifaiC7.Generated.Side7Batch34 FalsifaiC7.Generated.Side7Batch35 FalsifaiC7.Generated.Side7Batch36 2>&1 | tee /tmp/side7-b36.log
           if grep -q 'sorryAx' /tmp/side7-b36.log; then exit 1; fi
       - name: Save side7-b36 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -251,7 +267,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch37 FalsifaiC7.Generated.Side7Batch38 FalsifaiC7.Generated.Side7Batch39 FalsifaiC7.Generated.Side7Batch40 2>&1 | tee /tmp/side7-b40.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch37 FalsifaiC7.Generated.Side7Batch38 FalsifaiC7.Generated.Side7Batch39 FalsifaiC7.Generated.Side7Batch40 2>&1 | tee /tmp/side7-b40.log
           if grep -q 'sorryAx' /tmp/side7-b40.log; then exit 1; fi
       - name: Save side7-b40 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -262,7 +278,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.Generated.Side7Batch41 FalsifaiC7.Generated.Side7Batch42 FalsifaiC7.Generated.Side7Batch43 2>&1 | tee /tmp/side7-b43.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side7Batch41 FalsifaiC7.Generated.Side7Batch42 FalsifaiC7.Generated.Side7Batch43 2>&1 | tee /tmp/side7-b43.log
           if grep -q 'sorryAx' /tmp/side7-b43.log; then exit 1; fi
       - name: Save side7-b43 parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -273,7 +289,7 @@ jobs:
         timeout-minutes: 25
         run: |
           set -o pipefail
-          lake build FalsifaiC7.GeneratedPhysical.Side7 2>&1 | tee /tmp/side7-complete.log
+          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedPhysical.Side7 2>&1 | tee /tmp/side7-complete.log
           if grep -q 'sorryAx' /tmp/side7-complete.log; then exit 1; fi
       - name: Save side7-complete parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830

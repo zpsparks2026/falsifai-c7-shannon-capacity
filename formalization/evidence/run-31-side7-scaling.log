@@ -1,0 +1,34 @@
+Run: https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47631332834
+Commit: 50940f36148bb18ed2da379b36cc0591f8d66771
+Parity job: 146024326885
+Selected original log lines:
+
+2026-12-06T09:08:58.8380446Z info: FalsifaiC7/Generated/Side7Batch0.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:11:48.3191120Z ℹ [3028/3031] Built FalsifaiC7.Generated.Side7Batch1 (166s)
+2026-12-06T09:11:48.3192192Z info: FalsifaiC7/Generated/Side7Batch1.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:14:06.3269954Z ℹ [3029/3031] Built FalsifaiC7.Generated.Side7Batch2 (304s)
+2026-12-06T09:14:06.3273957Z info: FalsifaiC7/Generated/Side7Batch2.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:15:56.7653223Z ℹ [3030/3031] Built FalsifaiC7.Generated.Side7Batch3 (414s)
+2026-12-06T09:15:56.7653942Z info: FalsifaiC7/Generated/Side7Batch3.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:17:59.6837580Z ℹ [3031/3031] Built FalsifaiC7.Generated.Side7Batch4 (537s)
+2026-12-06T09:17:59.6838310Z info: FalsifaiC7/Generated/Side7Batch4.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:18:01.8039769Z Cache saved with key: c7-parity-Linux-50940f36148bb18ed2da379b36cc0591f8d66771-side7-b4
+2026-12-06T09:31:21.8657632Z ℹ [3028/3031] Built FalsifaiC7.Generated.Side7Batch5 (798s)
+2026-12-06T09:31:21.8671449Z info: FalsifaiC7/Generated/Side7Batch5.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:33:27.4798732Z ℹ [3029/3031] Built FalsifaiC7.Generated.Side7Batch6 (924s)
+2026-12-06T09:33:27.4808663Z info: FalsifaiC7/Generated/Side7Batch6.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:35:42.2590458Z ℹ [3030/3031] Built FalsifaiC7.Generated.Side7Batch7 (1059s)
+2026-12-06T09:35:42.2593657Z info: FalsifaiC7/Generated/Side7Batch7.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered7' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:37:08.4438823Z ℹ [3031/3031] Built FalsifaiC7.Generated.Side7Batch8 (1144s)
+2026-12-06T09:37:08.4443280Z info: FalsifaiC7/Generated/Side7Batch8.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered8' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:37:12.9726916Z Cache saved with key: c7-parity-Linux-50940f36148bb18ed2da379b36cc0591f8d66771-side7-b8
+2026-12-06T10:00:52.4390934Z ℹ [3028/3031] Built FalsifaiC7.Generated.Side7Batch9 (1416s)
+2026-12-06T10:00:52.4418546Z info: FalsifaiC7/Generated/Side7Batch9.lean:24:0: 'FalsifaiC7.Generated.Side7.batchCovered9' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T10:02:26.0520397Z ##[error]The action 'Kernel Side7 rows, batches 9 through 12' has timed out after 25 minutes.
+2026-12-06T10:02:28.6773030Z /usr/bin/tar: formalization/.lake/build/ir/FalsifaiC7/Generated: file changed as we read it
+2026-12-06T10:02:29.2539114Z /usr/bin/tar: formalization/.lake/build/lib/lean/FalsifaiC7/Generated: file changed as we read it
+2026-12-06T10:02:29.2932186Z ##[warning]Cache save failed.
+2026-12-06T10:02:29.9328024Z Terminate orphan process: pid (4043) (lake)
+2026-12-06T10:02:29.9360805Z Terminate orphan process: pid (4044) (tee)
+2026-12-06T10:02:29.9402315Z Terminate orphan process: pid (4105) (lean)
+2026-12-06T10:02:29.9447889Z Terminate orphan process: pid (4109) (lean)

@@ -148,7 +148,34 @@ for k in range(3, 10):
         ] + options
         if k == 7:
             part.insert(len(header)+1, f'import {ns}Columns')
-        if kernel:
+        if k == 7 and b >= 9:
+            # Avoid repeatedly reducing Vector.ofFn at a high global row index.
+            # Prove the raw lookup once and transport both original checks to
+            # the same literal decoded word. No unchecked row hints.
+            part += [
+                f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by',
+                '  unfold checkRange',
+                '  rw [columnsEq]',
+                '  apply List.all_eq_true.mpr',
+                '  intro t ht',
+                '  clear ht',
+                '  fin_cases t',
+            ]
+            for idx in range(lo, hi):
+                z = nums[idx]
+                decode = 'FalsifaiC7.WordCheck.decode 21 7 (by decide)'
+                part += [
+                    f'  · change checkAt rowsVector labelBits checkedColumns (⟨{idx}, by decide⟩ : Fin {m}) = true',
+                    f"    have hraw : raw[{idx}]'(by rw [rowCount]; decide) = {z} := by decide +kernel",
+                    f'    have hword : rowsVector[{idx}] = {decode} {z} := by',
+                    '      simp only [rowsVector, Vector.getElem_ofFn] <;>',
+                    f'        exact congrArg ({decode}) hraw',
+                    f'    change ((List.finRange 7).all (fun c => labelBits[c.val][(rowsVector[{idx}] c).val].testBit {idx}) &&',
+                    f'      (FalsifaiC7.FastCheck.rowMask {m} checkedColumns rowsVector[{idx}] == 2 ^ {idx})) = true',
+                    '    simp only [hword, Bool.and_eq_true, Nat.beq_eq_true_eq] <;>',
+                    '      constructor <;> decide +kernel',
+                ]
+        elif kernel:
             part += [
                 f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by',
                 '  unfold checkRange',
