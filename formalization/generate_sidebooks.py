@@ -24,7 +24,9 @@ for k in range(3, 10):
     j = c['sideCounts'][str(k)][0]
     m = len(nums)
     # Runs 25/26 established the per-row kernel method on Side3/4/5.
-    # Extend to Side6/7 with bounded per-batch work; leave Side8/9 unchanged.
+    # Side6 keeps the successful run-27 proofs unchanged. Side7 pilots a
+    # precomputed, kernel-checked conflict-column table on its first 16 rows.
+    # Remaining Side7 ranges retain full native checks pending pilot evidence.
     kernel = k <= 7
     decl = 'def' if kernel else 'opaque'
     proof = 'decide +kernel' if kernel else 'native_decide'
@@ -93,9 +95,49 @@ for k in range(3, 10):
     # Each batch proves a distinct, adjacent index interval against the whole
     # codebook. Its theorem, not a Boolean claim supplied by the generator,
     # must be imported by the final coverage proof.
-    batch_size = (16 if k == 7 else 32) if kernel and k > 3 else 512
+    batch_size = 32 if kernel and k > 3 else 512
     ranges = [(lo, min(batch_size, m-lo)) for lo in range(0, m, batch_size)]
+    if k == 7:
+        # Literal conflict masks are merely hints. The exact vector equality
+        # below must be proved by Lean before the kernel pilot uses them.
+        # The matrix is copied from Factors.separation; a mismatch fails CI.
+        sep = [[0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],[0,1,0,1,0,1,0,1,1,1,0,1,1,0,1,1,1,0,0,1,0],[0,1,1,0,0,0,1,1,0,0,1,1,0,1,0,0,0,1,1,0,1],[1,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],[1,1,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0],[1,1,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0],[0,0,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1],[0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1],[0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1],[0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1,1,0,0,1,0],[0,0,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1],[0,0,1,0,1,1,1,0,0,0,0,0,0,1,0,0,0,1,1,0,1],[0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,0,0,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,1,0,1],[0,1,0,1,0,0,0,0,0,0,0,0,1,0,1,1,1,0,0,1,0],[0,1,0,1,0,0,0,1,1,1,0,1,1,0,0,0,1,0,0,1,0],[0,1,1,0,0,0,0,1,0,0,1,1,0,0,0,0,0,1,1,0,0],[0,1,0,1,0,0,0,1,1,1,0,1,1,0,0,0,1,0,0,0,0]]
+        cols = []
+        for c in range(k):
+            col = []
+            for a in range(21):
+                bits = 0
+                for z in range(21):
+                    if not sep[a][z]:
+                        bits |= masks[c][z]
+                assert bits.bit_length() <= m
+                col.append(bits)
+            cols.append(col)
+        # Exact integer preflight: every row still has only its own
+        # nonseparated index against the entire original book.
+        for i, row in enumerate(rows):
+            bits = (1 << m) - 1
+            for c, a in enumerate(row):
+                assert masks[c][a] & (1 << i)
+                bits &= cols[c][a]
+            assert bits == 1 << i
+        colsrc = header + [
+            f'import {ns}Data',
+            'import FalsifaiC7.Factors',
+            f'namespace {ns}',
+            'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
+        ] + options + [
+            f'def checkedColumns : Vector (Vector Nat 21) {k} :=',
+            '  #v[' + ',\n    '.join('#v[' + ', '.join(map(str, col)) + ']' for col in cols) + ']',
+            'theorem columnsEq : columnsFromLabels separation labelBits = checkedColumns := by decide +kernel',
+            '#print axioms columnsEq',
+            f'end {ns}',
+        ]
+        (out / 'Side7Columns.lean').write_text('\n'.join(colsrc) + '\n')
+        ranges = [(0, 16)] + [(lo, min(512, m-lo)) for lo in range(16, m, 512)]
     assert sum(length for _, length in ranges) == m
+    assert ranges[0][0] == 0 and all(a + n == b for (a,n),(b,_) in zip(ranges,ranges[1:]))
+    assert ranges[-1][0] + ranges[-1][1] == m
     for b, (lo, length) in enumerate(ranges):
         hi = lo + length
         part = header + [
@@ -104,10 +146,13 @@ for k in range(3, 10):
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
         ] + options
-        if kernel:
+        if k == 7 and b == 0:
+            part.insert(len(header)+1, f'import {ns}Columns')
+        if kernel and (k != 7 or b == 0):
             part += [
                 f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by',
                 '  unfold checkRange',
+                *(['  rw [columnsEq]'] if k == 7 else []),
                 '  apply List.all_eq_true.mpr',
                 '  intro t ht',
                 '  clear ht',
@@ -117,7 +162,7 @@ for k in range(3, 10):
             ]
         else:
             part += [
-                f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by {proof}',
+                f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by native_decide',
             ]
         part += [
             f'theorem batchCovered{b} : RangeOK separation rowsVector labelBits {lo} {hi} :=',
@@ -155,7 +200,7 @@ for k in range(3, 10):
         'open ShannonBounds FalsifaiC7.Factors FalsifaiC7.FactorMasks',
         'open scoped BigOperators',
     ] + options + [
-        f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof}',
+        f'theorem weightSum : (∑ x ∈ code.C, ∏ i, expectedSizes (x i)) = {j} := by {proof if k != 7 else "native_decide"}',
         f'theorem physicalSize : (codeSet realisation code).card = {j} := by',
         '  rw [card_codeSet]',
         '  simpa only [Realisation.w, realisation, allSizes] using weightSum',

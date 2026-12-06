@@ -62,6 +62,13 @@ jobs:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
           restore-keys: |
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-pilot
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side7-columns
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-complete
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b15
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b11
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b7
+            c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b3
             c7-parity-${{ runner.os }}-${{ github.sha }}-partial-
       - name: Compile geometric parity bridge
         run: lake build FalsifaiC7.PhysicalParity
@@ -69,6 +76,83 @@ jobs:
         run: |
           python3 generate_sidebooks.py
           python3 generate_physical_parity.py
+      - name: Kernel Side6 rows, batches 0 through 3
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side6Batch0 FalsifaiC7.Generated.Side6Batch1 FalsifaiC7.Generated.Side6Batch2 FalsifaiC7.Generated.Side6Batch3 2>&1 | tee /tmp/side6-b3.log
+          if grep -q 'sorryAx' /tmp/side6-b3.log; then exit 1; fi
+      - name: Save side6-b3 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b3
+      - name: Kernel Side6 rows, batches 4 through 7
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side6Batch4 FalsifaiC7.Generated.Side6Batch5 FalsifaiC7.Generated.Side6Batch6 FalsifaiC7.Generated.Side6Batch7 2>&1 | tee /tmp/side6-b7.log
+          if grep -q 'sorryAx' /tmp/side6-b7.log; then exit 1; fi
+      - name: Save side6-b7 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b7
+      - name: Kernel Side6 rows, batches 8 through 11
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side6Batch8 FalsifaiC7.Generated.Side6Batch9 FalsifaiC7.Generated.Side6Batch10 FalsifaiC7.Generated.Side6Batch11 2>&1 | tee /tmp/side6-b11.log
+          if grep -q 'sorryAx' /tmp/side6-b11.log; then exit 1; fi
+      - name: Save side6-b11 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b11
+      - name: Kernel Side6 rows, batches 12 through 15
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side6Batch12 FalsifaiC7.Generated.Side6Batch13 FalsifaiC7.Generated.Side6Batch14 FalsifaiC7.Generated.Side6Batch15 2>&1 | tee /tmp/side6-b15.log
+          if grep -q 'sorryAx' /tmp/side6-b15.log; then exit 1; fi
+      - name: Save side6-b15 parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side6-b15
+      - name: Complete Side6 physical weight and Q
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.GeneratedPhysical.Side6 2>&1 | tee /tmp/side6-complete.log
+          if grep -q 'sorryAx' /tmp/side6-complete.log; then exit 1; fi
+      - name: Save side6-complete parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side6-complete
+      - name: Kernel-check literal Side7 conflict columns
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Columns 2>&1 | tee /tmp/side7-columns.log
+          if grep -q 'sorryAx' /tmp/side7-columns.log; then exit 1; fi
+      - name: Save side7-columns parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-columns
+      - name: Pilot Side7 first 16 rows against all 1383
+        timeout-minutes: 25
+        run: |
+          set -o pipefail
+          lake build FalsifaiC7.Generated.Side7Batch0 2>&1 | tee /tmp/side7-pilot.log
+          if grep -q 'sorryAx' /tmp/side7-pilot.log; then exit 1; fi
+      - name: Save side7-pilot parity checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-side7-pilot
       - name: Verify all seven physical far-set counts
         run: |
           set -o pipefail
