@@ -126,11 +126,23 @@ def emit_physical(spec, cert):
             fs=frame(l,s)
             hs,vs=side(l,h),side(l,v)
             args[i]=(l,r,s,fs,hs,vs)
+            # Apply the physical weight theorem explicitly with its graph and
+            # arities fixed. Rewrite only the resulting numerical expression,
+            # using function extensionality for child weight functions.
+            weight_rules = [
+                f"show node{u}.w = weights{u} from funext nodeWeight{u}"
+                for u in dict.fromkeys((l,s,r))
+            ]
+            side_rules = list(dict.fromkeys((f"{hs}_j",f"{hs}_q",f"{vs}_j",f"{vs}_q")))
+            numeric_rules = ",".join(weight_rules + side_rules)
             put(f"noncomputable def node{i} : Block {width(i)} :=",
                 f"  mixedPower node{l} node{s} node{r} {fs} {hs} {vs}",
                 f"theorem nodeWeight{i} (a : Letter) : node{i}.w a = weights{i} a := by",
-                f"  simp only [node{i},mixedPowerWeight,{hs}_j,{hs}_q,{vs}_j,{vs}_q]",
-                f"  cases a <;> simp only [mixedWeights,nodeWeight{l},nodeWeight{s},nodeWeight{r}] <;> decide")
+                "  calc",
+                f"    node{i}.w a = mixedWeights node{l}.w node{s}.w node{r}.w {hs}.j {hs}.q {vs}.j {vs}.q a :=",
+                f"      mixedPowerWeight (F := G5) (m := {width(l)}) (n := {width(r)}) node{l} node{s} node{r} {fs} {hs} {vs} a",
+                f"    _ = weights{i} a := by",
+                f"      rw [{numeric_rules}] <;> cases a <;> decide")
             if n["ordinary"]:
                 put(f"theorem ordinary{i} : Ordinary node{i} :=",
                     f"  ordinaryPowerIsOrdinary node{l} node{r} ordinary{l} ordinary{r}")
