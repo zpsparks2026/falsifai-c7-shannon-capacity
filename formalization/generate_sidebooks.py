@@ -152,6 +152,15 @@ for k in range(3, 10):
             # Avoid repeatedly reducing Vector.ofFn at a high global row index.
             # Prove the raw lookup once and transport both original checks to
             # the same literal decoded word. No unchecked row hints.
+            # Decide closed literal propositions OUTSIDE the dependent
+            # rewrite context (run 32: free variables in the rewritten goal).
+            decode = 'FalsifaiC7.WordCheck.decode 21 7 (by decide)'
+            for idx in range(lo, hi):
+                z = nums[idx]
+                part += [
+                    f'private theorem literalCover{idx} : (List.finRange 7).all (fun c : Fin 7 => labelBits[c.val][({decode} {z} c).val].testBit {idx}) = true := by decide +kernel',
+                    f'private theorem literalMask{idx} : FalsifaiC7.FastCheck.rowMask {m} checkedColumns ({decode} {z}) = 2 ^ {idx} := by decide +kernel',
+                ]
             part += [
                 f'theorem batchCheck{b} : checkRange separation rowsVector labelBits {lo} {length} (by decide) = true := by',
                 '  unfold checkRange',
@@ -173,7 +182,7 @@ for k in range(3, 10):
                     f'    change ((List.finRange 7).all (fun c => labelBits[c.val][(rowsVector[{idx}] c).val].testBit {idx}) &&',
                     f'      (FalsifaiC7.FastCheck.rowMask {m} checkedColumns rowsVector[{idx}] == 2 ^ {idx})) = true',
                     '    simp only [hword, Bool.and_eq_true, Nat.beq_eq_true_eq] <;>',
-                    '      constructor <;> decide +kernel',
+                    f'      exact ⟨literalCover{idx}, literalMask{idx}⟩',
                 ]
         elif kernel:
             part += [

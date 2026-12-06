@@ -1,0 +1,80 @@
+Run: https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47636778480
+Commit: 53f3302585fea9e56be09e9b9109221992f27977
+Parity job: 146041687223
+Selected original log lines:
+
+2026-12-06T10:10:29.0795060Z Cache saved with key: c7-parity-Linux-53f3302585fea9e56be09e9b9109221992f27977-side7-b8
+2026-12-06T10:10:37.9227914Z ✖ [3028/3028] Building FalsifaiC7.Generated.Side7Batch43 (7.3s)
+2026-12-06T10:10:37.9283770Z error: FalsifaiC7/Generated/Side7Batch43.lean:28:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9289115Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 437397980 c)].testBit 1360) = true
+2026-12-06T10:10:37.9290061Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9290966Z error: FalsifaiC7/Generated/Side7Batch43.lean:37:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9292277Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 523367843 c)].testBit 1361) = true
+2026-12-06T10:10:37.9293182Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9294064Z error: FalsifaiC7/Generated/Side7Batch43.lean:46:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9295183Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 523405328 c)].testBit 1362) = true
+2026-12-06T10:10:37.9296332Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9297228Z error: FalsifaiC7/Generated/Side7Batch43.lean:55:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9298315Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 8371950 c)].testBit 1363) = true
+2026-12-06T10:10:37.9299309Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9300200Z error: FalsifaiC7/Generated/Side7Batch43.lean:64:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9301458Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 609522423 c)].testBit 1364) = true
+2026-12-06T10:10:37.9302571Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9303469Z error: FalsifaiC7/Generated/Side7Batch43.lean:73:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9304543Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 180691818 c)].testBit 1365) = true
+2026-12-06T10:10:37.9305420Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9306302Z error: FalsifaiC7/Generated/Side7Batch43.lean:82:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9307436Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 9354519 c)].testBit 1366) = true
+2026-12-06T10:10:37.9308090Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9308753Z error: FalsifaiC7/Generated/Side7Batch43.lean:91:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9309578Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 523302974 c)].testBit 1367) = true
+2026-12-06T10:10:37.9310238Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9310903Z error: FalsifaiC7/Generated/Side7Batch43.lean:100:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9312296Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 523024284 c)].testBit 1368) = true
+2026-12-06T10:10:37.9312971Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9313625Z error: FalsifaiC7/Generated/Side7Batch43.lean:109:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9314425Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 522783498 c)].testBit 1369) = true
+2026-12-06T10:10:37.9315089Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9315767Z error: FalsifaiC7/Generated/Side7Batch43.lean:118:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9316568Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 266457540 c)].testBit 1370) = true
+2026-12-06T10:10:37.9317240Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9317932Z error: FalsifaiC7/Generated/Side7Batch43.lean:127:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9318860Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 266059758 c)].testBit 1371) = true
+2026-12-06T10:10:37.9319660Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9320624Z error: FalsifaiC7/Generated/Side7Batch43.lean:136:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9331446Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 94157076 c)].testBit 1372) = true
+2026-12-06T10:10:37.9332966Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9334158Z error: FalsifaiC7/Generated/Side7Batch43.lean:145:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9335630Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 523988310 c)].testBit 1373) = true
+2026-12-06T10:10:37.9336726Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9337826Z error: FalsifaiC7/Generated/Side7Batch43.lean:154:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9339273Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 266060640 c)].testBit 1374) = true
+2026-12-06T10:10:37.9340421Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9341945Z error: FalsifaiC7/Generated/Side7Batch43.lean:163:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9343407Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 180692742 c)].testBit 1375) = true
+2026-12-06T10:10:37.9344548Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9345698Z error: FalsifaiC7/Generated/Side7Batch43.lean:172:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9347182Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 94157958 c)].testBit 1376) = true
+2026-12-06T10:10:37.9348287Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9349334Z error: FalsifaiC7/Generated/Side7Batch43.lean:181:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9350647Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 266079162 c)].testBit 1377) = true
+2026-12-06T10:10:37.9351957Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9353022Z error: FalsifaiC7/Generated/Side7Batch43.lean:190:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9354337Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 1727382936 c)].testBit 1378) = true
+2026-12-06T10:10:37.9355467Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9356559Z error: FalsifaiC7/Generated/Side7Batch43.lean:199:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9357885Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 265673001 c)].testBit 1379) = true
+2026-12-06T10:10:37.9359039Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9360205Z error: FalsifaiC7/Generated/Side7Batch43.lean:208:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9361809Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 94353762 c)].testBit 1380) = true
+2026-12-06T10:10:37.9362854Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9363909Z error: FalsifaiC7/Generated/Side7Batch43.lean:217:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9365321Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 265904526 c)].testBit 1381) = true
+2026-12-06T10:10:37.9366370Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9367438Z error: FalsifaiC7/Generated/Side7Batch43.lean:226:22: Expected type must not contain free variables
+2026-12-06T10:10:37.9368873Z   ((List.finRange 7).all fun c => labelBits[↑c][↑(WordCheck.decode 21 7 ⋯ 523756428 c)].testBit 1382) = true
+2026-12-06T10:10:37.9370184Z Hint: Use the `+revert` option to automatically clean up and revert free variables
+2026-12-06T10:10:37.9372120Z info: FalsifaiC7/Generated/Side7Batch43.lean:229:0: 'FalsifaiC7.Generated.Side7.batchCovered43' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T10:10:37.9373538Z error: Lean exited with code 1
+2026-12-06T10:10:37.9375367Z error: build failed
+2026-12-06T10:10:39.3827665Z Cache saved with key: c7-parity-Linux-53f3302585fea9e56be09e9b9109221992f27977-partial-1

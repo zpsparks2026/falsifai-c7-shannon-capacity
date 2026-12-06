@@ -62,11 +62,11 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-7f2126383975a8c5e68bcbe572250b710e145fdb-complete
-      - name: Resume run 31 verified Side7 batches 0 through 8
+      - name: Resume run 32 verified Side7 batches 0 through 8
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-50940f36148bb18ed2da379b36cc0591f8d66771-side7-b8
+          key: c7-parity-${{ runner.os }}-53f3302585fea9e56be09e9b9109221992f27977-side7-b8
       - name: Resume partial physical parity checkpoint for this commit
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
