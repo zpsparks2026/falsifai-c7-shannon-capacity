@@ -324,7 +324,45 @@ def emit_physical(spec, cert):
     lines += [
         "def allEdges : List EdgeWitness := "+" ++ ".join(f"edges{i}" for i in range(len(chunks))),
         f"def edgePairs : List (Fin {n} × Fin {n}) := allEdges.map (fun e => (e.a,e.b))",
-        f"theorem relationMatches : ∀ a b : Fin {n}, GeneratedTerminal.sep a b = edgePairs.contains (a,b) := by native_decide",
+        # Project the actual proof-carrying list once, then check every row
+        # in isolation. No trusted substitution for the physical witnesses.
+        f"def edgePairsLiteral : List (Fin {n} × Fin {n}) := [" +
+            ",".join(f"({i},{j})" for i,j,_ in edge_proofs) + "]",
+        "theorem edgePairsEq : edgePairs = edgePairsLiteral := by rfl",
+        f"theorem containsFilteredFirst (xs : List (Fin {n} × Fin {n})) (a b : Fin {n}) :",
+        "    (xs.filter (fun p => p.1 == a)).contains (a,b) = xs.contains (a,b) := by",
+        "  apply FalsifaiC7.Parity.bool_eq_of_iff",
+        "  simp [List.contains_iff_mem, List.mem_filter]",
+    ]
+    # Isolate the shared projection and each bounded group of relation rows.
+    # This permits pilot builds and keeps completed groups recoverable.
+    (out/"EdgePairs.lean").write_text("\n".join(lines+[f"end {ns}"])+"\n")
+    assert n == 87 and len(edge_proofs) == 496
+    assert len({(i,j) for i,j,_ in edge_proofs}) == 496
+    row_modules = []
+    for start in range(0,n,16):
+        module = f"RelationRows{start//16}"
+        row_modules.append(module)
+        lines = [f"import {ns}.EdgePairs",f"namespace {ns}"]+head
+        for i in range(start,min(n,start+16)):
+            row = "[" + ",".join(f"({a},{b})" for a,b,_ in edge_proofs if a == i) + "]"
+            lines += [
+                f"def edgeRow{i} : List (Fin {n} × Fin {n}) := {row}",
+                f"theorem edgeRowEq{i} : edgePairsLiteral.filter (fun p => p.1 == ({i} : Fin {n})) = edgeRow{i} := by decide +kernel",
+                f"theorem rowCheck{i} : ∀ b : Fin {n}, GeneratedTerminal.sep {i} b = edgeRow{i}.contains ({i},b) := by decide +kernel",
+                f"theorem relationRow{i} (b : Fin {n}) : GeneratedTerminal.sep {i} b = edgePairs.contains ({i},b) := by",
+                f"  rw [edgePairsEq, ← containsFilteredFirst edgePairsLiteral ({i} : Fin {n}) b, edgeRowEq{i}]",
+                f"  exact rowCheck{i} b",
+                f"#print axioms relationRow{i}",
+            ]
+        (out/f"{module}.lean").write_text("\n".join(lines+[f"end {ns}"])+"\n")
+    lines = [f"import {ns}.{module}" for module in row_modules]+[f"namespace {ns}"]+head
+    lines += [
+        f"theorem relationMatches : ∀ a b : Fin {n}, GeneratedTerminal.sep a b = edgePairs.contains (a,b) := by",
+        "  intro a",
+        "  fin_cases a",
+        *[f"  · exact relationRow{i}" for i in range(n)],
+        "#print axioms relationMatches",
         f"theorem actualTokenSep (a b : Fin {n}) (h : GeneratedTerminal.sep a b = true) (k : Nat) :",
         "    ShannonBounds.Sep (strongPower G5 k) (atWidth k a) (atWidth k b) := by",
         "  rw [relationMatches] at h",

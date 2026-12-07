@@ -57,11 +57,11 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Recover Run43 verified Side3–8 and first 370 Side9 batches
+      - name: Recover Run44 complete physical parity
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-e3cb7147cc22aaf488b99d5acaaab5e062384e99-stage-verify-side-9-batches-296-through-369
+          key: c7-parity-${{ runner.os }}-a45c9224f7e5de2abf02bc2c9c9e952594004547-complete
           fail-on-cache-miss: true
       - name: Recover most recent same-commit parity checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -70,127 +70,6 @@ jobs:
           key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
           restore-keys: |
             c7-parity-${{ runner.os }}-${{ github.sha }}-stage-
-      - name: Verify side 9 batches 370 through 406
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9Batch370 FalsifaiC7.Generated.Side9Batch371 FalsifaiC7.Generated.Side9Batch372 FalsifaiC7.Generated.Side9Batch373 FalsifaiC7.Generated.Side9Batch374 FalsifaiC7.Generated.Side9Batch375 FalsifaiC7.Generated.Side9Batch376 FalsifaiC7.Generated.Side9Batch377 FalsifaiC7.Generated.Side9Batch378 FalsifaiC7.Generated.Side9Batch379 FalsifaiC7.Generated.Side9Batch380 FalsifaiC7.Generated.Side9Batch381 FalsifaiC7.Generated.Side9Batch382 FalsifaiC7.Generated.Side9Batch383 FalsifaiC7.Generated.Side9Batch384 FalsifaiC7.Generated.Side9Batch385 FalsifaiC7.Generated.Side9Batch386 FalsifaiC7.Generated.Side9Batch387 FalsifaiC7.Generated.Side9Batch388 FalsifaiC7.Generated.Side9Batch389 FalsifaiC7.Generated.Side9Batch390 FalsifaiC7.Generated.Side9Batch391 FalsifaiC7.Generated.Side9Batch392 FalsifaiC7.Generated.Side9Batch393 FalsifaiC7.Generated.Side9Batch394 FalsifaiC7.Generated.Side9Batch395 FalsifaiC7.Generated.Side9Batch396 FalsifaiC7.Generated.Side9Batch397 FalsifaiC7.Generated.Side9Batch398 FalsifaiC7.Generated.Side9Batch399 FalsifaiC7.Generated.Side9Batch400 FalsifaiC7.Generated.Side9Batch401 FalsifaiC7.Generated.Side9Batch402 FalsifaiC7.Generated.Side9Batch403 FalsifaiC7.Generated.Side9Batch404 FalsifaiC7.Generated.Side9Batch405 FalsifaiC7.Generated.Side9Batch406 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-batches-370-through-406
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-batches-370-through-406
-      - name: Verify side 9 batches 407 through 443
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9Batch407 FalsifaiC7.Generated.Side9Batch408 FalsifaiC7.Generated.Side9Batch409 FalsifaiC7.Generated.Side9Batch410 FalsifaiC7.Generated.Side9Batch411 FalsifaiC7.Generated.Side9Batch412 FalsifaiC7.Generated.Side9Batch413 FalsifaiC7.Generated.Side9Batch414 FalsifaiC7.Generated.Side9Batch415 FalsifaiC7.Generated.Side9Batch416 FalsifaiC7.Generated.Side9Batch417 FalsifaiC7.Generated.Side9Batch418 FalsifaiC7.Generated.Side9Batch419 FalsifaiC7.Generated.Side9Batch420 FalsifaiC7.Generated.Side9Batch421 FalsifaiC7.Generated.Side9Batch422 FalsifaiC7.Generated.Side9Batch423 FalsifaiC7.Generated.Side9Batch424 FalsifaiC7.Generated.Side9Batch425 FalsifaiC7.Generated.Side9Batch426 FalsifaiC7.Generated.Side9Batch427 FalsifaiC7.Generated.Side9Batch428 FalsifaiC7.Generated.Side9Batch429 FalsifaiC7.Generated.Side9Batch430 FalsifaiC7.Generated.Side9Batch431 FalsifaiC7.Generated.Side9Batch432 FalsifaiC7.Generated.Side9Batch433 FalsifaiC7.Generated.Side9Batch434 FalsifaiC7.Generated.Side9Batch435 FalsifaiC7.Generated.Side9Batch436 FalsifaiC7.Generated.Side9Batch437 FalsifaiC7.Generated.Side9Batch438 FalsifaiC7.Generated.Side9Batch439 FalsifaiC7.Generated.Side9Batch440 FalsifaiC7.Generated.Side9Batch441 FalsifaiC7.Generated.Side9Batch442 FalsifaiC7.Generated.Side9Batch443 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-batches-407-through-443
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-batches-407-through-443
-      - name: Join side 9 and verify structural raw equality
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9ArithmeticData 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint join-side-9-and-verify-structural-raw-equality
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-join-side-9-and-verify-structural-raw-equality
-      - name: Verify side 9 Weight groups 0 through 13
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9WeightPart0 FalsifaiC7.Generated.Side9WeightPart1 FalsifaiC7.Generated.Side9WeightPart2 FalsifaiC7.Generated.Side9WeightPart3 FalsifaiC7.Generated.Side9WeightPart4 FalsifaiC7.Generated.Side9WeightPart5 FalsifaiC7.Generated.Side9WeightPart6 FalsifaiC7.Generated.Side9WeightPart7 FalsifaiC7.Generated.Side9WeightPart8 FalsifaiC7.Generated.Side9WeightPart9 FalsifaiC7.Generated.Side9WeightPart10 FalsifaiC7.Generated.Side9WeightPart11 FalsifaiC7.Generated.Side9WeightPart12 FalsifaiC7.Generated.Side9WeightPart13 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-weight-groups-0-through-13
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-weight-groups-0-through-13
-      - name: Verify side 9 Weight groups 14 through 27
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9WeightPart14 FalsifaiC7.Generated.Side9WeightPart15 FalsifaiC7.Generated.Side9WeightPart16 FalsifaiC7.Generated.Side9WeightPart17 FalsifaiC7.Generated.Side9WeightPart18 FalsifaiC7.Generated.Side9WeightPart19 FalsifaiC7.Generated.Side9WeightPart20 FalsifaiC7.Generated.Side9WeightPart21 FalsifaiC7.Generated.Side9WeightPart22 FalsifaiC7.Generated.Side9WeightPart23 FalsifaiC7.Generated.Side9WeightPart24 FalsifaiC7.Generated.Side9WeightPart25 FalsifaiC7.Generated.Side9WeightPart26 FalsifaiC7.Generated.Side9WeightPart27 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-weight-groups-14-through-27
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-weight-groups-14-through-27
-      - name: Verify side 9 Weight groups 28 through 41
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9WeightPart28 FalsifaiC7.Generated.Side9WeightPart29 FalsifaiC7.Generated.Side9WeightPart30 FalsifaiC7.Generated.Side9WeightPart31 FalsifaiC7.Generated.Side9WeightPart32 FalsifaiC7.Generated.Side9WeightPart33 FalsifaiC7.Generated.Side9WeightPart34 FalsifaiC7.Generated.Side9WeightPart35 FalsifaiC7.Generated.Side9WeightPart36 FalsifaiC7.Generated.Side9WeightPart37 FalsifaiC7.Generated.Side9WeightPart38 FalsifaiC7.Generated.Side9WeightPart39 FalsifaiC7.Generated.Side9WeightPart40 FalsifaiC7.Generated.Side9WeightPart41 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-weight-groups-28-through-41
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-weight-groups-28-through-41
-      - name: Verify side 9 Weight groups 42 through 55
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9WeightPart42 FalsifaiC7.Generated.Side9WeightPart43 FalsifaiC7.Generated.Side9WeightPart44 FalsifaiC7.Generated.Side9WeightPart45 FalsifaiC7.Generated.Side9WeightPart46 FalsifaiC7.Generated.Side9WeightPart47 FalsifaiC7.Generated.Side9WeightPart48 FalsifaiC7.Generated.Side9WeightPart49 FalsifaiC7.Generated.Side9WeightPart50 FalsifaiC7.Generated.Side9WeightPart51 FalsifaiC7.Generated.Side9WeightPart52 FalsifaiC7.Generated.Side9WeightPart53 FalsifaiC7.Generated.Side9WeightPart54 FalsifaiC7.Generated.Side9WeightPart55 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-weight-groups-42-through-55
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-weight-groups-42-through-55
-      - name: Verify side 9 Q groups 0 through 13
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9QPart0 FalsifaiC7.Generated.Side9QPart1 FalsifaiC7.Generated.Side9QPart2 FalsifaiC7.Generated.Side9QPart3 FalsifaiC7.Generated.Side9QPart4 FalsifaiC7.Generated.Side9QPart5 FalsifaiC7.Generated.Side9QPart6 FalsifaiC7.Generated.Side9QPart7 FalsifaiC7.Generated.Side9QPart8 FalsifaiC7.Generated.Side9QPart9 FalsifaiC7.Generated.Side9QPart10 FalsifaiC7.Generated.Side9QPart11 FalsifaiC7.Generated.Side9QPart12 FalsifaiC7.Generated.Side9QPart13 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-q-groups-0-through-13
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-q-groups-0-through-13
-      - name: Verify side 9 Q groups 14 through 27
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9QPart14 FalsifaiC7.Generated.Side9QPart15 FalsifaiC7.Generated.Side9QPart16 FalsifaiC7.Generated.Side9QPart17 FalsifaiC7.Generated.Side9QPart18 FalsifaiC7.Generated.Side9QPart19 FalsifaiC7.Generated.Side9QPart20 FalsifaiC7.Generated.Side9QPart21 FalsifaiC7.Generated.Side9QPart22 FalsifaiC7.Generated.Side9QPart23 FalsifaiC7.Generated.Side9QPart24 FalsifaiC7.Generated.Side9QPart25 FalsifaiC7.Generated.Side9QPart26 FalsifaiC7.Generated.Side9QPart27 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-q-groups-14-through-27
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-q-groups-14-through-27
-      - name: Verify side 9 Q groups 28 through 41
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9QPart28 FalsifaiC7.Generated.Side9QPart29 FalsifaiC7.Generated.Side9QPart30 FalsifaiC7.Generated.Side9QPart31 FalsifaiC7.Generated.Side9QPart32 FalsifaiC7.Generated.Side9QPart33 FalsifaiC7.Generated.Side9QPart34 FalsifaiC7.Generated.Side9QPart35 FalsifaiC7.Generated.Side9QPart36 FalsifaiC7.Generated.Side9QPart37 FalsifaiC7.Generated.Side9QPart38 FalsifaiC7.Generated.Side9QPart39 FalsifaiC7.Generated.Side9QPart40 FalsifaiC7.Generated.Side9QPart41 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-q-groups-28-through-41
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-q-groups-28-through-41
-      - name: Verify side 9 Q groups 42 through 55
-        timeout-minutes: 25
-        run: |
-          set -euo pipefail
-          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9QPart42 FalsifaiC7.Generated.Side9QPart43 FalsifaiC7.Generated.Side9QPart44 FalsifaiC7.Generated.Side9QPart45 FalsifaiC7.Generated.Side9QPart46 FalsifaiC7.Generated.Side9QPart47 FalsifaiC7.Generated.Side9QPart48 FalsifaiC7.Generated.Side9QPart49 FalsifaiC7.Generated.Side9QPart50 FalsifaiC7.Generated.Side9QPart51 FalsifaiC7.Generated.Side9QPart52 FalsifaiC7.Generated.Side9QPart53 FalsifaiC7.Generated.Side9QPart54 FalsifaiC7.Generated.Side9QPart55 2>&1 | tee /tmp/parity-stage.log
-          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
-      - name: Save parity checkpoint verify-side-9-q-groups-42-through-55
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-q-groups-42-through-55
       - name: Verify all seven physical far-set counts
         timeout-minutes: 35
         run: |
@@ -225,11 +104,12 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 43 complete ten-coordinate assembly
+      - name: Resume verified run 44 complete ten-coordinate assembly
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-e3cb7147cc22aaf488b99d5acaaab5e062384e99-complete
+          key: c7-ten-${{ runner.os }}-a45c9224f7e5de2abf02bc2c9c9e952594004547-complete
+          fail-on-cache-miss: true
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -237,126 +117,6 @@ jobs:
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-complete
           restore-keys: |
             c7-ten-${{ runner.os }}-${{ github.sha }}-
-      - name: Compile ten-coordinate rectangular core
-        timeout-minutes: 25
-        run: lake build FalsifaiC7.TenSideCore
-      - name: Preserve rectangular core checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-core
-      - name: Compile exchange data
-        timeout-minutes: 10
-        run: lake build FalsifaiC7.TenSideData
-      - name: Preserve exact exchange data checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-data
-      - name: Verify finite insertion, deletion and pair checks
-        timeout-minutes: 20
-        run: lake build FalsifaiC7.TenSideFiniteBasic
-      - name: Preserve finite exchange checks
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-finite-basic
-      - name: Verify every insertion conflict fibre
-        timeout-minutes: 25
-        run: lake build FalsifaiC7.TenSideFinite
-      - name: Preserve fibre checks
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-finite
-      - name: Derive removal membership and insertion freshness
-        timeout-minutes: 10
-        run: lake build FalsifaiC7.TenSideMembership
-      - name: Preserve membership checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-membership
-      - name: Prove insertion independence
-        timeout-minutes: 10
-        run: lake build FalsifaiC7.TenSideAdded
-      - name: Preserve added checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-added
-      - name: Derive removal of every conflict
-        timeout-minutes: 10
-        run: lake build FalsifaiC7.TenSideConflicts
-      - name: Preserve conflicts checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-conflicts
-      - name: Prove exchanged side independence and cardinality
-        timeout-minutes: 10
-        run: lake build FalsifaiC7.TenSideExchange
-      - name: Preserve exchange checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-exchange
-      - name: Prove rectangular core avoidance
-        timeout-minutes: 15
-        run: lake build FalsifaiC7.TenSideAvoidCore
-      - name: Preserve avoid-core checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-avoid-core
-      - name: Verify changed-point avoidance
-        timeout-minutes: 15
-        run: lake build FalsifaiC7.TenSideAvoidChanges
-      - name: Preserve avoid-changes checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-avoid-changes
-      - name: Join exact ten-coordinate avoidance
-        timeout-minutes: 10
-        run: lake build FalsifaiC7.TenSide
-      - name: Preserve avoid-final checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-avoid-final
-      - name: Compile actual base and ordinary parity assembly
-        timeout-minutes: 20
-        run: lake build FalsifaiC7.AssemblyBase
-      - name: Preserve ordinary assembly checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-assembly-base
-      - name: Compile two-coordinate graph isomorphism and parity transport
-        timeout-minutes: 15
-        run: lake build FalsifaiC7.AssemblyTwoIso
-      - name: Preserve two-iso checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-two-iso
-      - name: Prove generic graph image transport
-        timeout-minutes: 15
-        run: lake build FalsifaiC7.AssemblyGraphTransport
-      - name: Preserve graph-transport checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-graph-transport
-      - name: Transport actual exchanged side and its exact counts
-        timeout-minutes: 15
-        run: lake build FalsifaiC7.AssemblySideTwo
-      - name: Preserve side-two checkpoint
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-side-two
       - name: Assemble and audit physical side proofs
         timeout-minutes: 20
         run: |
@@ -438,11 +198,12 @@ jobs:
             formalization/.lake/build
             formalization/.lake/packages/ShannonBounds/.lake/build
           key: c7-batches-${{ runner.os }}-d3beb7c3422d6d034d157d7f93ea8a9ef0b9e167-complete
-      - name: Resume verified run 40 end-to-end DAG
+      - name: Resume verified run 44 end-to-end DAG (only promote after confirmed complete audit)
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-dag-${{ runner.os }}-1e4dd233bfb4ada3c50cb738fb3856fdd11f544e-complete
+          key: c7-dag-${{ runner.os }}-a45c9224f7e5de2abf02bc2c9c9e952594004547-complete
+          fail-on-cache-miss: true
       - name: Restore verified assembly checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -467,6 +228,7 @@ jobs:
           python3 generate_physical_parity.py
           python3 generate_terminal_kernel.py
           python3 generate_physical_dag.py
+          node test_focused_axioms.cjs
       - name: Compile physical assembly and token transport
         timeout-minutes: 40
         run: |
@@ -509,12 +271,48 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-dag-${{ runner.os }}-${{ github.sha }}-tokens
+      - name: Check actual edge projection
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 13m lake build FalsifaiC7.GeneratedDAG.EdgePairs 2>&1 | tee /tmp/dag.log
+          if grep -q 'sorryAx' /tmp/dag.log; then exit 1; fi
+      - name: Preserve DAG edge-pairs checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-edge-pairs
+      - name: Pilot relation rows at low middle and high indices
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 38m lake build FalsifaiC7.GeneratedDAG.RelationRows0 FalsifaiC7.GeneratedDAG.RelationRows2 FalsifaiC7.GeneratedDAG.RelationRows5 2>&1 | tee /tmp/dag.log
+          if grep -q 'sorryAx' /tmp/dag.log; then exit 1; fi
+          bash focused_axioms.sh pilot
+      - name: Preserve DAG relation-pilot checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-relation-pilot
+      - name: Check remaining relation rows
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 58m lake build FalsifaiC7.GeneratedDAG.RelationRows1 FalsifaiC7.GeneratedDAG.RelationRows3 FalsifaiC7.GeneratedDAG.RelationRows4 2>&1 | tee /tmp/dag.log
+          if grep -q 'sorryAx' /tmp/dag.log; then exit 1; fi
+          bash focused_axioms.sh remaining
+      - name: Preserve DAG relation-all checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-dag-${{ runner.os }}-${{ github.sha }}-relation-all
       - name: Check actual recursive gadget realizations and positive token separations
-        timeout-minutes: 150
+        timeout-minutes: 30
         run: |
           set -o pipefail
-          lake build FalsifaiC7.GeneratedDAG.Realisation 2>&1 | tee /tmp/dag.log
+          timeout --kill-after=15s 28m lake build FalsifaiC7.GeneratedDAG.Realisation 2>&1 | tee /tmp/dag.log
           if grep -q 'sorryAx' /tmp/dag.log; then exit 1; fi
+          bash focused_axioms.sh relation
       - name: Preserve actual physical realization checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -566,4 +364,5 @@ jobs:
           set -o pipefail
           lake build FalsifaiC7.GeneratedDAG.Final 2>&1 | tee /tmp/final.log
           if grep -q 'sorryAx' /tmp/final.log; then exit 1; fi
+          bash focused_axioms.sh final
           echo "End-to-end development theorem built. Inspect the transitive axiom report before any registry submission."
