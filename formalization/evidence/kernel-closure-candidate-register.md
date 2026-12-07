@@ -27,3 +27,5 @@ Run46 failed in avoidance pilot only after checkpointed data/basic/filter/fibre 
 
 
 Run47 end-to-end seven native dependencies, 145/152 eliminated. Factor candidate 8d1f970de93146b0edb82a2c8c578d53371d6356 reconciled, five target pending Lean. Histogram and upstream scalar candidates remain separate. See run-47-factor-integration.md.
+
+Run48 deterministic dependent vector rewrite failure; repair via proposition congrArg/Eq.mp, exact partial cache required. No change to seven-native accepted endpoint. See integration ledger and run-48-factor-reflection-failure.log.

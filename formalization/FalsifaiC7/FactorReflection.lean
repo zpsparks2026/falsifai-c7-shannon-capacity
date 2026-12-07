@@ -96,8 +96,9 @@ theorem crossFromMask {l r : List Code} {labels : Vector (Vector Nat 7) 5}
         apply conflictBit sep7 labels c (codeDigits x c) (codeDigits y c) j
         · exact sep7_false_of_conflict x y hw c
         · have t := hjc.1 c
-          rw [hrow] at t
-          exact t
+          -- Abstract the entire row before transporting the dependent index proof.
+          exact Eq.mp (congrArg (fun row : Fin 5 → Fin 7 =>
+            labels[c.val][(row c).val].testBit j = true) hrow) t
     unfold crossMaskOK at hc
     have hh := List.all_eq_true.mp hc x hx
     have hz : rowMask r.length (columnsFromLabels sep7 labels) (codeDigits x) = 0 := by

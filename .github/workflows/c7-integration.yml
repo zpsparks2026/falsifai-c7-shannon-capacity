@@ -111,11 +111,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Recover Run47 complete ten-coordinate checkpoint
+      - name: Recover Run48 partial factor checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-520bd6c0b39619e0aa81d7a2faa61f32a8e9292e-complete
+          key: c7-ten-${{ runner.os }}-ebe42176c546ae50f3997a85dbda09e65c7f620f-partial-1
           fail-on-cache-miss: true
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830

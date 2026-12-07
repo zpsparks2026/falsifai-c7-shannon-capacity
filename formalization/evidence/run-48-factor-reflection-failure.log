@@ -1,0 +1,45 @@
+2026-12-07T09:06:35.7521724Z error: FalsifaiC7/FactorReflection.lean:99:14: Tactic `rewrite` failed: motive is not type correct:
+2026-12-07T09:06:35.7522205Z   fun _a => labels[↑c][↑(_a c)].testBit ↑jf = true
+2026-12-07T09:06:35.7522489Z Error: Application type mismatch: The argument
+2026-12-07T09:06:35.7522761Z   coverCheck._proof_2 (rowsOfCodes r) jf c
+2026-12-07T09:06:35.7522996Z has type
+2026-12-07T09:06:35.7523214Z   ↑((rowsOfCodes r)[↑jf] c) < 7
+2026-12-07T09:06:35.7523433Z but is expected to have type
+2026-12-07T09:06:35.7523652Z   ↑(_a c) < 7
+2026-12-07T09:06:35.7523823Z in the application
+2026-12-07T09:06:35.7524044Z   labels[↑c][↑(_a c)]
+2026-12-07T09:06:35.7524154Z 
+2026-12-07T09:06:35.7525526Z Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+2026-12-07T09:06:35.7526883Z 
+2026-12-07T09:06:35.7527764Z Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+2026-12-07T09:06:35.7528685Z 
+2026-12-07T09:06:35.7528753Z case a.hb
+2026-12-07T09:06:35.7528922Z l r : List BaseC7.Code
+2026-12-07T09:06:35.7529166Z labels : Vector (Vector ℕ 7) 5
+2026-12-07T09:06:35.7529406Z h : RangeOK sep7 (rowsOfCodes r) labels 0 r.length
+2026-12-07T09:06:35.7529710Z hc : crossMaskOK l r (columnsFromLabels sep7 labels) = true
+2026-12-07T09:06:35.7529984Z x : BaseC7.Code
+2026-12-07T09:06:35.7530174Z hx : x ∈ l
+2026-12-07T09:06:35.7530331Z y : BaseC7.Code
+2026-12-07T09:06:35.7530516Z hy : y ∈ r
+2026-12-07T09:06:35.7530810Z hw : wconf x y = true
+2026-12-07T09:06:35.7531045Z j : ℕ
+2026-12-07T09:06:35.7531202Z hj : j < r.length
+2026-12-07T09:06:35.7531373Z hyj : r[j] = y
+2026-12-07T09:06:35.7531576Z jf : Fin r.length := ⟨j, hj⟩
+2026-12-07T09:06:35.7531786Z hjc :
+2026-12-07T09:06:35.7532437Z   (∀ (c : Fin 5), labels[↑c][↑((rowsOfCodes r)[↑jf] c)].testBit ↑jf = true) ∧
+2026-12-07T09:06:35.7532902Z     rowMask r.length (columnsFromLabels sep7 labels) (rowsOfCodes r)[↑jf] = 2 ^ ↑jf
+2026-12-07T09:06:35.7533279Z hrow : (rowsOfCodes r)[↑jf] = codeDigits y
+2026-12-07T09:06:35.7533509Z c : Fin 5
+2026-12-07T09:06:35.7533739Z a✝ : c ∈ List.finRange 5
+2026-12-07T09:06:35.7534036Z t : labels[↑c][↑((rowsOfCodes r)[↑jf] c)].testBit ↑jf = true
+2026-12-07T09:06:35.7534375Z ⊢ labels[↑c][↑(codeDigits y c)].testBit j = true
+2026-12-07T09:06:35.7534958Z info: FalsifaiC7/FactorReflection.lean:108:0: 'FalsifaiC7.FactorReflection.sep7_false_of_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T09:06:35.7535749Z info: FalsifaiC7/FactorReflection.lean:109:0: 'FalsifaiC7.FactorReflection.pairwiseOK_of_mem' depends on axioms: [propext, Quot.sound]
+2026-12-07T09:06:35.7536553Z info: FalsifaiC7/FactorReflection.lean:110:0: 'FalsifaiC7.FactorReflection.independentFromRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T09:06:35.7537545Z info: FalsifaiC7/FactorReflection.lean:111:0: 'FalsifaiC7.FactorReflection.crossFromMask' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-07T09:06:35.7538093Z error: Lean exited with code 1
+2026-12-07T09:06:12.9551668Z Cache restored from key: c7-ten-Linux-520bd6c0b39619e0aa81d7a2faa61f32a8e9292e-complete
+2026-12-07T09:07:35.2476057Z Sent 18613193 of 18613193 (100.0%), 32.6 MBs/sec
+2026-12-07T09:07:35.3903168Z Cache saved with key: c7-ten-Linux-ebe42176c546ae50f3997a85dbda09e65c7f620f-partial-1
