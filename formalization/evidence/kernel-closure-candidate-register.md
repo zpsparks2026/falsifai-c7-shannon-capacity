@@ -15,3 +15,6 @@ Start 1d9d7fac59d4d5a047b19c0e6918b861ddf6bf09; policy v1.2 reviewed. Run40 comp
 
 
 Run43 correction (2026-12-07 UTC): 427 Side9 reports standard axioms, 370 saved; exact resume in integration ledger. Relation batching/audit candidate chain 694a1b46e99931df507898c3c97b1db331869170 → 6210b63ec5bc7fdf6dd168d93b6f6d86a5177aa6 → e39c001e913cf26532d7f5cd1cb58c6536044c43 remains detached, no CI or Governor acceptance. Reconcile after full endpoint audit.
+
+
+Run44 (2026-12-07 UTC): full endpoint success, 15 exact native assumptions (137/152 eliminated), evidence/run-44-final-axioms.log. Relation candidate 261c084f9a1ebb7ec43369789ad921e8128b3828 is the next isolated integration; exchange candidate 7cb278747cc9cdc3bce8d7b80895fadcee105ec4 targets seven additional assumptions, remains uncompiled and separate. All other register entries remain provisional.

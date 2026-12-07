@@ -1,0 +1,21 @@
+Run 47761783868 / final job 146453582313 / commit a45c9224f7e5de2abf02bc2c9c9e952594004547
+Exact compiler excerpt (last endpoint report):
+2026-12-07T06:52:55.1579041Z info: FalsifaiC7/GeneratedDAG/Final.lean:10:0: 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-07T06:52:55.1579680Z  Classical.choice,
+2026-12-07T06:52:55.1579934Z  Quot.sound,
+2026-12-07T06:52:55.1580251Z  FactorMasks.histMatches._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1580838Z  Factors.allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1581392Z  Factors.crossChecks._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1581811Z  relationMatches._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1582337Z  TenSide.addCard._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1583262Z  TenSide.addFarCard._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1584324Z  TenSide.addedOK._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1585247Z  TenSide.allFibresOK._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1585786Z  TenSide.dropCard._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1586368Z  TenSide.dropFarCard._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1586950Z  TenSide.dropOK._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1587482Z  TenSide.tHistMatches._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1588402Z  BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1589209Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T06:52:55.1589827Z  BaseC7.sconf_symm._native.native_decide.ax_1_1]
+2026-12-07T06:52:55.1639054Z Build completed successfully (4805 jobs).
