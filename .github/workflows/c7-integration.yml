@@ -352,11 +352,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Recover Run54 complete three-native checkpoint
+      - name: Recover Run55 scalar-overlay partial checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-b2491852127df70a732ae0031f0bc7faff175892-complete
+          key: c7-ten-${{ runner.os }}-946d23cdc76fc8d744a7e7c32a742d3d10758070-partial-1
           fail-on-cache-miss: true
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -381,28 +381,64 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-reflection
-      - name: Verify factor pilot
+      - name: Verify factor-pilot in recoverable stages
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor0 FalsifaiC7.FactorKernel.Cross0 2>&1 | tee /tmp/factor-pilot.log
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Cross0 2>&1 | tee /tmp/factor-pilot.log
           if grep -q 'sorryAx' /tmp/factor-pilot.log; then exit 1; fi
-      - name: Preserve factor pilot checkpoint
+      - name: Preserve factor-pilot checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-pilot
-      - name: Verify factor rows-a
+      - name: Verify factor-rows-a-small in recoverable stages
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor1 FalsifaiC7.FactorKernel.Factor2 FalsifaiC7.FactorKernel.Factor3 FalsifaiC7.FactorKernel.Factor5 FalsifaiC7.FactorKernel.Factor6 FalsifaiC7.FactorKernel.Factor7 2>&1 | tee /tmp/factor-rows-a.log
-          if grep -q 'sorryAx' /tmp/factor-rows-a.log; then exit 1; fi
-      - name: Preserve factor rows-a checkpoint
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor2 FalsifaiC7.FactorKernel.Factor3 FalsifaiC7.FactorKernel.Factor5 FalsifaiC7.FactorKernel.Factor6 2>&1 | tee /tmp/factor-rows-a-small.log
+          if grep -q 'sorryAx' /tmp/factor-rows-a-small.log; then exit 1; fi
+      - name: Preserve factor-rows-a-small checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-a
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-a-small
+      - name: Verify factor-rows-0 in recoverable stages
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor0 2>&1 | tee /tmp/factor-rows-0.log
+          if grep -q 'sorryAx' /tmp/factor-rows-0.log; then exit 1; fi
+          if grep -E 'FactorKernel/Factor0Range[0-9]+\.lean:.*part0_' /tmp/factor-rows-0.log | grep -q 'native_decide\.ax_'; then exit 1; fi
+      - name: Preserve factor-rows-0 checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-0
+      - name: Verify factor-rows-1 in recoverable stages
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor1 2>&1 | tee /tmp/factor-rows-1.log
+          if grep -q 'sorryAx' /tmp/factor-rows-1.log; then exit 1; fi
+          if grep -E 'FactorKernel/Factor1Range[0-9]+\.lean:.*part1_' /tmp/factor-rows-1.log | grep -q 'native_decide\.ax_'; then exit 1; fi
+      - name: Preserve factor-rows-1 checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-1
+      - name: Verify factor-rows-7 in recoverable stages
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor7 2>&1 | tee /tmp/factor-rows-7.log
+          if grep -q 'sorryAx' /tmp/factor-rows-7.log; then exit 1; fi
+          if grep -E 'FactorKernel/Factor7Range[0-9]+\.lean:.*part7_' /tmp/factor-rows-7.log | grep -q 'native_decide\.ax_'; then exit 1; fi
+      - name: Preserve factor-rows-7 checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-7
       - name: Verify factor rows-b8 in independently recoverable ranges
         timeout-minutes: 20
         run: |

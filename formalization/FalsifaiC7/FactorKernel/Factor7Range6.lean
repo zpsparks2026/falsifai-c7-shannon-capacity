@@ -1,0 +1,22 @@
+import FalsifaiC7.FactorKernel.Factor7Data
+
+namespace FalsifaiC7.FactorKernel
+open ShannonBounds ShannonBounds.BaseC7 FalsifaiC7.Factors
+open FalsifaiC7.FactorReflection FalsifaiC7.BatchCheck FalsifaiC7.FastCheck
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 64000000
+set_option synthInstance.maxSize 8000
+
+private theorem check7_6 : checkRange sep7 (rowsOfCodes (factorLists 7)) labels7 192 32 (by decide) = true := by
+  unfold checkRange
+  rw [columnsEq7]
+  apply List.all_eq_true.mpr
+  intro t ht
+  clear ht
+  fin_cases t <;>
+    simp only [checkAt, Bool.and_eq_true, Nat.beq_eq_true_eq] <;>
+    constructor <;> decide +kernel
+theorem part7_6 : RangeOK sep7 (rowsOfCodes (factorLists 7)) labels7 192 224 :=
+  checkRange_sound sep7 (rowsOfCodes (factorLists 7)) labels7 192 32 (by decide) check7_6
+#print axioms part7_6
+end FalsifaiC7.FactorKernel
