@@ -1,4 +1,4 @@
-import FalsifaiC7.TenSideAvoidCore
+import FalsifaiC7.TenSideAvoidList
 
 namespace FalsifaiC7.TenSide
 open ShannonBounds SimpleGraph FalsifaiC7.Factors FalsifaiC7.FactorMasks
@@ -12,12 +12,10 @@ set_option synthInstance.maxSize 8000
 set_option linter.constructorNameAsVariable false
 
 theorem dropFarCard : (far G10 drops evenPair).card = 120 := by
-  rw [farPair]
-  native_decide
+  exact dropFarCardChecked
 
 theorem addFarCard : (far G10 adds evenPair).card = 152 := by
-  rw [farPair]
-  native_decide
+  exact addFarCardChecked
 
 
 #print axioms dropFarCard

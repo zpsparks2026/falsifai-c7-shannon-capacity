@@ -26,3 +26,12 @@ test("missing one row rejected",()=>rejects(()=>verify(modes.pilot.names.slice(1
 test("all row checks accepted",()=>Object.keys(verify([...modes.pilot.names,...modes.remaining.names].map(n=>rr(n,allowed14)).join("\n"),[...modes.pilot.names,...modes.remaining.names],allowed14)).length===87);
 test("explicit type checks and full names",()=>leanSource("final").includes(modes.final.example)&&leanSource("relation").includes(modes.relation.example)&&leanSource("final").includes("set_option pp.fullNames true"));
 console.log(JSON.stringify({passed:tested.length,tested},null,2));
+
+// Exchange-specific gates, after the original tests.
+const exchangeNames=modes.exchange.names, exchangeAllowed=modes.exchange.allowed;
+test("exchange target exactly seven known native assumptions",()=>exchangeAllowed.filter(x=>x.includes(nativeSuffix)).length===7);
+test("all eight original exchange declarations audited",()=>exchangeNames.length===8&&Object.keys(verify(exchangeNames.map(n=>rr(n,exchangeAllowed)).join("\n"),exchangeNames,exchangeAllowed)).length===8);
+test("unreplaced exchange assumption rejected",()=>rejects(()=>verify(rr(finalName,allowed14),[finalName],modes["exchange-final"].allowed)));
+test("exchange final target accepted",()=>Object.values(verify(rr(finalName,exchangeAllowed),[finalName],modes["exchange-final"].allowed))[0].length===10);
+test("freshness proof cannot hide native assumption",()=>rejects(()=>verify(rr(exchangeNames[7],["FalsifaiC7.TenSide.freshOK._native.native_decide.ax_1_1"]),[exchangeNames[7]],exchangeAllowed)));
+console.log(JSON.stringify({passed:tested.length,tested},null,2));

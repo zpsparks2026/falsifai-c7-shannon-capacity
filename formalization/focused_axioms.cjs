@@ -271,6 +271,54 @@ const modes = {
       "FalsifaiC7.GeneratedDAG.relationMatches._native.native_decide.ax_1_1"
     ],
     "example": "open ShannonBounds SimpleGraph\nexample : (3.258840743626256307481363428131 : ℝ) < shannonCapacity (cycleGraph 7) := FalsifaiC7.GeneratedDAG.c7LowerBound"
+  },
+  "exchange": {
+    "imports": [
+      "FalsifaiC7.TenSide"
+    ],
+    "names": [
+      "FalsifaiC7.TenSide.addCard",
+      "FalsifaiC7.TenSide.addFarCard",
+      "FalsifaiC7.TenSide.addedOK",
+      "FalsifaiC7.TenSide.allFibresOK",
+      "FalsifaiC7.TenSide.dropCard",
+      "FalsifaiC7.TenSide.dropFarCard",
+      "FalsifaiC7.TenSide.dropOK",
+      "FalsifaiC7.TenSide.freshOK"
+    ],
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+      "FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1",
+      "FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1",
+      "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1"
+    ]
+  },
+  "exchange-final": {
+    "imports": [
+      "FalsifaiC7.GeneratedDAG.Final"
+    ],
+    "names": [
+      "FalsifaiC7.GeneratedDAG.c7LowerBound"
+    ],
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+      "FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1",
+      "FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1",
+      "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1"
+    ],
+    "example": "open ShannonBounds SimpleGraph\nexample : (3.258840743626256307481363428131 : ℝ) < shannonCapacity (cycleGraph 7) := FalsifaiC7.GeneratedDAG.c7LowerBound"
   }
 };
 function parse(raw) {
