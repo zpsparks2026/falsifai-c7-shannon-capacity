@@ -335,11 +335,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 41 complete ten-coordinate assembly
+      - name: Resume verified run 42 complete ten-coordinate assembly
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-9beada78fe2dd7240a2cd164b8d379b1e557b5fc-complete
+          key: c7-ten-${{ runner.os }}-1d9d7fac59d4d5a047b19c0e6918b861ddf6bf09-complete
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:

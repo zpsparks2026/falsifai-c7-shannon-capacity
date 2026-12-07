@@ -1,0 +1,14 @@
+# Remaining kernel-closure candidate register (2026-12-06 CST)
+
+Start 1d9d7fac59d4d5a047b19c0e6918b861ddf6bf09; policy v1.2 reviewed. Run40 complete endpoint: 20 native dependencies; Run41 five local replacements verified, Run42 full ten assembly passed but parity parser regression precluded endpoint audit. Target 15 pending full audit. Repaired source reader is the only mathematical pipeline repair promoted now; no new candidate proof dispatch. All the following are detached UNCOMPILED candidates and must be reconciled with the live branch, prior accepted obligations, source changes, and budget before integrating; they are not proof acceptance or native verdicts.
+
+| Target after five local replacements | Count | Exact candidate commit |
+| --- | ---: | --- |
+| dropCard, addCard, dropFarCard, addFarCard | 4 | 1c864fe6def7db7235265f12f633053b4726e201 |
+| relationMatches | 1 | 5fc84b0d434e28cf58abccdb9a87390033fd5eda (replay child cba14927845a300706c6d7397d7f61df6555f50c) |
+| allIndependentChecks, crossChecks | 2 | 5df78fead14df0e4b6a90c7d8996483d706e8d22 |
+| dropOK, addedOK, allFibresOK | 3 | 6a1ac809d03bc8299610f1e9970e539cd23aab81 |
+| sconf_symm, sconf_refl, sconf_iff_conflict | 3 | d871f7ecaa658d1d7974d6bd309faef90b6d923c |
+| histMatches, tHistMatches | 2 | 1f3ae5eae6d31ff97e7056ea05150d77cb85fe31 |
+
+15 total projected remaining names, not a new compiler verdict. First three inherited scalar assumptions are two BaseC7Data proofs and one CycleC7 proof; overlay is not applied or wired. All 15 have candidate source-level replacements; several share imports and exact irreducible exchange data, so merge only coherent portions, not blindly cherry-pick conflicting siblings. Candidates may require repairs, additional symbolic methods or resource reorientation. Priority: restore Run42 verified ten complete checkpoint and Run40 existing parity/terminal caches (Lake validates imports). Complete corrected parity preflight, shared gate, all staged parity, DAG and final audit; then rank low-invalidation downstream relation and exchange before more foundational FactorData/histogram and last upstream overlay. Validate each candidate in a bounded pilot, then full transitive endpoint. Avoid rebuilding full certificates merely to test isolated lemmas. All 22,001 rectangles, 242,011,000 pairs, 700-coordinate strict bound, original obligations, ceilings and sources unchanged. Native falsIF.ai validation and Governor dispositions outstanding; no accessible authorized direct receipt, human-mediated route still needed. No main, registry, submission, upstream writes or new spending.
