@@ -1,0 +1,76 @@
+name: C7 X002 kernel stage 1
+on:
+  push:
+    branches: ["formalization/c7-x002-kernel"]
+    paths:
+      - ".github/workflows/c7-x002-kernel.yml"
+      - "formalization/generate_x002_factors.py"
+      - "formalization/FalsifaiC7/X002/Endpoint.lean"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: c7-x002-kernel-stage1
+  cancel-in-progress: false
+jobs:
+  factor-and-endpoint:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [FactorGroup0, FactorGroup1, FactorGroup2, FactorGroup3, Endpoint]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify frozen X002 input and generate obligations
+        run: |
+          set -euo pipefail
+          python3 -m py_compile generate_x002_factors.py
+          python3 generate_x002_factors.py
+      - name: Install pinned Lean
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned upstream dependencies and scalar proof overlay
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+          node test_focused_axioms.cjs
+          bash evidence/scalar_overlay_gate.sh
+      - name: Actual kernel build and axiom audit
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          lake build "FalsifaiC7.X002.$TARGET" 2>&1 | tee "/tmp/x002-$TARGET.log"
+          lake env lean "FalsifaiC7/X002/$TARGET.lean" 2>&1 | tee "/tmp/x002-$TARGET-axioms.log"
+          python3 - "$TARGET" <<'PY'
+          import re,sys,pathlib
+          t=sys.argv[1]
+          s=pathlib.Path("/tmp/x002-"+t+"-axioms.log").read_text()
+          names=["cardinalityImproves","rootBracket","innerBracket","capacity_of_indepNum"] if t=="Endpoint" else ["group"+t[-1]]
+          for name in names:
+              lines=[l for l in s.splitlines() if name+"'" in l and ("depends on axioms:" in l or "does not depend on any axioms" in l)]
+              assert lines, (name,s[-2000:])
+              for l in lines:
+                  a=re.search(r"\[([^\]]*)\]",l)
+                  if a: assert set(x.strip() for x in a[1].split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, l
+          print("Standard-only checked stage-one obligations; not full X002 capacity proof.")
+          PY
+      - name: Preserve exact stage evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x002-stage1-${{ matrix.target }}
+          path: |
+            /tmp/x002-*.log
+            formalization/FalsifaiC7/X002/
+          retention-days: 30
