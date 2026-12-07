@@ -1,0 +1,88 @@
+name: C7 X002 kernel stage 2
+on:
+  push:
+    branches: ["formalization/c7-x002-kernel"]
+    paths:
+      - ".github/workflows/c7-x002-geometry.yml"
+      - "formalization/generate_x002_cross.py"
+      - "formalization/generate_x002_histograms.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: c7-x002-kernel-stage1
+  cancel-in-progress: false
+jobs:
+  geometry:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        target: [CrossGroup0, CrossGroup1, CrossGroup2, CrossGroup3, CrossGroup4, CrossGroup5, CrossGroup6, CrossGroup7, HistGroup0, HistGroup1, HistGroup2, HistGroup3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Generate exact factor and cross and histogram obligations
+        run: |
+          set -euo pipefail
+          python3 -m py_compile generate_x002_factors.py generate_x002_cross.py generate_x002_histograms.py
+          python3 generate_x002_cross.py
+          python3 generate_x002_histograms.py
+      - name: Install pinned Lean
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and proof-only overlay
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Restore prior unchanged kernel-certified base if available
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-b2ae7f442118525b77c1ab676b580012e70fb5d8-complete
+      - name: Audit and rebuild upstream scalar lemmas
+        run: |
+          node test_focused_axioms.cjs
+          bash evidence/scalar_overlay_gate.sh
+      - name: Kernel build and transitive axiom audit
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          lake build "FalsifaiC7.X002.$TARGET" 2>&1 | tee "/tmp/x002-$TARGET.log"
+          lake env lean "FalsifaiC7/X002/$TARGET.lean" 2>&1 | tee "/tmp/x002-$TARGET-axioms.log"
+          python3 - "$TARGET" <<'PY'
+          import re,sys,pathlib
+          t=sys.argv[1]
+          s=pathlib.Path("/tmp/x002-"+t+"-axioms.log").read_text()
+          name=t[0].lower()+t[1:]
+          lines=[l for l in s.splitlines() if name+"'" in l and ("depends on axioms:" in l or "does not depend on any axioms" in l)]
+          assert lines, (name,s[-2000:])
+          for l in lines:
+              a=re.search(r"\[([^\]]*)\]",l)
+              if a: assert set(x.strip() for x in a[1].split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},l
+          print("Kernel-only X002 geometry subgroup verified; not a final capacity theorem.")
+          PY
+      - name: Save source-matched proof checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-geometry-${{ github.sha }}-${{ matrix.target }}
+      - name: Preserve compiler and axiom evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x002-stage2-${{ matrix.target }}
+          path: /tmp/x002-*.log
+          if-no-files-found: warn
+          retention-days: 30
