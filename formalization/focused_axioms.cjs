@@ -362,6 +362,12 @@ const modes = {
 const scalarAllowed = modes["factor-final"].allowed.filter(x => !x.includes("histMatches._native") && !x.includes("tHistMatches._native"));
 modes.histogram = {imports:["FalsifaiC7.FactorMasks","FalsifaiC7.TenSideAvoidCore"],names:["FalsifaiC7.FactorMasks.histMatches","FalsifaiC7.TenSide.tHistMatches"],allowed:scalarAllowed};
 modes["histogram-final"] = {...modes["factor-final"],allowed:scalarAllowed};
+// Final inherited scalar proof and exact standard-axiom endpoint gates.
+const kernelAllowed = ["propext","Classical.choice","Quot.sound"];
+modes.scalar = {imports:["ShannonBounds.CycleC7"],names:["ShannonBounds.BaseC7.sconf_symm","ShannonBounds.BaseC7.sconf_refl","ShannonBounds.BaseC7.sconf_iff_conflict"],allowed:kernelAllowed,example:"open ShannonBounds ShannonBounds.BaseC7\nexample : ∀ a < 7, ∀ b < 7, sconf a b = sconf b a := sconf_symm\nexample : ∀ a < 7, sconf a a = true := sconf_refl\nexample (a b : Fin 7) : sconf a.val b.val = true ↔ conflict Cyc7 a b := sconf_iff_conflict a b"};
+modes["kernel-final"] = {...modes["factor-final"],allowed:kernelAllowed};
+// Scalar-overlay build uses standard-only intermediate audits too. Historical modes unchanged.
+for (const name of ["factor","histogram","exchange","pilot","remaining","relation"]) modes["kernel-"+name] = {...modes[name],allowed:kernelAllowed};
 function parse(raw) {
   const clean=raw.replace(/^\d{4}-\d\d-\d\dT[0-9:.]+Z[ \t]?/gm,"").replace(/\x1b\[[0-9;]*m/g,"");
   const out=new Map();

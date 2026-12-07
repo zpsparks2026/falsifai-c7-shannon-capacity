@@ -1,0 +1,7 @@
+2026-12-07T14:43:22.0269347Z Build completed successfully (5035 jobs).
+2026-12-07T14:43:25.4370431Z 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-07T14:43:25.4378013Z  Classical.choice,
+2026-12-07T14:43:25.4380043Z  Quot.sound,
+2026-12-07T14:43:25.4380531Z  ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-07T14:43:25.4381246Z  ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T14:43:25.4381898Z  ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1]

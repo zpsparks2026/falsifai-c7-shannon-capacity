@@ -1,0 +1,114 @@
+{
+  "root": "FalsifaiC7.GeneratedTerminal.Final (generated-root stand-in; static source audit only)",
+  "modules": {
+    "FalsifaiC7.GeneratedTerminal.Final": {
+      "sha": "test-only",
+      "imports": [
+        "FalsifaiC7.BatchCheck",
+        "FalsifaiC7.TerminalBridge"
+      ]
+    },
+    "FalsifaiC7.BatchCheck": {
+      "sha": "f1290e67ff6b2aedc83fcc6d8152e98ab9cd0765",
+      "imports": [
+        "FalsifaiC7.FastCheck",
+        "Mathlib.Tactic"
+      ]
+    },
+    "FalsifaiC7.FastCheck": {
+      "sha": "03e044b058ca0d285faaac36cef58be7d7b6a0f6",
+      "imports": [
+        "FalsifaiC7.WordCheck",
+        "Init.Data.Nat.Bitwise.Lemmas",
+        "Init.Data.Vector.OfFn",
+        "Mathlib.Data.List.Nodup"
+      ]
+    },
+    "FalsifaiC7.WordCheck": {
+      "sha": "2f651751b8e293198552b437f8c80293c8be16ee",
+      "imports": [
+        "ShannonBounds.Layered",
+        "Mathlib.Tactic"
+      ]
+    },
+    "ShannonBounds.Layered": {
+      "sha": "9666aed76b94faadc6d5e46e37814e5961be464f",
+      "imports": [
+        "ShannonBounds.Lift",
+        "ShannonBounds.Defs",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    "ShannonBounds.Lift": {
+      "sha": "f280cad77f7964f9ca0c9a7eb7dd66482eb40647",
+      "imports": [
+        "Mathlib.Combinatorics.SimpleGraph.Clique",
+        "Mathlib.Combinatorics.SimpleGraph.Finite",
+        "Mathlib.Data.Finset.Prod"
+      ]
+    },
+    "ShannonBounds.Defs": {
+      "sha": "28dc8aaac8156d6f555b37c96978efd3d047d8e0",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Combinatorics.SimpleGraph.Basic",
+        "Mathlib.Combinatorics.SimpleGraph.Maps",
+        "Mathlib.Combinatorics.SimpleGraph.Finite",
+        "Mathlib.Combinatorics.SimpleGraph.Clique",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    "FalsifaiC7.TerminalBridge": {
+      "sha": "9e276f665e22d84cb787e1735d1ff5f7bf152412",
+      "imports": [
+        "FalsifaiC7.Endpoint",
+        "ShannonBounds.Layered"
+      ]
+    },
+    "FalsifaiC7.Endpoint": {
+      "sha": "7fe22a887eccf6ea14659d18c26cc55823b062c1",
+      "imports": [
+        "ShannonBounds.Decimal",
+        "Mathlib.Combinatorics.SimpleGraph.Circulant"
+      ]
+    },
+    "ShannonBounds.Decimal": {
+      "sha": "b94f4f911d1b63851c52cca563ac2d25ad63b9b0",
+      "imports": [
+        "ShannonBounds.Defs"
+      ]
+    }
+  },
+  "external": [
+    "Init.Data.Nat.Bitwise.Lemmas",
+    "Init.Data.Vector.OfFn",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "Mathlib.Combinatorics.SimpleGraph.Circulant",
+    "Mathlib.Combinatorics.SimpleGraph.Clique",
+    "Mathlib.Combinatorics.SimpleGraph.Finite",
+    "Mathlib.Combinatorics.SimpleGraph.Maps",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.List.Nodup",
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.Tactic",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "pinnedScalarModulesExcluded": true,
+  "tests": [
+    "exact static boundary and all four pinned upstream blobs",
+    "reject direct scalar module",
+    "reject transitive scalar module",
+    "reject altered pinned dependency",
+    "reject missing generated module",
+    "nested block comments and multiple imports",
+    "reject malformed import",
+    "ignore declaration body"
+  ],
+  "firstFailure": "Init.Data.Nat.Bitwise.Lemmas not allowed by first draft; recognized core namespaces; all tests rerun",
+  "run": 47838118598,
+  "live": "b2491852127df70a732ae0031f0bc7faff175892",
+  "pin": "aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65"
+}

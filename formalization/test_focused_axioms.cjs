@@ -53,3 +53,16 @@ test("histogram endpoint accepts exact three",()=>Object.values(verify(rr(finalN
 test("both histogram proof reports required",()=>rejects(()=>verify(rr(modes.histogram.names[0],standard),modes.histogram.names,histAllowed)));
 test("both histogram proofs accept standard only",()=>Object.keys(verify(modes.histogram.names.map(n=>rr(n,standard)).join("\n"),modes.histogram.names,histAllowed)).length===2);
 console.log(JSON.stringify({passed:tested.length,tested},null,2));
+
+// Final scalar and kernel-only gates.
+const kernelAllowed=modes["kernel-final"].allowed;
+test("kernel final allows standard axioms only",()=>JSON.stringify(kernelAllowed)===JSON.stringify(standard));
+test("kernel endpoint rejects all inherited scalar assumptions",()=>rejects(()=>verify(rr(finalName,histAllowed),[finalName],kernelAllowed)));
+test("kernel endpoint accepts exact standard axioms",()=>Object.values(verify(rr(finalName,standard),[finalName],kernelAllowed))[0].length===3);
+test("scalar gate requires all three original proof reports",()=>modes.scalar.names.length===3&&rejects(()=>verify(rr(modes.scalar.names[0],standard),modes.scalar.names,kernelAllowed)));
+test("scalar gate rejects original native proof",()=>rejects(()=>verify(rr(modes.scalar.names[0],["ShannonBounds.BaseC7.sconf_symm"+nativeSuffix]),modes.scalar.names,kernelAllowed)));
+test("scalar gate accepts all three standard-only reports",()=>Object.keys(verify(modes.scalar.names.map(n=>rr(n,standard)).join("\n"),modes.scalar.names,kernelAllowed)).length===3);
+test("kernel final retains exact strict lower bound type",()=>modes["kernel-final"].example===modes["factor-final"].example&&leanSource("kernel-final").includes("3.258840743626256307481363428131"));
+console.log(JSON.stringify({passed:tested.length,tested},null,2));
+
+for (const n of ['factor','histogram','exchange','pilot','remaining','relation']) { const mode = require('./focused_axioms.cjs').modes['kernel-'+n]; if (mode.allowed.length!==3 || mode.allowed.some(a=>a.includes('native_decide'))) throw Error('unsafe kernel intermediate '+n); }
