@@ -82,6 +82,8 @@ for i,f in enumerate(F):
                  "  simp only [List.map_cons, List.map_nil, "+", ".join(names)+"]"]
     body += [f"private theorem allMasks{i} : (Factor{i}.pts.map (fun x => histogramMask (sigma x))) = {masks(xs)} := by",
              "  calc",
+             f"    _ = (Factor{i}.pts.map sigma).map histogramMask := by",
+             "      simp only [List.map_map, Function.comp_def]",
              f"    _ = ({typed(xs)}).map histogramMask := by",
              f"      exact congrArg (List.map histogramMask) image{i}",
              "    _ = _ := by",
