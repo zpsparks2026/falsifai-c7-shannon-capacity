@@ -1,0 +1,60 @@
+2026-12-07T08:41:29.0864873Z ℹ [4870/4870] Built FalsifaiC7.GeneratedDAG.Final (2.7s)
+2026-12-07T08:41:29.0865506Z info: FalsifaiC7/GeneratedDAG/Final.lean:10:0: 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-07T08:41:29.0865891Z  Classical.choice,
+2026-12-07T08:41:29.0866064Z  Quot.sound,
+2026-12-07T08:41:29.0866271Z  FactorMasks.histMatches._native.native_decide.ax_1_1,
+2026-12-07T08:41:29.0866579Z  Factors.allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-07T08:41:29.0866881Z  Factors.crossChecks._native.native_decide.ax_1_1,
+2026-12-07T08:41:29.0867148Z  TenSide.tHistMatches._native.native_decide.ax_1_1,
+2026-12-07T08:41:29.0867431Z  BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-07T08:41:29.0867701Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T08:41:29.0867948Z  BaseC7.sconf_symm._native.native_decide.ax_1_1]
+2026-12-07T08:41:29.1007622Z Build completed successfully (4870 jobs).
+2026-12-07T08:41:33.9784745Z 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-07T08:41:33.9794490Z  Classical.choice,
+2026-12-07T08:41:33.9794724Z  Quot.sound,
+2026-12-07T08:41:33.9795047Z  FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1,
+2026-12-07T08:41:33.9795514Z  FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-07T08:41:33.9795978Z  FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1,
+2026-12-07T08:41:33.9796346Z  FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1,
+2026-12-07T08:41:33.9796700Z  ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-07T08:41:33.9797061Z  ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T08:41:33.9797455Z  ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1]
+2026-12-07T08:41:34.2697778Z {
+2026-12-07T08:41:34.2698133Z   "mode": "exchange-final",
+2026-12-07T08:41:34.2698414Z   "reports": 1,
+2026-12-07T08:41:34.2698604Z   "nativeAssumptions": [
+2026-12-07T08:41:34.2698933Z     "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2699333Z     "FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2699693Z     "FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2700073Z     "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2700436Z     "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2700778Z     "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2701110Z     "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1"
+2026-12-07T08:41:34.2701366Z   ],
+2026-12-07T08:41:34.2701511Z   "axioms": [
+2026-12-07T08:41:34.2701682Z     "Classical.choice",
+2026-12-07T08:41:34.2701951Z     "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2702316Z     "FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2703041Z     "FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2703423Z     "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2703697Z     "Quot.sound",
+2026-12-07T08:41:34.2704211Z     "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2704559Z     "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2704888Z     "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1",
+2026-12-07T08:41:34.2705144Z     "propext"
+2026-12-07T08:41:34.2705305Z   ]
+2026-12-07T08:41:34.2705457Z }
+2026-12-07T08:41:34.2752679Z End-to-end development theorem built. Inspect the transitive axiom report before any registry submission.
+
+Run47 ten checkpoint receipts:
+2026-12-07T08:24:45.5680974Z Cache restored from key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-partial-1
+2026-12-07T08:25:45.6027195Z Build completed successfully (3077 jobs).
+2026-12-07T08:25:49.8894007Z Build completed successfully (3087 jobs).
+2026-12-07T08:25:51.1597995Z Cache saved with key: c7-ten-Linux-520bd6c0b39619e0aa81d7a2faa61f32a8e9292e-exchange-avoid-pilot
+2026-12-07T08:25:57.6514592Z Build completed successfully (3089 jobs).
+2026-12-07T08:25:59.0311577Z Cache saved with key: c7-ten-Linux-520bd6c0b39619e0aa81d7a2faa61f32a8e9292e-exchange-avoid-remaining-1
+2026-12-07T08:26:50.9893258Z Build completed successfully (3100 jobs).
+2026-12-07T08:26:52.4396108Z Cache saved with key: c7-ten-Linux-520bd6c0b39619e0aa81d7a2faa61f32a8e9292e-exchange-avoid-remaining-2
+2026-12-07T08:27:04.9490659Z Build completed successfully (3123 jobs).
+2026-12-07T08:27:10.1060310Z Cache saved with key: c7-ten-Linux-520bd6c0b39619e0aa81d7a2faa61f32a8e9292e-complete

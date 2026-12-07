@@ -319,6 +319,43 @@ const modes = {
       "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1"
     ],
     "example": "open ShannonBounds SimpleGraph\nexample : (3.258840743626256307481363428131 : ℝ) < shannonCapacity (cycleGraph 7) := FalsifaiC7.GeneratedDAG.c7LowerBound"
+  },
+  "factor": {
+    "imports": [
+      "FalsifaiC7.Factors"
+    ],
+    "names": [
+      "FalsifaiC7.Factors.allIndependentChecks",
+      "FalsifaiC7.Factors.crossChecks"
+    ],
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1"
+    ],
+    "example": "open ShannonBounds ShannonBounds.BaseC7 FalsifaiC7.Factors\nexample : ∀ i : Fin 21, pairwiseOK (factorLists i) = true := allIndependentChecks\nexample : ∀ i j : Fin 21, separation i j = true → crossOK i j = true := crossChecks"
+  },
+  "factor-final": {
+    "imports": [
+      "FalsifaiC7.GeneratedDAG.Final"
+    ],
+    "names": [
+      "FalsifaiC7.GeneratedDAG.c7LowerBound"
+    ],
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+      "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+      "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1"
+    ],
+    "example": "open ShannonBounds SimpleGraph\nexample : (3.258840743626256307481363428131 : ℝ) < shannonCapacity (cycleGraph 7) := FalsifaiC7.GeneratedDAG.c7LowerBound"
   }
 };
 function parse(raw) {

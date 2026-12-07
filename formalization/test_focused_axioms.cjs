@@ -35,3 +35,12 @@ test("unreplaced exchange assumption rejected",()=>rejects(()=>verify(rr(finalNa
 test("exchange final target accepted",()=>Object.values(verify(rr(finalName,exchangeAllowed),[finalName],modes["exchange-final"].allowed))[0].length===10);
 test("freshness proof cannot hide native assumption",()=>rejects(()=>verify(rr(exchangeNames[7],["FalsifaiC7.TenSide.freshOK._native.native_decide.ax_1_1"]),[exchangeNames[7]],exchangeAllowed)));
 console.log(JSON.stringify({passed:tested.length,tested},null,2));
+
+// Factor-specific gates.
+const factorAllowed=modes["factor-final"].allowed;
+test("factor endpoint target exactly five",()=>factorAllowed.filter(x=>x.includes(nativeSuffix)).length===5);
+test("factor endpoint rejects previous seven",()=>rejects(()=>verify(rr(finalName,exchangeAllowed),[finalName],factorAllowed)));
+test("factor endpoint accepts exact five",()=>Object.values(verify(rr(finalName,factorAllowed),[finalName],factorAllowed))[0].length===8);
+test("both original factor checks required",()=>rejects(()=>verify(rr(modes.factor.names[0],standard),modes.factor.names,modes.factor.allowed)));
+test("factor checks reject original factor native dependency",()=>rejects(()=>verify(rr(modes.factor.names[0],["FalsifaiC7.Factors.allIndependentChecks"+nativeSuffix]),[modes.factor.names[0]],modes.factor.allowed)));
+console.log(JSON.stringify({passed:tested.length,tested},null,2));
