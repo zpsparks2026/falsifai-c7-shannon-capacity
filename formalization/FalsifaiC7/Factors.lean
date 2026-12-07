@@ -3,6 +3,7 @@
    Uses BPZ BaseC7Data.pairwiseOK_forall and conflict_G5 without modifying BPZ.
    This initial compiler-assisted proof uses native_decide, not a registry-grade
    axiom-free certificate. Compilation pending. -/
+import FalsifaiC7.SeparationData
 import ShannonBounds.BaseC7Data
 import ShannonBounds.Layered
 import Mathlib.Tactic
@@ -69,32 +70,6 @@ theorem factorIndependent (i : Fin 21) :
   have hy' : y ∈ factorLists i := by simpa [factorSet] using hy
   have hc := pairwiseOK_forall (allIndependentChecks i) x hx' y hy' hne
   exact Bool.false_ne_true (hc.symm.trans hadj.2)
-
-/-- The claimed separation table, derived by the public exact neighborhood replay.
-    Lean checks every asserted positive table entry against the graph's conflict
-    predicate, rather than trusting the generator. -/
-def separation : Fin 21 → Fin 21 → Bool :=
-  ![![false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false],
-    ![false, false, true, true, true, true, true, false, false, false, false, false, false, true, true, true, true, true, true, true, true],
-    ![false, true, false, true, false, true, false, true, true, true, false, true, true, false, true, true, true, false, false, true, false],
-    ![false, true, true, false, false, false, true, true, false, false, true, true, false, true, false, false, false, true, true, false, true],
-    ![true, true, false, false, false, false, false, false, false, false, true, false, true, false, false, false, false, false, false, false, false],
-    ![true, true, true, false, false, false, false, true, true, true, true, true, true, false, false, false, false, false, false, false, false],
-    ![true, true, false, true, false, false, false, false, false, false, true, false, true, false, false, false, false, false, false, false, false],
-    ![false, false, true, true, false, true, false, false, false, false, false, false, false, false, true, true, true, false, true, true, true],
-    ![false, false, true, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, true, false, true],
-    ![false, false, true, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, true, false, true],
-    ![false, false, false, true, true, true, true, false, false, false, false, false, false, false, true, true, true, false, false, true, false],
-    ![false, false, true, true, false, true, false, false, false, false, false, false, false, false, true, true, true, false, true, true, true],
-    ![false, false, true, false, true, true, true, false, false, false, false, false, false, true, false, false, false, true, true, false, true],
-    ![false, true, false, true, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false],
-    ![false, true, true, false, false, false, false, true, false, false, true, true, false, false, false, false, false, true, false, false, false],
-    ![false, true, true, false, false, false, false, true, false, false, true, true, false, false, false, false, false, true, false, false, false],
-    ![false, true, true, false, false, false, false, true, false, false, true, true, false, false, false, false, false, true, true, false, true],
-    ![false, true, false, true, false, false, false, false, false, false, false, false, true, false, true, true, true, false, false, true, false],
-    ![false, true, false, true, false, false, false, true, true, true, false, true, true, false, false, false, true, false, false, true, false],
-    ![false, true, true, false, false, false, false, true, false, false, true, true, false, false, false, false, false, true, true, false, false],
-    ![false, true, false, true, false, false, false, true, true, true, false, true, true, false, false, false, true, false, false, false, false]]
 
 def crossOK (i j : Fin 21) : Bool :=
   (factorLists i).all (fun x =>

@@ -123,7 +123,7 @@ for k in range(3, 10):
             assert bits == 1 << i
         colsrc = header + [
             f'import {ns}Data',
-            'import FalsifaiC7.Factors',
+            'import FalsifaiC7.SeparationData',
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
         ] + options + [
@@ -143,7 +143,7 @@ for k in range(3, 10):
         hi = lo + length
         part = header + [
             f'import {ns}Data',
-            'import FalsifaiC7.Factors',
+            'import FalsifaiC7.SeparationData',
             f'namespace {ns}',
             'open FalsifaiC7.Factors FalsifaiC7.BatchCheck',
         ] + options

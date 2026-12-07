@@ -63,14 +63,250 @@ jobs:
           path: formalization/.lake/build
           key: c7-parity-${{ runner.os }}-1e4dd233bfb4ada3c50cb738fb3856fdd11f544e-complete
           fail-on-cache-miss: true
-      - name: Verify shared factor cardinality and symbolic radix arithmetic
+      - name: Recover most recent same-commit parity checkpoint
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-complete
+          restore-keys: |
+            c7-parity-${{ runner.os }}-${{ github.sha }}-stage-
+      - name: Verify shared radix and separation table
         timeout-minutes: 25
-        run: lake build FalsifaiC7.DigitArithmetic FalsifaiC7.FactorMasks
-      - name: Verify all seven physical far-set counts
         run: |
-          set -o pipefail
-          lake build FalsifaiC7.GeneratedPhysical 2>&1 | tee /tmp/physical-parity.log
-          if grep -q 'sorryAx' /tmp/physical-parity.log; then exit 1; fi
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.SeparationData FalsifaiC7.DigitArithmetic FalsifaiC7.FactorMasks 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-shared-radix-and-separation-table
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-shared-radix-and-separation-table
+      - name: Verify physical sides 3 through 5
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.GeneratedPhysical.Side3 FalsifaiC7.GeneratedPhysical.Side4 FalsifaiC7.GeneratedPhysical.Side5 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-physical-sides-3-through-5
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-physical-sides-3-through-5
+      - name: Verify physical side 6
+        timeout-minutes: 50
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 48m lake build FalsifaiC7.GeneratedPhysical.Side6 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-physical-side-6
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-physical-side-6
+      - name: Verify physical side 7
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 33m lake build FalsifaiC7.GeneratedPhysical.Side7 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-physical-side-7
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-physical-side-7
+      - name: Verify side 8 separation
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 28m lake build FalsifaiC7.Generated.Side8Separation 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-8-separation
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-8-separation
+      - name: Verify physical side 8
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 33m lake build FalsifaiC7.GeneratedPhysical.Side8 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-physical-side-8
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-physical-side-8
+      - name: Verify side 9 batches 0 through 73
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9Batch0 FalsifaiC7.Generated.Side9Batch1 FalsifaiC7.Generated.Side9Batch2 FalsifaiC7.Generated.Side9Batch3 FalsifaiC7.Generated.Side9Batch4 FalsifaiC7.Generated.Side9Batch5 FalsifaiC7.Generated.Side9Batch6 FalsifaiC7.Generated.Side9Batch7 FalsifaiC7.Generated.Side9Batch8 FalsifaiC7.Generated.Side9Batch9 FalsifaiC7.Generated.Side9Batch10 FalsifaiC7.Generated.Side9Batch11 FalsifaiC7.Generated.Side9Batch12 FalsifaiC7.Generated.Side9Batch13 FalsifaiC7.Generated.Side9Batch14 FalsifaiC7.Generated.Side9Batch15 FalsifaiC7.Generated.Side9Batch16 FalsifaiC7.Generated.Side9Batch17 FalsifaiC7.Generated.Side9Batch18 FalsifaiC7.Generated.Side9Batch19 FalsifaiC7.Generated.Side9Batch20 FalsifaiC7.Generated.Side9Batch21 FalsifaiC7.Generated.Side9Batch22 FalsifaiC7.Generated.Side9Batch23 FalsifaiC7.Generated.Side9Batch24 FalsifaiC7.Generated.Side9Batch25 FalsifaiC7.Generated.Side9Batch26 FalsifaiC7.Generated.Side9Batch27 FalsifaiC7.Generated.Side9Batch28 FalsifaiC7.Generated.Side9Batch29 FalsifaiC7.Generated.Side9Batch30 FalsifaiC7.Generated.Side9Batch31 FalsifaiC7.Generated.Side9Batch32 FalsifaiC7.Generated.Side9Batch33 FalsifaiC7.Generated.Side9Batch34 FalsifaiC7.Generated.Side9Batch35 FalsifaiC7.Generated.Side9Batch36 FalsifaiC7.Generated.Side9Batch37 FalsifaiC7.Generated.Side9Batch38 FalsifaiC7.Generated.Side9Batch39 FalsifaiC7.Generated.Side9Batch40 FalsifaiC7.Generated.Side9Batch41 FalsifaiC7.Generated.Side9Batch42 FalsifaiC7.Generated.Side9Batch43 FalsifaiC7.Generated.Side9Batch44 FalsifaiC7.Generated.Side9Batch45 FalsifaiC7.Generated.Side9Batch46 FalsifaiC7.Generated.Side9Batch47 FalsifaiC7.Generated.Side9Batch48 FalsifaiC7.Generated.Side9Batch49 FalsifaiC7.Generated.Side9Batch50 FalsifaiC7.Generated.Side9Batch51 FalsifaiC7.Generated.Side9Batch52 FalsifaiC7.Generated.Side9Batch53 FalsifaiC7.Generated.Side9Batch54 FalsifaiC7.Generated.Side9Batch55 FalsifaiC7.Generated.Side9Batch56 FalsifaiC7.Generated.Side9Batch57 FalsifaiC7.Generated.Side9Batch58 FalsifaiC7.Generated.Side9Batch59 FalsifaiC7.Generated.Side9Batch60 FalsifaiC7.Generated.Side9Batch61 FalsifaiC7.Generated.Side9Batch62 FalsifaiC7.Generated.Side9Batch63 FalsifaiC7.Generated.Side9Batch64 FalsifaiC7.Generated.Side9Batch65 FalsifaiC7.Generated.Side9Batch66 FalsifaiC7.Generated.Side9Batch67 FalsifaiC7.Generated.Side9Batch68 FalsifaiC7.Generated.Side9Batch69 FalsifaiC7.Generated.Side9Batch70 FalsifaiC7.Generated.Side9Batch71 FalsifaiC7.Generated.Side9Batch72 FalsifaiC7.Generated.Side9Batch73 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-batches-0-through-73
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-batches-0-through-73
+      - name: Verify side 9 batches 74 through 147
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9Batch74 FalsifaiC7.Generated.Side9Batch75 FalsifaiC7.Generated.Side9Batch76 FalsifaiC7.Generated.Side9Batch77 FalsifaiC7.Generated.Side9Batch78 FalsifaiC7.Generated.Side9Batch79 FalsifaiC7.Generated.Side9Batch80 FalsifaiC7.Generated.Side9Batch81 FalsifaiC7.Generated.Side9Batch82 FalsifaiC7.Generated.Side9Batch83 FalsifaiC7.Generated.Side9Batch84 FalsifaiC7.Generated.Side9Batch85 FalsifaiC7.Generated.Side9Batch86 FalsifaiC7.Generated.Side9Batch87 FalsifaiC7.Generated.Side9Batch88 FalsifaiC7.Generated.Side9Batch89 FalsifaiC7.Generated.Side9Batch90 FalsifaiC7.Generated.Side9Batch91 FalsifaiC7.Generated.Side9Batch92 FalsifaiC7.Generated.Side9Batch93 FalsifaiC7.Generated.Side9Batch94 FalsifaiC7.Generated.Side9Batch95 FalsifaiC7.Generated.Side9Batch96 FalsifaiC7.Generated.Side9Batch97 FalsifaiC7.Generated.Side9Batch98 FalsifaiC7.Generated.Side9Batch99 FalsifaiC7.Generated.Side9Batch100 FalsifaiC7.Generated.Side9Batch101 FalsifaiC7.Generated.Side9Batch102 FalsifaiC7.Generated.Side9Batch103 FalsifaiC7.Generated.Side9Batch104 FalsifaiC7.Generated.Side9Batch105 FalsifaiC7.Generated.Side9Batch106 FalsifaiC7.Generated.Side9Batch107 FalsifaiC7.Generated.Side9Batch108 FalsifaiC7.Generated.Side9Batch109 FalsifaiC7.Generated.Side9Batch110 FalsifaiC7.Generated.Side9Batch111 FalsifaiC7.Generated.Side9Batch112 FalsifaiC7.Generated.Side9Batch113 FalsifaiC7.Generated.Side9Batch114 FalsifaiC7.Generated.Side9Batch115 FalsifaiC7.Generated.Side9Batch116 FalsifaiC7.Generated.Side9Batch117 FalsifaiC7.Generated.Side9Batch118 FalsifaiC7.Generated.Side9Batch119 FalsifaiC7.Generated.Side9Batch120 FalsifaiC7.Generated.Side9Batch121 FalsifaiC7.Generated.Side9Batch122 FalsifaiC7.Generated.Side9Batch123 FalsifaiC7.Generated.Side9Batch124 FalsifaiC7.Generated.Side9Batch125 FalsifaiC7.Generated.Side9Batch126 FalsifaiC7.Generated.Side9Batch127 FalsifaiC7.Generated.Side9Batch128 FalsifaiC7.Generated.Side9Batch129 FalsifaiC7.Generated.Side9Batch130 FalsifaiC7.Generated.Side9Batch131 FalsifaiC7.Generated.Side9Batch132 FalsifaiC7.Generated.Side9Batch133 FalsifaiC7.Generated.Side9Batch134 FalsifaiC7.Generated.Side9Batch135 FalsifaiC7.Generated.Side9Batch136 FalsifaiC7.Generated.Side9Batch137 FalsifaiC7.Generated.Side9Batch138 FalsifaiC7.Generated.Side9Batch139 FalsifaiC7.Generated.Side9Batch140 FalsifaiC7.Generated.Side9Batch141 FalsifaiC7.Generated.Side9Batch142 FalsifaiC7.Generated.Side9Batch143 FalsifaiC7.Generated.Side9Batch144 FalsifaiC7.Generated.Side9Batch145 FalsifaiC7.Generated.Side9Batch146 FalsifaiC7.Generated.Side9Batch147 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-batches-74-through-147
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-batches-74-through-147
+      - name: Verify side 9 batches 148 through 221
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9Batch148 FalsifaiC7.Generated.Side9Batch149 FalsifaiC7.Generated.Side9Batch150 FalsifaiC7.Generated.Side9Batch151 FalsifaiC7.Generated.Side9Batch152 FalsifaiC7.Generated.Side9Batch153 FalsifaiC7.Generated.Side9Batch154 FalsifaiC7.Generated.Side9Batch155 FalsifaiC7.Generated.Side9Batch156 FalsifaiC7.Generated.Side9Batch157 FalsifaiC7.Generated.Side9Batch158 FalsifaiC7.Generated.Side9Batch159 FalsifaiC7.Generated.Side9Batch160 FalsifaiC7.Generated.Side9Batch161 FalsifaiC7.Generated.Side9Batch162 FalsifaiC7.Generated.Side9Batch163 FalsifaiC7.Generated.Side9Batch164 FalsifaiC7.Generated.Side9Batch165 FalsifaiC7.Generated.Side9Batch166 FalsifaiC7.Generated.Side9Batch167 FalsifaiC7.Generated.Side9Batch168 FalsifaiC7.Generated.Side9Batch169 FalsifaiC7.Generated.Side9Batch170 FalsifaiC7.Generated.Side9Batch171 FalsifaiC7.Generated.Side9Batch172 FalsifaiC7.Generated.Side9Batch173 FalsifaiC7.Generated.Side9Batch174 FalsifaiC7.Generated.Side9Batch175 FalsifaiC7.Generated.Side9Batch176 FalsifaiC7.Generated.Side9Batch177 FalsifaiC7.Generated.Side9Batch178 FalsifaiC7.Generated.Side9Batch179 FalsifaiC7.Generated.Side9Batch180 FalsifaiC7.Generated.Side9Batch181 FalsifaiC7.Generated.Side9Batch182 FalsifaiC7.Generated.Side9Batch183 FalsifaiC7.Generated.Side9Batch184 FalsifaiC7.Generated.Side9Batch185 FalsifaiC7.Generated.Side9Batch186 FalsifaiC7.Generated.Side9Batch187 FalsifaiC7.Generated.Side9Batch188 FalsifaiC7.Generated.Side9Batch189 FalsifaiC7.Generated.Side9Batch190 FalsifaiC7.Generated.Side9Batch191 FalsifaiC7.Generated.Side9Batch192 FalsifaiC7.Generated.Side9Batch193 FalsifaiC7.Generated.Side9Batch194 FalsifaiC7.Generated.Side9Batch195 FalsifaiC7.Generated.Side9Batch196 FalsifaiC7.Generated.Side9Batch197 FalsifaiC7.Generated.Side9Batch198 FalsifaiC7.Generated.Side9Batch199 FalsifaiC7.Generated.Side9Batch200 FalsifaiC7.Generated.Side9Batch201 FalsifaiC7.Generated.Side9Batch202 FalsifaiC7.Generated.Side9Batch203 FalsifaiC7.Generated.Side9Batch204 FalsifaiC7.Generated.Side9Batch205 FalsifaiC7.Generated.Side9Batch206 FalsifaiC7.Generated.Side9Batch207 FalsifaiC7.Generated.Side9Batch208 FalsifaiC7.Generated.Side9Batch209 FalsifaiC7.Generated.Side9Batch210 FalsifaiC7.Generated.Side9Batch211 FalsifaiC7.Generated.Side9Batch212 FalsifaiC7.Generated.Side9Batch213 FalsifaiC7.Generated.Side9Batch214 FalsifaiC7.Generated.Side9Batch215 FalsifaiC7.Generated.Side9Batch216 FalsifaiC7.Generated.Side9Batch217 FalsifaiC7.Generated.Side9Batch218 FalsifaiC7.Generated.Side9Batch219 FalsifaiC7.Generated.Side9Batch220 FalsifaiC7.Generated.Side9Batch221 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-batches-148-through-221
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-batches-148-through-221
+      - name: Verify side 9 batches 222 through 295
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9Batch222 FalsifaiC7.Generated.Side9Batch223 FalsifaiC7.Generated.Side9Batch224 FalsifaiC7.Generated.Side9Batch225 FalsifaiC7.Generated.Side9Batch226 FalsifaiC7.Generated.Side9Batch227 FalsifaiC7.Generated.Side9Batch228 FalsifaiC7.Generated.Side9Batch229 FalsifaiC7.Generated.Side9Batch230 FalsifaiC7.Generated.Side9Batch231 FalsifaiC7.Generated.Side9Batch232 FalsifaiC7.Generated.Side9Batch233 FalsifaiC7.Generated.Side9Batch234 FalsifaiC7.Generated.Side9Batch235 FalsifaiC7.Generated.Side9Batch236 FalsifaiC7.Generated.Side9Batch237 FalsifaiC7.Generated.Side9Batch238 FalsifaiC7.Generated.Side9Batch239 FalsifaiC7.Generated.Side9Batch240 FalsifaiC7.Generated.Side9Batch241 FalsifaiC7.Generated.Side9Batch242 FalsifaiC7.Generated.Side9Batch243 FalsifaiC7.Generated.Side9Batch244 FalsifaiC7.Generated.Side9Batch245 FalsifaiC7.Generated.Side9Batch246 FalsifaiC7.Generated.Side9Batch247 FalsifaiC7.Generated.Side9Batch248 FalsifaiC7.Generated.Side9Batch249 FalsifaiC7.Generated.Side9Batch250 FalsifaiC7.Generated.Side9Batch251 FalsifaiC7.Generated.Side9Batch252 FalsifaiC7.Generated.Side9Batch253 FalsifaiC7.Generated.Side9Batch254 FalsifaiC7.Generated.Side9Batch255 FalsifaiC7.Generated.Side9Batch256 FalsifaiC7.Generated.Side9Batch257 FalsifaiC7.Generated.Side9Batch258 FalsifaiC7.Generated.Side9Batch259 FalsifaiC7.Generated.Side9Batch260 FalsifaiC7.Generated.Side9Batch261 FalsifaiC7.Generated.Side9Batch262 FalsifaiC7.Generated.Side9Batch263 FalsifaiC7.Generated.Side9Batch264 FalsifaiC7.Generated.Side9Batch265 FalsifaiC7.Generated.Side9Batch266 FalsifaiC7.Generated.Side9Batch267 FalsifaiC7.Generated.Side9Batch268 FalsifaiC7.Generated.Side9Batch269 FalsifaiC7.Generated.Side9Batch270 FalsifaiC7.Generated.Side9Batch271 FalsifaiC7.Generated.Side9Batch272 FalsifaiC7.Generated.Side9Batch273 FalsifaiC7.Generated.Side9Batch274 FalsifaiC7.Generated.Side9Batch275 FalsifaiC7.Generated.Side9Batch276 FalsifaiC7.Generated.Side9Batch277 FalsifaiC7.Generated.Side9Batch278 FalsifaiC7.Generated.Side9Batch279 FalsifaiC7.Generated.Side9Batch280 FalsifaiC7.Generated.Side9Batch281 FalsifaiC7.Generated.Side9Batch282 FalsifaiC7.Generated.Side9Batch283 FalsifaiC7.Generated.Side9Batch284 FalsifaiC7.Generated.Side9Batch285 FalsifaiC7.Generated.Side9Batch286 FalsifaiC7.Generated.Side9Batch287 FalsifaiC7.Generated.Side9Batch288 FalsifaiC7.Generated.Side9Batch289 FalsifaiC7.Generated.Side9Batch290 FalsifaiC7.Generated.Side9Batch291 FalsifaiC7.Generated.Side9Batch292 FalsifaiC7.Generated.Side9Batch293 FalsifaiC7.Generated.Side9Batch294 FalsifaiC7.Generated.Side9Batch295 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-batches-222-through-295
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-batches-222-through-295
+      - name: Verify side 9 batches 296 through 369
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9Batch296 FalsifaiC7.Generated.Side9Batch297 FalsifaiC7.Generated.Side9Batch298 FalsifaiC7.Generated.Side9Batch299 FalsifaiC7.Generated.Side9Batch300 FalsifaiC7.Generated.Side9Batch301 FalsifaiC7.Generated.Side9Batch302 FalsifaiC7.Generated.Side9Batch303 FalsifaiC7.Generated.Side9Batch304 FalsifaiC7.Generated.Side9Batch305 FalsifaiC7.Generated.Side9Batch306 FalsifaiC7.Generated.Side9Batch307 FalsifaiC7.Generated.Side9Batch308 FalsifaiC7.Generated.Side9Batch309 FalsifaiC7.Generated.Side9Batch310 FalsifaiC7.Generated.Side9Batch311 FalsifaiC7.Generated.Side9Batch312 FalsifaiC7.Generated.Side9Batch313 FalsifaiC7.Generated.Side9Batch314 FalsifaiC7.Generated.Side9Batch315 FalsifaiC7.Generated.Side9Batch316 FalsifaiC7.Generated.Side9Batch317 FalsifaiC7.Generated.Side9Batch318 FalsifaiC7.Generated.Side9Batch319 FalsifaiC7.Generated.Side9Batch320 FalsifaiC7.Generated.Side9Batch321 FalsifaiC7.Generated.Side9Batch322 FalsifaiC7.Generated.Side9Batch323 FalsifaiC7.Generated.Side9Batch324 FalsifaiC7.Generated.Side9Batch325 FalsifaiC7.Generated.Side9Batch326 FalsifaiC7.Generated.Side9Batch327 FalsifaiC7.Generated.Side9Batch328 FalsifaiC7.Generated.Side9Batch329 FalsifaiC7.Generated.Side9Batch330 FalsifaiC7.Generated.Side9Batch331 FalsifaiC7.Generated.Side9Batch332 FalsifaiC7.Generated.Side9Batch333 FalsifaiC7.Generated.Side9Batch334 FalsifaiC7.Generated.Side9Batch335 FalsifaiC7.Generated.Side9Batch336 FalsifaiC7.Generated.Side9Batch337 FalsifaiC7.Generated.Side9Batch338 FalsifaiC7.Generated.Side9Batch339 FalsifaiC7.Generated.Side9Batch340 FalsifaiC7.Generated.Side9Batch341 FalsifaiC7.Generated.Side9Batch342 FalsifaiC7.Generated.Side9Batch343 FalsifaiC7.Generated.Side9Batch344 FalsifaiC7.Generated.Side9Batch345 FalsifaiC7.Generated.Side9Batch346 FalsifaiC7.Generated.Side9Batch347 FalsifaiC7.Generated.Side9Batch348 FalsifaiC7.Generated.Side9Batch349 FalsifaiC7.Generated.Side9Batch350 FalsifaiC7.Generated.Side9Batch351 FalsifaiC7.Generated.Side9Batch352 FalsifaiC7.Generated.Side9Batch353 FalsifaiC7.Generated.Side9Batch354 FalsifaiC7.Generated.Side9Batch355 FalsifaiC7.Generated.Side9Batch356 FalsifaiC7.Generated.Side9Batch357 FalsifaiC7.Generated.Side9Batch358 FalsifaiC7.Generated.Side9Batch359 FalsifaiC7.Generated.Side9Batch360 FalsifaiC7.Generated.Side9Batch361 FalsifaiC7.Generated.Side9Batch362 FalsifaiC7.Generated.Side9Batch363 FalsifaiC7.Generated.Side9Batch364 FalsifaiC7.Generated.Side9Batch365 FalsifaiC7.Generated.Side9Batch366 FalsifaiC7.Generated.Side9Batch367 FalsifaiC7.Generated.Side9Batch368 FalsifaiC7.Generated.Side9Batch369 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-batches-296-through-369
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-batches-296-through-369
+      - name: Verify side 9 batches 370 through 443
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9Batch370 FalsifaiC7.Generated.Side9Batch371 FalsifaiC7.Generated.Side9Batch372 FalsifaiC7.Generated.Side9Batch373 FalsifaiC7.Generated.Side9Batch374 FalsifaiC7.Generated.Side9Batch375 FalsifaiC7.Generated.Side9Batch376 FalsifaiC7.Generated.Side9Batch377 FalsifaiC7.Generated.Side9Batch378 FalsifaiC7.Generated.Side9Batch379 FalsifaiC7.Generated.Side9Batch380 FalsifaiC7.Generated.Side9Batch381 FalsifaiC7.Generated.Side9Batch382 FalsifaiC7.Generated.Side9Batch383 FalsifaiC7.Generated.Side9Batch384 FalsifaiC7.Generated.Side9Batch385 FalsifaiC7.Generated.Side9Batch386 FalsifaiC7.Generated.Side9Batch387 FalsifaiC7.Generated.Side9Batch388 FalsifaiC7.Generated.Side9Batch389 FalsifaiC7.Generated.Side9Batch390 FalsifaiC7.Generated.Side9Batch391 FalsifaiC7.Generated.Side9Batch392 FalsifaiC7.Generated.Side9Batch393 FalsifaiC7.Generated.Side9Batch394 FalsifaiC7.Generated.Side9Batch395 FalsifaiC7.Generated.Side9Batch396 FalsifaiC7.Generated.Side9Batch397 FalsifaiC7.Generated.Side9Batch398 FalsifaiC7.Generated.Side9Batch399 FalsifaiC7.Generated.Side9Batch400 FalsifaiC7.Generated.Side9Batch401 FalsifaiC7.Generated.Side9Batch402 FalsifaiC7.Generated.Side9Batch403 FalsifaiC7.Generated.Side9Batch404 FalsifaiC7.Generated.Side9Batch405 FalsifaiC7.Generated.Side9Batch406 FalsifaiC7.Generated.Side9Batch407 FalsifaiC7.Generated.Side9Batch408 FalsifaiC7.Generated.Side9Batch409 FalsifaiC7.Generated.Side9Batch410 FalsifaiC7.Generated.Side9Batch411 FalsifaiC7.Generated.Side9Batch412 FalsifaiC7.Generated.Side9Batch413 FalsifaiC7.Generated.Side9Batch414 FalsifaiC7.Generated.Side9Batch415 FalsifaiC7.Generated.Side9Batch416 FalsifaiC7.Generated.Side9Batch417 FalsifaiC7.Generated.Side9Batch418 FalsifaiC7.Generated.Side9Batch419 FalsifaiC7.Generated.Side9Batch420 FalsifaiC7.Generated.Side9Batch421 FalsifaiC7.Generated.Side9Batch422 FalsifaiC7.Generated.Side9Batch423 FalsifaiC7.Generated.Side9Batch424 FalsifaiC7.Generated.Side9Batch425 FalsifaiC7.Generated.Side9Batch426 FalsifaiC7.Generated.Side9Batch427 FalsifaiC7.Generated.Side9Batch428 FalsifaiC7.Generated.Side9Batch429 FalsifaiC7.Generated.Side9Batch430 FalsifaiC7.Generated.Side9Batch431 FalsifaiC7.Generated.Side9Batch432 FalsifaiC7.Generated.Side9Batch433 FalsifaiC7.Generated.Side9Batch434 FalsifaiC7.Generated.Side9Batch435 FalsifaiC7.Generated.Side9Batch436 FalsifaiC7.Generated.Side9Batch437 FalsifaiC7.Generated.Side9Batch438 FalsifaiC7.Generated.Side9Batch439 FalsifaiC7.Generated.Side9Batch440 FalsifaiC7.Generated.Side9Batch441 FalsifaiC7.Generated.Side9Batch442 FalsifaiC7.Generated.Side9Batch443 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-batches-370-through-443
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-batches-370-through-443
+      - name: Join side 9 and verify structural raw equality
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9ArithmeticData 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint join-side-9-and-verify-structural-raw-equality
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-join-side-9-and-verify-structural-raw-equality
+      - name: Verify side 9 Weight groups 0 through 13
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9WeightPart0 FalsifaiC7.Generated.Side9WeightPart1 FalsifaiC7.Generated.Side9WeightPart2 FalsifaiC7.Generated.Side9WeightPart3 FalsifaiC7.Generated.Side9WeightPart4 FalsifaiC7.Generated.Side9WeightPart5 FalsifaiC7.Generated.Side9WeightPart6 FalsifaiC7.Generated.Side9WeightPart7 FalsifaiC7.Generated.Side9WeightPart8 FalsifaiC7.Generated.Side9WeightPart9 FalsifaiC7.Generated.Side9WeightPart10 FalsifaiC7.Generated.Side9WeightPart11 FalsifaiC7.Generated.Side9WeightPart12 FalsifaiC7.Generated.Side9WeightPart13 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-weight-groups-0-through-13
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-weight-groups-0-through-13
+      - name: Verify side 9 Weight groups 14 through 27
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9WeightPart14 FalsifaiC7.Generated.Side9WeightPart15 FalsifaiC7.Generated.Side9WeightPart16 FalsifaiC7.Generated.Side9WeightPart17 FalsifaiC7.Generated.Side9WeightPart18 FalsifaiC7.Generated.Side9WeightPart19 FalsifaiC7.Generated.Side9WeightPart20 FalsifaiC7.Generated.Side9WeightPart21 FalsifaiC7.Generated.Side9WeightPart22 FalsifaiC7.Generated.Side9WeightPart23 FalsifaiC7.Generated.Side9WeightPart24 FalsifaiC7.Generated.Side9WeightPart25 FalsifaiC7.Generated.Side9WeightPart26 FalsifaiC7.Generated.Side9WeightPart27 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-weight-groups-14-through-27
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-weight-groups-14-through-27
+      - name: Verify side 9 Weight groups 28 through 41
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9WeightPart28 FalsifaiC7.Generated.Side9WeightPart29 FalsifaiC7.Generated.Side9WeightPart30 FalsifaiC7.Generated.Side9WeightPart31 FalsifaiC7.Generated.Side9WeightPart32 FalsifaiC7.Generated.Side9WeightPart33 FalsifaiC7.Generated.Side9WeightPart34 FalsifaiC7.Generated.Side9WeightPart35 FalsifaiC7.Generated.Side9WeightPart36 FalsifaiC7.Generated.Side9WeightPart37 FalsifaiC7.Generated.Side9WeightPart38 FalsifaiC7.Generated.Side9WeightPart39 FalsifaiC7.Generated.Side9WeightPart40 FalsifaiC7.Generated.Side9WeightPart41 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-weight-groups-28-through-41
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-weight-groups-28-through-41
+      - name: Verify side 9 Weight groups 42 through 55
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9WeightPart42 FalsifaiC7.Generated.Side9WeightPart43 FalsifaiC7.Generated.Side9WeightPart44 FalsifaiC7.Generated.Side9WeightPart45 FalsifaiC7.Generated.Side9WeightPart46 FalsifaiC7.Generated.Side9WeightPart47 FalsifaiC7.Generated.Side9WeightPart48 FalsifaiC7.Generated.Side9WeightPart49 FalsifaiC7.Generated.Side9WeightPart50 FalsifaiC7.Generated.Side9WeightPart51 FalsifaiC7.Generated.Side9WeightPart52 FalsifaiC7.Generated.Side9WeightPart53 FalsifaiC7.Generated.Side9WeightPart54 FalsifaiC7.Generated.Side9WeightPart55 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-weight-groups-42-through-55
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-weight-groups-42-through-55
+      - name: Verify side 9 Q groups 0 through 13
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9QPart0 FalsifaiC7.Generated.Side9QPart1 FalsifaiC7.Generated.Side9QPart2 FalsifaiC7.Generated.Side9QPart3 FalsifaiC7.Generated.Side9QPart4 FalsifaiC7.Generated.Side9QPart5 FalsifaiC7.Generated.Side9QPart6 FalsifaiC7.Generated.Side9QPart7 FalsifaiC7.Generated.Side9QPart8 FalsifaiC7.Generated.Side9QPart9 FalsifaiC7.Generated.Side9QPart10 FalsifaiC7.Generated.Side9QPart11 FalsifaiC7.Generated.Side9QPart12 FalsifaiC7.Generated.Side9QPart13 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-q-groups-0-through-13
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-q-groups-0-through-13
+      - name: Verify side 9 Q groups 14 through 27
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9QPart14 FalsifaiC7.Generated.Side9QPart15 FalsifaiC7.Generated.Side9QPart16 FalsifaiC7.Generated.Side9QPart17 FalsifaiC7.Generated.Side9QPart18 FalsifaiC7.Generated.Side9QPart19 FalsifaiC7.Generated.Side9QPart20 FalsifaiC7.Generated.Side9QPart21 FalsifaiC7.Generated.Side9QPart22 FalsifaiC7.Generated.Side9QPart23 FalsifaiC7.Generated.Side9QPart24 FalsifaiC7.Generated.Side9QPart25 FalsifaiC7.Generated.Side9QPart26 FalsifaiC7.Generated.Side9QPart27 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-q-groups-14-through-27
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-q-groups-14-through-27
+      - name: Verify side 9 Q groups 28 through 41
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9QPart28 FalsifaiC7.Generated.Side9QPart29 FalsifaiC7.Generated.Side9QPart30 FalsifaiC7.Generated.Side9QPart31 FalsifaiC7.Generated.Side9QPart32 FalsifaiC7.Generated.Side9QPart33 FalsifaiC7.Generated.Side9QPart34 FalsifaiC7.Generated.Side9QPart35 FalsifaiC7.Generated.Side9QPart36 FalsifaiC7.Generated.Side9QPart37 FalsifaiC7.Generated.Side9QPart38 FalsifaiC7.Generated.Side9QPart39 FalsifaiC7.Generated.Side9QPart40 FalsifaiC7.Generated.Side9QPart41 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-q-groups-28-through-41
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-q-groups-28-through-41
+      - name: Verify side 9 Q groups 42 through 55
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 23m lake build FalsifaiC7.Generated.Side9QPart42 FalsifaiC7.Generated.Side9QPart43 FalsifaiC7.Generated.Side9QPart44 FalsifaiC7.Generated.Side9QPart45 FalsifaiC7.Generated.Side9QPart46 FalsifaiC7.Generated.Side9QPart47 FalsifaiC7.Generated.Side9QPart48 FalsifaiC7.Generated.Side9QPart49 FalsifaiC7.Generated.Side9QPart50 FalsifaiC7.Generated.Side9QPart51 FalsifaiC7.Generated.Side9QPart52 FalsifaiC7.Generated.Side9QPart53 FalsifaiC7.Generated.Side9QPart54 FalsifaiC7.Generated.Side9QPart55 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
+      - name: Save parity checkpoint verify-side-9-q-groups-42-through-55
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-verify-side-9-q-groups-42-through-55
+      - name: Verify all seven physical far-set counts
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 33m lake build FalsifaiC7.GeneratedPhysical 2>&1 | tee /tmp/parity-stage.log
+          if grep -q 'sorryAx' /tmp/parity-stage.log; then exit 1; fi
       - name: Preserve verified physical parity checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
@@ -81,7 +317,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-parity-${{ runner.os }}-${{ github.sha }}-partial-${{ github.run_attempt }}
+          key: c7-parity-${{ runner.os }}-${{ github.sha }}-stage-partial-${{ github.run_attempt }}
   ten:
     runs-on: ubuntu-latest
     timeout-minutes: 180
@@ -99,11 +335,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Resume verified run 40 complete ten-coordinate assembly
+      - name: Resume verified run 41 complete ten-coordinate assembly
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-1e4dd233bfb4ada3c50cb738fb3856fdd11f544e-complete
+          key: c7-ten-${{ runner.os }}-9beada78fe2dd7240a2cd164b8d379b1e557b5fc-complete
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:

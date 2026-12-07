@@ -1,0 +1,11 @@
+Run 47714407828, head 9beada78fe2dd7240a2cd164b8d379b1e557b5fc; reviewed 2026-12-06 local / 2026-12-07 UTC.
+Branch run listing: completed/cancelled; parity job 146287219812 cancelled; geometry, ten, terminal succeeded; DAG and final skipped.
+Run41 parity restored run40 complete cache at 23:10:52 UTC, then Lake actually rebuilt 634 generated modules (not mere cached replay). 402 actual Side9Batch build records (443 down through 42); 401 complete standard-axiom audit lines for Side9. Last build 01:09:23 UTC. No Lean error or explicit cancellation cause in returned log. The 150-minute job limit is consistent with timing but not proven to be cause. No new parity cache save receipt; do not pretend these regenerated artifacts were retained.
+Shared gate compiler lines:
+2026-12-06T23:19:53.2730503Z info: FalsifaiC7/Factors.lean:63:0: 'FalsifaiC7.Factors.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:20:00.2802620Z info: FalsifaiC7/FactorMasks.lean:54:0: 'FalsifaiC7.FactorMasks.sigmaDigits' depends on axioms: [propext, Quot.sound]
+2026-12-06T23:20:00.2803307Z info: FalsifaiC7/FactorMasks.lean:55:0: 'FalsifaiC7.FactorMasks.sigma_inverse' depends on axioms: [propext, Quot.sound]
+2026-12-06T23:28:22.3343198Z info: FalsifaiC7/TenSideCore.lean:62:0: 'FalsifaiC7.TenSide.tauDigits' depends on axioms: [propext, Quot.sound]
+2026-12-06T23:27:58.8676146Z info: FalsifaiC7/TenSideCore.lean:63:0: 'FalsifaiC7.TenSide.tauInverse' depends on axioms: [propext, Quot.sound]
+Ten complete cache saved at 23:28:25.4952396Z (c7-ten-Linux-9beada78fe2dd7240a2cd164b8d379b1e557b5fc-complete).
+Run40 end-to-end remains 20 native assumptions, five local replacements verified; 15 projected only.

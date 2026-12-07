@@ -145,7 +145,16 @@ def emit_side9(root, out, rows, nums, certificate):
         f'  simpa only [h] using {name}',
         '#print axioms side9RawChunks',
     ]
-    write('ArithmeticData', groups, body)
+    # Preserve the previously verified indexed construction as a fallback.
+    write('ArithmeticIndexedFallback', groups,
+          [line.replace('side9RawChunks', 'side9RawChunksIndexed') for line in body])
+    # The same ordered literal list and balanced append are definitionally
+    # equal, as in the successful terminal structural proof in run 40.
+    write('ArithmeticData', [ns+'RawChunkData'], [
+        f'theorem side9RawChunks : raw.toList = {expr} := by',
+        '  rfl',
+        '#print axioms side9RawChunks',
+    ])
     for kind, values, func, total, rowfunc, theorem in [
         ('Weight', weights, 'side9WeightAt', total_w, 'fun x => ∏ i : Fin 9, expectedSizes (x i)', 'side9WeightChecked'),
         ('Q', qs, 'side9QAt', total_q, 'fun x => (rowProfile 8 x).avoid', 'side9QChecked'),
