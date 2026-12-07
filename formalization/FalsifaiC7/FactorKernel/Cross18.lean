@@ -63,52 +63,52 @@ theorem cross18_19 : crossOK 18 19 = true := by
   exact crossFromMask cover19 (by rw [columnsEq19]; exact maskCheck18_19)
 
 theorem crossChecks18 : ∀ j : Fin 21, separation 18 j = true → crossOK 18 j = true := by
-  intro j h
+  intro j
   fin_cases j
-  · have hf : separation 18 0 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross18_1
-  · have hf : separation 18 2 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross18_3
-  · have hf : separation 18 4 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 18 5 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 18 6 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross18_7
-  · exact cross18_8
-  · exact cross18_9
-  · have hf : separation 18 10 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross18_11
-  · exact cross18_12
-  · have hf : separation 18 13 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 18 14 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 18 15 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross18_16
-  · have hf : separation 18 17 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 18 18 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross18_19
-  · have hf : separation 18 20 = false := by decide
-    rw [hf] at h
-    contradiction
+  · intro h
+    have hf : separation 18 0 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross18_1
+  · intro h
+    have hf : separation 18 2 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross18_3
+  · intro h
+    have hf : separation 18 4 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 18 5 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 18 6 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross18_7
+  · exact fun _ => cross18_8
+  · exact fun _ => cross18_9
+  · intro h
+    have hf : separation 18 10 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross18_11
+  · exact fun _ => cross18_12
+  · intro h
+    have hf : separation 18 13 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 18 14 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 18 15 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross18_16
+  · intro h
+    have hf : separation 18 17 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 18 18 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross18_19
+  · intro h
+    have hf : separation 18 20 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
 #print axioms crossChecks18
 end FalsifaiC7.FactorKernel

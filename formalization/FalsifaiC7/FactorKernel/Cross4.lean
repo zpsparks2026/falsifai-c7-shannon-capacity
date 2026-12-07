@@ -33,62 +33,62 @@ theorem cross4_12 : crossOK 4 12 = true := by
   exact crossFromMask cover12 (by rw [columnsEq12]; exact maskCheck4_12)
 
 theorem crossChecks4 : ∀ j : Fin 21, separation 4 j = true → crossOK 4 j = true := by
-  intro j h
+  intro j
   fin_cases j
-  · exact cross4_0
-  · exact cross4_1
-  · have hf : separation 4 2 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 3 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 4 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 5 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 6 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 7 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 8 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 9 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross4_10
-  · have hf : separation 4 11 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross4_12
-  · have hf : separation 4 13 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 14 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 15 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 16 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 17 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 18 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 19 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 4 20 = false := by decide
-    rw [hf] at h
-    contradiction
+  · exact fun _ => cross4_0
+  · exact fun _ => cross4_1
+  · intro h
+    have hf : separation 4 2 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 3 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 4 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 5 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 6 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 7 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 8 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 9 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross4_10
+  · intro h
+    have hf : separation 4 11 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross4_12
+  · intro h
+    have hf : separation 4 13 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 14 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 15 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 16 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 17 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 18 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 19 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 4 20 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
 #print axioms crossChecks4
 end FalsifaiC7.FactorKernel

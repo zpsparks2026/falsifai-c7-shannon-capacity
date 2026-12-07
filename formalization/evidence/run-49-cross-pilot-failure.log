@@ -1,0 +1,40 @@
+2026-12-07T10:13:38.6472751Z ℹ [3026/3027] Built FalsifaiC7.FactorReflection (1.6s)
+2026-12-07T10:13:38.6473565Z info: FalsifaiC7/FactorReflection.lean:109:0: 'FalsifaiC7.FactorReflection.sep7_false_of_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T10:13:38.6474587Z info: FalsifaiC7/FactorReflection.lean:110:0: 'FalsifaiC7.FactorReflection.pairwiseOK_of_mem' depends on axioms: [propext, Quot.sound]
+2026-12-07T10:13:38.6475609Z info: FalsifaiC7/FactorReflection.lean:111:0: 'FalsifaiC7.FactorReflection.independentFromRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T10:13:38.6476426Z info: FalsifaiC7/FactorReflection.lean:112:0: 'FalsifaiC7.FactorReflection.crossFromMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T10:13:40.2492990Z ℹ [3027/3027] Built FalsifaiC7.FactorKernel.Factor4 (1.5s)
+2026-12-07T10:13:42.3788564Z Cache saved with key: c7-ten-Linux-48ec7c73dd11318e3be61f82543620849c60c34f-factor-reflection
+2026-12-07T10:13:43.4419405Z info: FalsifaiC7/FactorReflection.lean:109:0: 'FalsifaiC7.FactorReflection.sep7_false_of_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T10:13:43.4420792Z info: FalsifaiC7/FactorReflection.lean:110:0: 'FalsifaiC7.FactorReflection.pairwiseOK_of_mem' depends on axioms: [propext, Quot.sound]
+2026-12-07T10:13:43.4422219Z info: FalsifaiC7/FactorReflection.lean:111:0: 'FalsifaiC7.FactorReflection.independentFromRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T10:13:43.4423657Z info: FalsifaiC7/FactorReflection.lean:112:0: 'FalsifaiC7.FactorReflection.crossFromMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T10:13:45.8210301Z ℹ [3029/3032] Built FalsifaiC7.FactorKernel.Factor5 (2.4s)
+2026-12-07T10:13:45.8215350Z ℹ [3030/3032] Built FalsifaiC7.FactorKernel.Factor6 (2.4s)
+2026-12-07T10:13:48.9265426Z error: FalsifaiC7/FactorKernel/Cross0.lean:33:8: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 11 were provided
+2026-12-07T10:13:48.9266446Z error: FalsifaiC7/FactorKernel/Cross0.lean:42:8: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 11 were provided
+2026-12-07T10:13:48.9267435Z error: FalsifaiC7/FactorKernel/Cross0.lean:51:8: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 11 were provided
+2026-12-07T10:13:48.9268137Z error: FalsifaiC7/FactorKernel/Cross0.lean:60:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9274958Z error: FalsifaiC7/FactorKernel/Cross0.lean:63:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9281314Z error: FalsifaiC7/FactorKernel/Cross0.lean:66:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9287851Z error: FalsifaiC7/FactorKernel/Cross0.lean:69:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9294226Z error: FalsifaiC7/FactorKernel/Cross0.lean:75:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9421067Z error: FalsifaiC7/FactorKernel/Cross0.lean:78:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9426976Z error: FalsifaiC7/FactorKernel/Cross0.lean:81:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9432185Z error: FalsifaiC7/FactorKernel/Cross0.lean:84:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9437356Z error: FalsifaiC7/FactorKernel/Cross0.lean:87:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9442298Z error: FalsifaiC7/FactorKernel/Cross0.lean:90:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9447350Z error: FalsifaiC7/FactorKernel/Cross0.lean:93:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9452147Z error: FalsifaiC7/FactorKernel/Cross0.lean:96:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9457058Z error: FalsifaiC7/FactorKernel/Cross0.lean:99:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9462037Z error: FalsifaiC7/FactorKernel/Cross0.lean:102:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9467356Z error: FalsifaiC7/FactorKernel/Cross0.lean:105:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9472626Z error: FalsifaiC7/FactorKernel/Cross0.lean:108:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9477923Z error: FalsifaiC7/FactorKernel/Cross0.lean:111:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:13:48.9483045Z error: FalsifaiC7/FactorKernel/Cross0.lean:114:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T10:30:26.0918969Z ℹ [3032/3032] Built FalsifaiC7.FactorKernel.Factor0 (1002s)
+2026-12-07T10:30:26.0919508Z info: FalsifaiC7/FactorKernel/Factor0.lean:182:0: 'FalsifaiC7.FactorKernel.columnsEq0' depends on axioms: [propext, Quot.sound]
+2026-12-07T10:30:26.0920193Z info: FalsifaiC7/FactorKernel/Factor0.lean:183:0: 'FalsifaiC7.FactorKernel.cover0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T10:30:26.0920873Z info: FalsifaiC7/FactorKernel/Factor0.lean:184:0: 'FalsifaiC7.FactorKernel.independent0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T10:30:28.2138894Z Sent 20237728 of 20237728 (100.0%), 13.9 MBs/sec
+2026-12-07T10:30:28.3965247Z Cache saved with key: c7-ten-Linux-48ec7c73dd11318e3be61f82543620849c60c34f-partial-1

@@ -63,52 +63,52 @@ theorem cross5_12 : crossOK 5 12 = true := by
   exact crossFromMask cover12 (by rw [columnsEq12]; exact maskCheck5_12)
 
 theorem crossChecks5 : ∀ j : Fin 21, separation 5 j = true → crossOK 5 j = true := by
-  intro j h
+  intro j
   fin_cases j
-  · exact cross5_0
-  · exact cross5_1
-  · exact cross5_2
-  · have hf : separation 5 3 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 4 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 5 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 6 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross5_7
-  · exact cross5_8
-  · exact cross5_9
-  · exact cross5_10
-  · exact cross5_11
-  · exact cross5_12
-  · have hf : separation 5 13 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 14 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 15 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 16 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 17 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 18 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 19 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 5 20 = false := by decide
-    rw [hf] at h
-    contradiction
+  · exact fun _ => cross5_0
+  · exact fun _ => cross5_1
+  · exact fun _ => cross5_2
+  · intro h
+    have hf : separation 5 3 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 4 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 5 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 6 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross5_7
+  · exact fun _ => cross5_8
+  · exact fun _ => cross5_9
+  · exact fun _ => cross5_10
+  · exact fun _ => cross5_11
+  · exact fun _ => cross5_12
+  · intro h
+    have hf : separation 5 13 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 14 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 15 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 16 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 17 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 18 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 19 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 5 20 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
 #print axioms crossChecks5
 end FalsifaiC7.FactorKernel

@@ -57,54 +57,54 @@ theorem cross16_20 : crossOK 16 20 = true := by
   exact crossFromMask cover20 (by rw [columnsEq20]; exact maskCheck16_20)
 
 theorem crossChecks16 : ∀ j : Fin 21, separation 16 j = true → crossOK 16 j = true := by
-  intro j h
+  intro j
   fin_cases j
-  · have hf : separation 16 0 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross16_1
-  · exact cross16_2
-  · have hf : separation 16 3 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 16 4 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 16 5 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 16 6 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross16_7
-  · have hf : separation 16 8 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 16 9 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross16_10
-  · exact cross16_11
-  · have hf : separation 16 12 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 16 13 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 16 14 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 16 15 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 16 16 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross16_17
-  · exact cross16_18
-  · have hf : separation 16 19 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross16_20
+  · intro h
+    have hf : separation 16 0 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross16_1
+  · exact fun _ => cross16_2
+  · intro h
+    have hf : separation 16 3 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 16 4 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 16 5 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 16 6 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross16_7
+  · intro h
+    have hf : separation 16 8 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 16 9 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross16_10
+  · exact fun _ => cross16_11
+  · intro h
+    have hf : separation 16 12 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 16 13 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 16 14 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 16 15 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 16 16 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross16_17
+  · exact fun _ => cross16_18
+  · intro h
+    have hf : separation 16 19 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross16_20
 #print axioms crossChecks16
 end FalsifaiC7.FactorKernel

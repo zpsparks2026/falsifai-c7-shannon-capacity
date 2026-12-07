@@ -17,6 +17,14 @@ set_option maxHeartbeats 64000000
 set_option synthInstance.maxSize 8000
 
 /-- Exact source-list decomposition, checked by the kernel. -/
+private theorem appendAllTrue {a b : List Code} {p : Code → Bool}
+    (ha : a.all p = true) (hb : b.all p = true) : (a ++ b).all p = true := by
+  apply List.all_eq_true.mpr
+  intro x hx
+  rcases List.mem_append.mp hx with hx | hx
+  · exact List.all_eq_true.mp ha x hx
+  · exact List.all_eq_true.mp hb x hx
+
 private theorem sourceChunks12 : factorLists 12 =
   ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code) ++
   ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code) ++
@@ -33,8 +41,29 @@ private theorem sourceChunks12 : factorLists 12 =
 private theorem maskCheck12_2 : crossMaskOK (factorLists 12) (factorLists 2) columns2 = true := by
   unfold crossMaskOK
   rw [sourceChunks12]
-  simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have h0 : ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h1 : ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h2 : ([3152, 3165, 3192, 3288, 3377, 3432, 3521, 3644, 3658, 3684, 3735, 3789, 3802, 3829, 3925, 4014, 4041, 4054, 4092, 4105, 4158, 4192, 4281, 4294, 4321, 4412, 4472, 4561, 4650, 4677, 4690, 4768] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h3 : ([4781, 4845, 4872, 4892, 4968, 4981, 5008, 5048, 5099, 5152, 5248, 5337, 5364, 5377, 5404, 5424, 5455, 5468, 5515, 5528, 5604, 5617, 5644, 5684, 5884, 5973, 6000, 6013, 6047, 6138, 6214, 6241] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h4 : ([6254, 6281, 6321, 6521, 6610, 6637, 6650, 6684, 6746, 6773, 6775, 6877, 6890, 6917, 6964, 7102, 7129, 7142, 7180, 7193, 7208, 7297, 7324, 7337, 7364, 7384, 7460, 7564, 7577, 7604, 7644, 7789] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h5 : ([7816, 7829, 7933, 7960, 7973, 8069, 8096, 8136, 8187, 8240, 8287, 8425, 8452, 8465, 8492, 8543, 8556, 8596, 8610, 8733, 8773, 8862, 8913, 8924, 9062, 9089, 9102, 9129, 9142, 9220, 9329, 9342] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h6 : ([9369, 9409, 9505, 9576, 9596, 9604, 9749, 9776, 9789, 9816, 9856, 9907, 9967, 10029, 10056, 10096, 10185, 10263, 10276, 10281, 10385, 10412, 10425, 10452, 10465, 10499, 10590, 10692, 10732, 10828, 10904, 10917] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h7 : ([11022, 11088, 11102, 11185, 11225, 11329, 11369, 11465, 11541, 11554, 11581, 11594, 11645, 11685, 11698, 11725, 11745, 11821, 11861, 11950, 12001, 12023, 12056, 12145, 12179, 12241, 12268, 12385, 12412, 12425, 12459, 12548] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h8 : ([12637, 12646, 12692, 12788, 12877, 12904, 12917, 12944, 13002, 13048, 13144, 13184, 13273, 13514, 13541, 13581, 13672, 13781, 13794, 13821, 13910, 13964, 14110, 14150, 14177, 14190, 14217, 14426, 14488, 14515, 14555, 14644] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h9 : ([14735, 14844, 14871, 14884, 14911, 14958, 15049, 15111, 15151, 15191, 15267, 15287, 15378, 15480, 15520, 15547, 15643, 15683, 15788, 15828, 15924, 16013, 16057, 16144, 16157, 16184, 16280, 16320, 16402, 16460, 16609, 16636] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  have h10 : ([16649, 16676, 16767] : List Code).all
+      (fun x => rowMask (factorLists 2).length columns2 (codeDigits x) == 0) = true := by decide +kernel
+  exact (appendAllTrue h0 (appendAllTrue h1 (appendAllTrue h2 (appendAllTrue h3 (appendAllTrue h4 (appendAllTrue h5 (appendAllTrue h6 (appendAllTrue h7 (appendAllTrue h8 (appendAllTrue h9 h10))))))))))
 theorem cross12_2 : crossOK 12 2 = true := by
   unfold crossOK
   exact crossFromMask cover2 (by rw [columnsEq2]; exact maskCheck12_2)
@@ -42,8 +71,29 @@ theorem cross12_2 : crossOK 12 2 = true := by
 private theorem maskCheck12_4 : crossMaskOK (factorLists 12) (factorLists 4) columns4 = true := by
   unfold crossMaskOK
   rw [sourceChunks12]
-  simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have h0 : ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h1 : ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h2 : ([3152, 3165, 3192, 3288, 3377, 3432, 3521, 3644, 3658, 3684, 3735, 3789, 3802, 3829, 3925, 4014, 4041, 4054, 4092, 4105, 4158, 4192, 4281, 4294, 4321, 4412, 4472, 4561, 4650, 4677, 4690, 4768] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h3 : ([4781, 4845, 4872, 4892, 4968, 4981, 5008, 5048, 5099, 5152, 5248, 5337, 5364, 5377, 5404, 5424, 5455, 5468, 5515, 5528, 5604, 5617, 5644, 5684, 5884, 5973, 6000, 6013, 6047, 6138, 6214, 6241] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h4 : ([6254, 6281, 6321, 6521, 6610, 6637, 6650, 6684, 6746, 6773, 6775, 6877, 6890, 6917, 6964, 7102, 7129, 7142, 7180, 7193, 7208, 7297, 7324, 7337, 7364, 7384, 7460, 7564, 7577, 7604, 7644, 7789] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h5 : ([7816, 7829, 7933, 7960, 7973, 8069, 8096, 8136, 8187, 8240, 8287, 8425, 8452, 8465, 8492, 8543, 8556, 8596, 8610, 8733, 8773, 8862, 8913, 8924, 9062, 9089, 9102, 9129, 9142, 9220, 9329, 9342] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h6 : ([9369, 9409, 9505, 9576, 9596, 9604, 9749, 9776, 9789, 9816, 9856, 9907, 9967, 10029, 10056, 10096, 10185, 10263, 10276, 10281, 10385, 10412, 10425, 10452, 10465, 10499, 10590, 10692, 10732, 10828, 10904, 10917] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h7 : ([11022, 11088, 11102, 11185, 11225, 11329, 11369, 11465, 11541, 11554, 11581, 11594, 11645, 11685, 11698, 11725, 11745, 11821, 11861, 11950, 12001, 12023, 12056, 12145, 12179, 12241, 12268, 12385, 12412, 12425, 12459, 12548] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h8 : ([12637, 12646, 12692, 12788, 12877, 12904, 12917, 12944, 13002, 13048, 13144, 13184, 13273, 13514, 13541, 13581, 13672, 13781, 13794, 13821, 13910, 13964, 14110, 14150, 14177, 14190, 14217, 14426, 14488, 14515, 14555, 14644] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h9 : ([14735, 14844, 14871, 14884, 14911, 14958, 15049, 15111, 15151, 15191, 15267, 15287, 15378, 15480, 15520, 15547, 15643, 15683, 15788, 15828, 15924, 16013, 16057, 16144, 16157, 16184, 16280, 16320, 16402, 16460, 16609, 16636] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  have h10 : ([16649, 16676, 16767] : List Code).all
+      (fun x => rowMask (factorLists 4).length columns4 (codeDigits x) == 0) = true := by decide +kernel
+  exact (appendAllTrue h0 (appendAllTrue h1 (appendAllTrue h2 (appendAllTrue h3 (appendAllTrue h4 (appendAllTrue h5 (appendAllTrue h6 (appendAllTrue h7 (appendAllTrue h8 (appendAllTrue h9 h10))))))))))
 theorem cross12_4 : crossOK 12 4 = true := by
   unfold crossOK
   exact crossFromMask cover4 (by rw [columnsEq4]; exact maskCheck12_4)
@@ -51,8 +101,29 @@ theorem cross12_4 : crossOK 12 4 = true := by
 private theorem maskCheck12_5 : crossMaskOK (factorLists 12) (factorLists 5) columns5 = true := by
   unfold crossMaskOK
   rw [sourceChunks12]
-  simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have h0 : ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h1 : ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h2 : ([3152, 3165, 3192, 3288, 3377, 3432, 3521, 3644, 3658, 3684, 3735, 3789, 3802, 3829, 3925, 4014, 4041, 4054, 4092, 4105, 4158, 4192, 4281, 4294, 4321, 4412, 4472, 4561, 4650, 4677, 4690, 4768] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h3 : ([4781, 4845, 4872, 4892, 4968, 4981, 5008, 5048, 5099, 5152, 5248, 5337, 5364, 5377, 5404, 5424, 5455, 5468, 5515, 5528, 5604, 5617, 5644, 5684, 5884, 5973, 6000, 6013, 6047, 6138, 6214, 6241] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h4 : ([6254, 6281, 6321, 6521, 6610, 6637, 6650, 6684, 6746, 6773, 6775, 6877, 6890, 6917, 6964, 7102, 7129, 7142, 7180, 7193, 7208, 7297, 7324, 7337, 7364, 7384, 7460, 7564, 7577, 7604, 7644, 7789] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h5 : ([7816, 7829, 7933, 7960, 7973, 8069, 8096, 8136, 8187, 8240, 8287, 8425, 8452, 8465, 8492, 8543, 8556, 8596, 8610, 8733, 8773, 8862, 8913, 8924, 9062, 9089, 9102, 9129, 9142, 9220, 9329, 9342] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h6 : ([9369, 9409, 9505, 9576, 9596, 9604, 9749, 9776, 9789, 9816, 9856, 9907, 9967, 10029, 10056, 10096, 10185, 10263, 10276, 10281, 10385, 10412, 10425, 10452, 10465, 10499, 10590, 10692, 10732, 10828, 10904, 10917] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h7 : ([11022, 11088, 11102, 11185, 11225, 11329, 11369, 11465, 11541, 11554, 11581, 11594, 11645, 11685, 11698, 11725, 11745, 11821, 11861, 11950, 12001, 12023, 12056, 12145, 12179, 12241, 12268, 12385, 12412, 12425, 12459, 12548] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h8 : ([12637, 12646, 12692, 12788, 12877, 12904, 12917, 12944, 13002, 13048, 13144, 13184, 13273, 13514, 13541, 13581, 13672, 13781, 13794, 13821, 13910, 13964, 14110, 14150, 14177, 14190, 14217, 14426, 14488, 14515, 14555, 14644] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h9 : ([14735, 14844, 14871, 14884, 14911, 14958, 15049, 15111, 15151, 15191, 15267, 15287, 15378, 15480, 15520, 15547, 15643, 15683, 15788, 15828, 15924, 16013, 16057, 16144, 16157, 16184, 16280, 16320, 16402, 16460, 16609, 16636] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  have h10 : ([16649, 16676, 16767] : List Code).all
+      (fun x => rowMask (factorLists 5).length columns5 (codeDigits x) == 0) = true := by decide +kernel
+  exact (appendAllTrue h0 (appendAllTrue h1 (appendAllTrue h2 (appendAllTrue h3 (appendAllTrue h4 (appendAllTrue h5 (appendAllTrue h6 (appendAllTrue h7 (appendAllTrue h8 (appendAllTrue h9 h10))))))))))
 theorem cross12_5 : crossOK 12 5 = true := by
   unfold crossOK
   exact crossFromMask cover5 (by rw [columnsEq5]; exact maskCheck12_5)
@@ -60,8 +131,29 @@ theorem cross12_5 : crossOK 12 5 = true := by
 private theorem maskCheck12_6 : crossMaskOK (factorLists 12) (factorLists 6) columns6 = true := by
   unfold crossMaskOK
   rw [sourceChunks12]
-  simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have h0 : ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h1 : ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h2 : ([3152, 3165, 3192, 3288, 3377, 3432, 3521, 3644, 3658, 3684, 3735, 3789, 3802, 3829, 3925, 4014, 4041, 4054, 4092, 4105, 4158, 4192, 4281, 4294, 4321, 4412, 4472, 4561, 4650, 4677, 4690, 4768] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h3 : ([4781, 4845, 4872, 4892, 4968, 4981, 5008, 5048, 5099, 5152, 5248, 5337, 5364, 5377, 5404, 5424, 5455, 5468, 5515, 5528, 5604, 5617, 5644, 5684, 5884, 5973, 6000, 6013, 6047, 6138, 6214, 6241] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h4 : ([6254, 6281, 6321, 6521, 6610, 6637, 6650, 6684, 6746, 6773, 6775, 6877, 6890, 6917, 6964, 7102, 7129, 7142, 7180, 7193, 7208, 7297, 7324, 7337, 7364, 7384, 7460, 7564, 7577, 7604, 7644, 7789] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h5 : ([7816, 7829, 7933, 7960, 7973, 8069, 8096, 8136, 8187, 8240, 8287, 8425, 8452, 8465, 8492, 8543, 8556, 8596, 8610, 8733, 8773, 8862, 8913, 8924, 9062, 9089, 9102, 9129, 9142, 9220, 9329, 9342] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h6 : ([9369, 9409, 9505, 9576, 9596, 9604, 9749, 9776, 9789, 9816, 9856, 9907, 9967, 10029, 10056, 10096, 10185, 10263, 10276, 10281, 10385, 10412, 10425, 10452, 10465, 10499, 10590, 10692, 10732, 10828, 10904, 10917] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h7 : ([11022, 11088, 11102, 11185, 11225, 11329, 11369, 11465, 11541, 11554, 11581, 11594, 11645, 11685, 11698, 11725, 11745, 11821, 11861, 11950, 12001, 12023, 12056, 12145, 12179, 12241, 12268, 12385, 12412, 12425, 12459, 12548] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h8 : ([12637, 12646, 12692, 12788, 12877, 12904, 12917, 12944, 13002, 13048, 13144, 13184, 13273, 13514, 13541, 13581, 13672, 13781, 13794, 13821, 13910, 13964, 14110, 14150, 14177, 14190, 14217, 14426, 14488, 14515, 14555, 14644] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h9 : ([14735, 14844, 14871, 14884, 14911, 14958, 15049, 15111, 15151, 15191, 15267, 15287, 15378, 15480, 15520, 15547, 15643, 15683, 15788, 15828, 15924, 16013, 16057, 16144, 16157, 16184, 16280, 16320, 16402, 16460, 16609, 16636] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  have h10 : ([16649, 16676, 16767] : List Code).all
+      (fun x => rowMask (factorLists 6).length columns6 (codeDigits x) == 0) = true := by decide +kernel
+  exact (appendAllTrue h0 (appendAllTrue h1 (appendAllTrue h2 (appendAllTrue h3 (appendAllTrue h4 (appendAllTrue h5 (appendAllTrue h6 (appendAllTrue h7 (appendAllTrue h8 (appendAllTrue h9 h10))))))))))
 theorem cross12_6 : crossOK 12 6 = true := by
   unfold crossOK
   exact crossFromMask cover6 (by rw [columnsEq6]; exact maskCheck12_6)
@@ -69,8 +161,29 @@ theorem cross12_6 : crossOK 12 6 = true := by
 private theorem maskCheck12_13 : crossMaskOK (factorLists 12) (factorLists 13) columns13 = true := by
   unfold crossMaskOK
   rw [sourceChunks12]
-  simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have h0 : ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h1 : ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h2 : ([3152, 3165, 3192, 3288, 3377, 3432, 3521, 3644, 3658, 3684, 3735, 3789, 3802, 3829, 3925, 4014, 4041, 4054, 4092, 4105, 4158, 4192, 4281, 4294, 4321, 4412, 4472, 4561, 4650, 4677, 4690, 4768] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h3 : ([4781, 4845, 4872, 4892, 4968, 4981, 5008, 5048, 5099, 5152, 5248, 5337, 5364, 5377, 5404, 5424, 5455, 5468, 5515, 5528, 5604, 5617, 5644, 5684, 5884, 5973, 6000, 6013, 6047, 6138, 6214, 6241] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h4 : ([6254, 6281, 6321, 6521, 6610, 6637, 6650, 6684, 6746, 6773, 6775, 6877, 6890, 6917, 6964, 7102, 7129, 7142, 7180, 7193, 7208, 7297, 7324, 7337, 7364, 7384, 7460, 7564, 7577, 7604, 7644, 7789] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h5 : ([7816, 7829, 7933, 7960, 7973, 8069, 8096, 8136, 8187, 8240, 8287, 8425, 8452, 8465, 8492, 8543, 8556, 8596, 8610, 8733, 8773, 8862, 8913, 8924, 9062, 9089, 9102, 9129, 9142, 9220, 9329, 9342] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h6 : ([9369, 9409, 9505, 9576, 9596, 9604, 9749, 9776, 9789, 9816, 9856, 9907, 9967, 10029, 10056, 10096, 10185, 10263, 10276, 10281, 10385, 10412, 10425, 10452, 10465, 10499, 10590, 10692, 10732, 10828, 10904, 10917] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h7 : ([11022, 11088, 11102, 11185, 11225, 11329, 11369, 11465, 11541, 11554, 11581, 11594, 11645, 11685, 11698, 11725, 11745, 11821, 11861, 11950, 12001, 12023, 12056, 12145, 12179, 12241, 12268, 12385, 12412, 12425, 12459, 12548] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h8 : ([12637, 12646, 12692, 12788, 12877, 12904, 12917, 12944, 13002, 13048, 13144, 13184, 13273, 13514, 13541, 13581, 13672, 13781, 13794, 13821, 13910, 13964, 14110, 14150, 14177, 14190, 14217, 14426, 14488, 14515, 14555, 14644] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h9 : ([14735, 14844, 14871, 14884, 14911, 14958, 15049, 15111, 15151, 15191, 15267, 15287, 15378, 15480, 15520, 15547, 15643, 15683, 15788, 15828, 15924, 16013, 16057, 16144, 16157, 16184, 16280, 16320, 16402, 16460, 16609, 16636] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  have h10 : ([16649, 16676, 16767] : List Code).all
+      (fun x => rowMask (factorLists 13).length columns13 (codeDigits x) == 0) = true := by decide +kernel
+  exact (appendAllTrue h0 (appendAllTrue h1 (appendAllTrue h2 (appendAllTrue h3 (appendAllTrue h4 (appendAllTrue h5 (appendAllTrue h6 (appendAllTrue h7 (appendAllTrue h8 (appendAllTrue h9 h10))))))))))
 theorem cross12_13 : crossOK 12 13 = true := by
   unfold crossOK
   exact crossFromMask cover13 (by rw [columnsEq13]; exact maskCheck12_13)
@@ -78,8 +191,29 @@ theorem cross12_13 : crossOK 12 13 = true := by
 private theorem maskCheck12_17 : crossMaskOK (factorLists 12) (factorLists 17) columns17 = true := by
   unfold crossMaskOK
   rw [sourceChunks12]
-  simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have h0 : ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h1 : ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h2 : ([3152, 3165, 3192, 3288, 3377, 3432, 3521, 3644, 3658, 3684, 3735, 3789, 3802, 3829, 3925, 4014, 4041, 4054, 4092, 4105, 4158, 4192, 4281, 4294, 4321, 4412, 4472, 4561, 4650, 4677, 4690, 4768] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h3 : ([4781, 4845, 4872, 4892, 4968, 4981, 5008, 5048, 5099, 5152, 5248, 5337, 5364, 5377, 5404, 5424, 5455, 5468, 5515, 5528, 5604, 5617, 5644, 5684, 5884, 5973, 6000, 6013, 6047, 6138, 6214, 6241] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h4 : ([6254, 6281, 6321, 6521, 6610, 6637, 6650, 6684, 6746, 6773, 6775, 6877, 6890, 6917, 6964, 7102, 7129, 7142, 7180, 7193, 7208, 7297, 7324, 7337, 7364, 7384, 7460, 7564, 7577, 7604, 7644, 7789] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h5 : ([7816, 7829, 7933, 7960, 7973, 8069, 8096, 8136, 8187, 8240, 8287, 8425, 8452, 8465, 8492, 8543, 8556, 8596, 8610, 8733, 8773, 8862, 8913, 8924, 9062, 9089, 9102, 9129, 9142, 9220, 9329, 9342] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h6 : ([9369, 9409, 9505, 9576, 9596, 9604, 9749, 9776, 9789, 9816, 9856, 9907, 9967, 10029, 10056, 10096, 10185, 10263, 10276, 10281, 10385, 10412, 10425, 10452, 10465, 10499, 10590, 10692, 10732, 10828, 10904, 10917] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h7 : ([11022, 11088, 11102, 11185, 11225, 11329, 11369, 11465, 11541, 11554, 11581, 11594, 11645, 11685, 11698, 11725, 11745, 11821, 11861, 11950, 12001, 12023, 12056, 12145, 12179, 12241, 12268, 12385, 12412, 12425, 12459, 12548] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h8 : ([12637, 12646, 12692, 12788, 12877, 12904, 12917, 12944, 13002, 13048, 13144, 13184, 13273, 13514, 13541, 13581, 13672, 13781, 13794, 13821, 13910, 13964, 14110, 14150, 14177, 14190, 14217, 14426, 14488, 14515, 14555, 14644] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h9 : ([14735, 14844, 14871, 14884, 14911, 14958, 15049, 15111, 15151, 15191, 15267, 15287, 15378, 15480, 15520, 15547, 15643, 15683, 15788, 15828, 15924, 16013, 16057, 16144, 16157, 16184, 16280, 16320, 16402, 16460, 16609, 16636] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  have h10 : ([16649, 16676, 16767] : List Code).all
+      (fun x => rowMask (factorLists 17).length columns17 (codeDigits x) == 0) = true := by decide +kernel
+  exact (appendAllTrue h0 (appendAllTrue h1 (appendAllTrue h2 (appendAllTrue h3 (appendAllTrue h4 (appendAllTrue h5 (appendAllTrue h6 (appendAllTrue h7 (appendAllTrue h8 (appendAllTrue h9 h10))))))))))
 theorem cross12_17 : crossOK 12 17 = true := by
   unfold crossOK
   exact crossFromMask cover17 (by rw [columnsEq17]; exact maskCheck12_17)
@@ -87,8 +221,29 @@ theorem cross12_17 : crossOK 12 17 = true := by
 private theorem maskCheck12_18 : crossMaskOK (factorLists 12) (factorLists 18) columns18 = true := by
   unfold crossMaskOK
   rw [sourceChunks12]
-  simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have h0 : ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h1 : ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h2 : ([3152, 3165, 3192, 3288, 3377, 3432, 3521, 3644, 3658, 3684, 3735, 3789, 3802, 3829, 3925, 4014, 4041, 4054, 4092, 4105, 4158, 4192, 4281, 4294, 4321, 4412, 4472, 4561, 4650, 4677, 4690, 4768] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h3 : ([4781, 4845, 4872, 4892, 4968, 4981, 5008, 5048, 5099, 5152, 5248, 5337, 5364, 5377, 5404, 5424, 5455, 5468, 5515, 5528, 5604, 5617, 5644, 5684, 5884, 5973, 6000, 6013, 6047, 6138, 6214, 6241] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h4 : ([6254, 6281, 6321, 6521, 6610, 6637, 6650, 6684, 6746, 6773, 6775, 6877, 6890, 6917, 6964, 7102, 7129, 7142, 7180, 7193, 7208, 7297, 7324, 7337, 7364, 7384, 7460, 7564, 7577, 7604, 7644, 7789] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h5 : ([7816, 7829, 7933, 7960, 7973, 8069, 8096, 8136, 8187, 8240, 8287, 8425, 8452, 8465, 8492, 8543, 8556, 8596, 8610, 8733, 8773, 8862, 8913, 8924, 9062, 9089, 9102, 9129, 9142, 9220, 9329, 9342] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h6 : ([9369, 9409, 9505, 9576, 9596, 9604, 9749, 9776, 9789, 9816, 9856, 9907, 9967, 10029, 10056, 10096, 10185, 10263, 10276, 10281, 10385, 10412, 10425, 10452, 10465, 10499, 10590, 10692, 10732, 10828, 10904, 10917] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h7 : ([11022, 11088, 11102, 11185, 11225, 11329, 11369, 11465, 11541, 11554, 11581, 11594, 11645, 11685, 11698, 11725, 11745, 11821, 11861, 11950, 12001, 12023, 12056, 12145, 12179, 12241, 12268, 12385, 12412, 12425, 12459, 12548] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h8 : ([12637, 12646, 12692, 12788, 12877, 12904, 12917, 12944, 13002, 13048, 13144, 13184, 13273, 13514, 13541, 13581, 13672, 13781, 13794, 13821, 13910, 13964, 14110, 14150, 14177, 14190, 14217, 14426, 14488, 14515, 14555, 14644] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h9 : ([14735, 14844, 14871, 14884, 14911, 14958, 15049, 15111, 15151, 15191, 15267, 15287, 15378, 15480, 15520, 15547, 15643, 15683, 15788, 15828, 15924, 16013, 16057, 16144, 16157, 16184, 16280, 16320, 16402, 16460, 16609, 16636] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  have h10 : ([16649, 16676, 16767] : List Code).all
+      (fun x => rowMask (factorLists 18).length columns18 (codeDigits x) == 0) = true := by decide +kernel
+  exact (appendAllTrue h0 (appendAllTrue h1 (appendAllTrue h2 (appendAllTrue h3 (appendAllTrue h4 (appendAllTrue h5 (appendAllTrue h6 (appendAllTrue h7 (appendAllTrue h8 (appendAllTrue h9 h10))))))))))
 theorem cross12_18 : crossOK 12 18 = true := by
   unfold crossOK
   exact crossFromMask cover18 (by rw [columnsEq18]; exact maskCheck12_18)
@@ -96,61 +251,82 @@ theorem cross12_18 : crossOK 12 18 = true := by
 private theorem maskCheck12_20 : crossMaskOK (factorLists 12) (factorLists 20) columns20 = true := by
   unfold crossMaskOK
   rw [sourceChunks12]
-  simp only [List.all_append, Bool.and_eq_true]
-  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  have h0 : ([37, 64, 77, 111, 200, 289, 340, 344, 440, 516, 529, 556, 596, 647, 700, 720, 796, 836, 912, 925, 952, 1003, 1016, 1076, 1152, 1165, 1232, 1323, 1433, 1473, 1562, 1680] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h1 : ([1762, 1789, 1802, 1829, 1842, 1869, 1960, 1965, 2069, 2109, 2198, 2232, 2294, 2321, 2323, 2334, 2476, 2489, 2516, 2529, 2556, 2603, 2743, 2756, 2796, 2885, 2912, 2932, 3008, 3021, 3112, 3125] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h2 : ([3152, 3165, 3192, 3288, 3377, 3432, 3521, 3644, 3658, 3684, 3735, 3789, 3802, 3829, 3925, 4014, 4041, 4054, 4092, 4105, 4158, 4192, 4281, 4294, 4321, 4412, 4472, 4561, 4650, 4677, 4690, 4768] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h3 : ([4781, 4845, 4872, 4892, 4968, 4981, 5008, 5048, 5099, 5152, 5248, 5337, 5364, 5377, 5404, 5424, 5455, 5468, 5515, 5528, 5604, 5617, 5644, 5684, 5884, 5973, 6000, 6013, 6047, 6138, 6214, 6241] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h4 : ([6254, 6281, 6321, 6521, 6610, 6637, 6650, 6684, 6746, 6773, 6775, 6877, 6890, 6917, 6964, 7102, 7129, 7142, 7180, 7193, 7208, 7297, 7324, 7337, 7364, 7384, 7460, 7564, 7577, 7604, 7644, 7789] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h5 : ([7816, 7829, 7933, 7960, 7973, 8069, 8096, 8136, 8187, 8240, 8287, 8425, 8452, 8465, 8492, 8543, 8556, 8596, 8610, 8733, 8773, 8862, 8913, 8924, 9062, 9089, 9102, 9129, 9142, 9220, 9329, 9342] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h6 : ([9369, 9409, 9505, 9576, 9596, 9604, 9749, 9776, 9789, 9816, 9856, 9907, 9967, 10029, 10056, 10096, 10185, 10263, 10276, 10281, 10385, 10412, 10425, 10452, 10465, 10499, 10590, 10692, 10732, 10828, 10904, 10917] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h7 : ([11022, 11088, 11102, 11185, 11225, 11329, 11369, 11465, 11541, 11554, 11581, 11594, 11645, 11685, 11698, 11725, 11745, 11821, 11861, 11950, 12001, 12023, 12056, 12145, 12179, 12241, 12268, 12385, 12412, 12425, 12459, 12548] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h8 : ([12637, 12646, 12692, 12788, 12877, 12904, 12917, 12944, 13002, 13048, 13144, 13184, 13273, 13514, 13541, 13581, 13672, 13781, 13794, 13821, 13910, 13964, 14110, 14150, 14177, 14190, 14217, 14426, 14488, 14515, 14555, 14644] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h9 : ([14735, 14844, 14871, 14884, 14911, 14958, 15049, 15111, 15151, 15191, 15267, 15287, 15378, 15480, 15520, 15547, 15643, 15683, 15788, 15828, 15924, 16013, 16057, 16144, 16157, 16184, 16280, 16320, 16402, 16460, 16609, 16636] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  have h10 : ([16649, 16676, 16767] : List Code).all
+      (fun x => rowMask (factorLists 20).length columns20 (codeDigits x) == 0) = true := by decide +kernel
+  exact (appendAllTrue h0 (appendAllTrue h1 (appendAllTrue h2 (appendAllTrue h3 (appendAllTrue h4 (appendAllTrue h5 (appendAllTrue h6 (appendAllTrue h7 (appendAllTrue h8 (appendAllTrue h9 h10))))))))))
 theorem cross12_20 : crossOK 12 20 = true := by
   unfold crossOK
   exact crossFromMask cover20 (by rw [columnsEq20]; exact maskCheck12_20)
 
 theorem crossChecks12 : ∀ j : Fin 21, separation 12 j = true → crossOK 12 j = true := by
-  intro j h
+  intro j
   fin_cases j
-  · have hf : separation 12 0 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 12 1 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross12_2
-  · have hf : separation 12 3 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross12_4
-  · exact cross12_5
-  · exact cross12_6
-  · have hf : separation 12 7 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 12 8 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 12 9 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 12 10 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 12 11 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 12 12 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross12_13
-  · have hf : separation 12 14 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 12 15 = false := by decide
-    rw [hf] at h
-    contradiction
-  · have hf : separation 12 16 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross12_17
-  · exact cross12_18
-  · have hf : separation 12 19 = false := by decide
-    rw [hf] at h
-    contradiction
-  · exact cross12_20
+  · intro h
+    have hf : separation 12 0 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 12 1 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross12_2
+  · intro h
+    have hf : separation 12 3 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross12_4
+  · exact fun _ => cross12_5
+  · exact fun _ => cross12_6
+  · intro h
+    have hf : separation 12 7 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 12 8 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 12 9 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 12 10 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 12 11 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 12 12 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross12_13
+  · intro h
+    have hf : separation 12 14 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 12 15 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · intro h
+    have hf : separation 12 16 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross12_17
+  · exact fun _ => cross12_18
+  · intro h
+    have hf : separation 12 19 = false := by decide
+    exact False.elim (Bool.false_ne_true (hf.symm.trans h))
+  · exact fun _ => cross12_20
 #print axioms crossChecks12
 end FalsifaiC7.FactorKernel
