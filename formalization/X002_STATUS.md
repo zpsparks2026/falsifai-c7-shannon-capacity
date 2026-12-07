@@ -1,0 +1,6 @@
+# X002 formalization — stage 1 (work in progress)
+Target: the exact publicly released 700-coordinate X002 witness, strict endpoint 3.258840746644975107662540776574, certificate blob 3d254bd61149a024cd75ff4c14bb5cf21fbb1927, SHA256 e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1. Base proof pinned at b2ae7f442118525b77c1ab676b580012e70fb5d8. Do not alter historical proof or transfer its theorem to X002.
+
+Stage 1 generates all 88 actual factor-independence obligations with the previously verified generic bitset reflection, checked label and conflict masks; separate exact root/conditional capacity bridge. Four bounded groups plus arithmetic. A successful stage 1 is not a full capacity theorem.
+
+Remaining: sound physical cross-separation for the new factor relation; new transformed-factor parity histograms; all 7 variable side books (22,59,177,530,1443,4151,14250 rows) and J/Q with kernel-checked sums; retain old ten-coordinate code and abstract terminal geometry only after checking structural identity; regenerate recursive weights, physical DAG and terminal sum; close unconditional exact theorem with only the three standard axioms. No new optimization. Public main still honestly marks the X002 full Lean proof pending. No global priority or independent registry claim.
