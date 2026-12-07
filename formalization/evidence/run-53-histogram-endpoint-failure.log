@@ -1,0 +1,512 @@
+2026-12-07T13:18:57.0887387Z error: FalsifaiC7/FactorMasks.lean:411:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.0888022Z   List.map (fun x => histogramMask (sigma x)) (factorLists 0)
+2026-12-07T13:18:57.0888435Z in the target expression
+2026-12-07T13:18:57.0888754Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0889386Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨0, ⋯⟩)))).length =
+2026-12-07T13:18:57.0889942Z     (expected ((fun i => i) ⟨0, ⋯⟩)).get m
+2026-12-07T13:18:57.0890169Z 
+2026-12-07T13:18:57.0890305Z case «0»
+2026-12-07T13:18:57.0890541Z m : Mask
+2026-12-07T13:18:57.0890831Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0891419Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨0, ⋯⟩)))).length =
+2026-12-07T13:18:57.0891961Z     (expected ((fun i => i) ⟨0, ⋯⟩)).get m
+2026-12-07T13:18:57.0892193Z 
+2026-12-07T13:18:57.0893232Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.0926657Z Full error:
+2026-12-07T13:18:57.0927029Z   Application type mismatch: The argument
+2026-12-07T13:18:57.0927373Z     Nat.le_refl 21
+2026-12-07T13:18:57.0927646Z   has type
+2026-12-07T13:18:57.0927948Z     21 ≤ 21
+2026-12-07T13:18:57.0928211Z   but is expected to have type
+2026-12-07T13:18:57.0928528Z     20 < 21
+2026-12-07T13:18:57.0928774Z   in the application
+2026-12-07T13:18:57.0929066Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.0929843Z error: FalsifaiC7/FactorMasks.lean:414:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.0930475Z   List.map (fun x => histogramMask (sigma x)) (factorLists 1)
+2026-12-07T13:18:57.0930864Z in the target expression
+2026-12-07T13:18:57.0931171Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0931750Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨1, ⋯⟩)))).length =
+2026-12-07T13:18:57.0932526Z     (expected ((fun i => i) ⟨1, ⋯⟩)).get m
+2026-12-07T13:18:57.0932760Z 
+2026-12-07T13:18:57.0932889Z case «1»
+2026-12-07T13:18:57.0933130Z m : Mask
+2026-12-07T13:18:57.0933434Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0934150Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨1, ⋯⟩)))).length =
+2026-12-07T13:18:57.0934687Z     (expected ((fun i => i) ⟨1, ⋯⟩)).get m
+2026-12-07T13:18:57.0934905Z 
+2026-12-07T13:18:57.0935929Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.0937185Z Full error:
+2026-12-07T13:18:57.0937457Z   Application type mismatch: The argument
+2026-12-07T13:18:57.0937791Z     Nat.le_refl 21
+2026-12-07T13:18:57.0938054Z   has type
+2026-12-07T13:18:57.0938322Z     21 ≤ 21
+2026-12-07T13:18:57.0938589Z   but is expected to have type
+2026-12-07T13:18:57.0938891Z     20 < 21
+2026-12-07T13:18:57.0939156Z   in the application
+2026-12-07T13:18:57.0939441Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.0939996Z error: FalsifaiC7/FactorMasks.lean:417:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.0940608Z   List.map (fun x => histogramMask (sigma x)) (factorLists 2)
+2026-12-07T13:18:57.0941001Z in the target expression
+2026-12-07T13:18:57.0941317Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0941886Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨2, ⋯⟩)))).length =
+2026-12-07T13:18:57.0942420Z     (expected ((fun i => i) ⟨2, ⋯⟩)).get m
+2026-12-07T13:18:57.0942640Z 
+2026-12-07T13:18:57.0942771Z case «2»
+2026-12-07T13:18:57.0943018Z m : Mask
+2026-12-07T13:18:57.0943322Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0944118Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨2, ⋯⟩)))).length =
+2026-12-07T13:18:57.0944666Z     (expected ((fun i => i) ⟨2, ⋯⟩)).get m
+2026-12-07T13:18:57.0944898Z 
+2026-12-07T13:18:57.0945918Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.0947097Z Full error:
+2026-12-07T13:18:57.0947523Z   Application type mismatch: The argument
+2026-12-07T13:18:57.0947858Z     Nat.le_refl 21
+2026-12-07T13:18:57.0948118Z   has type
+2026-12-07T13:18:57.0948390Z     21 ≤ 21
+2026-12-07T13:18:57.0948660Z   but is expected to have type
+2026-12-07T13:18:57.0948973Z     20 < 21
+2026-12-07T13:18:57.0949227Z   in the application
+2026-12-07T13:18:57.0949521Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.0950083Z error: FalsifaiC7/FactorMasks.lean:420:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.0950716Z   List.map (fun x => histogramMask (sigma x)) (factorLists 3)
+2026-12-07T13:18:57.0951122Z in the target expression
+2026-12-07T13:18:57.0951431Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0952008Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨3, ⋯⟩)))).length =
+2026-12-07T13:18:57.0952542Z     (expected ((fun i => i) ⟨3, ⋯⟩)).get m
+2026-12-07T13:18:57.0952765Z 
+2026-12-07T13:18:57.0952908Z case «3»
+2026-12-07T13:18:57.0953143Z m : Mask
+2026-12-07T13:18:57.0953443Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0984253Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨3, ⋯⟩)))).length =
+2026-12-07T13:18:57.0984795Z     (expected ((fun i => i) ⟨3, ⋯⟩)).get m
+2026-12-07T13:18:57.0985024Z 
+2026-12-07T13:18:57.0986210Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.0987408Z Full error:
+2026-12-07T13:18:57.0987718Z   Application type mismatch: The argument
+2026-12-07T13:18:57.0988071Z     Nat.le_refl 21
+2026-12-07T13:18:57.0988348Z   has type
+2026-12-07T13:18:57.0988619Z     21 ≤ 21
+2026-12-07T13:18:57.0988891Z   but is expected to have type
+2026-12-07T13:18:57.0989204Z     20 < 21
+2026-12-07T13:18:57.0989470Z   in the application
+2026-12-07T13:18:57.0989762Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.0990322Z error: FalsifaiC7/FactorMasks.lean:423:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.0990946Z   List.map (fun x => histogramMask (sigma x)) (factorLists 4)
+2026-12-07T13:18:57.0991365Z in the target expression
+2026-12-07T13:18:57.0991679Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0992269Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨4, ⋯⟩)))).length =
+2026-12-07T13:18:57.0992809Z     (expected ((fun i => i) ⟨4, ⋯⟩)).get m
+2026-12-07T13:18:57.0993034Z 
+2026-12-07T13:18:57.0993165Z case «4»
+2026-12-07T13:18:57.0993408Z m : Mask
+2026-12-07T13:18:57.0993908Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.0994494Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨4, ⋯⟩)))).length =
+2026-12-07T13:18:57.0995036Z     (expected ((fun i => i) ⟨4, ⋯⟩)).get m
+2026-12-07T13:18:57.0995260Z 
+2026-12-07T13:18:57.0996279Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.0997486Z Full error:
+2026-12-07T13:18:57.0997782Z   Application type mismatch: The argument
+2026-12-07T13:18:57.0998187Z     Nat.le_refl 21
+2026-12-07T13:18:57.0998463Z   has type
+2026-12-07T13:18:57.0998866Z     21 ≤ 21
+2026-12-07T13:18:57.0999128Z   but is expected to have type
+2026-12-07T13:18:57.0999434Z     20 < 21
+2026-12-07T13:18:57.0999691Z   in the application
+2026-12-07T13:18:57.0999982Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1000545Z error: FalsifaiC7/FactorMasks.lean:426:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1001169Z   List.map (fun x => histogramMask (sigma x)) (factorLists 5)
+2026-12-07T13:18:57.1001750Z in the target expression
+2026-12-07T13:18:57.1002063Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1002648Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨5, ⋯⟩)))).length =
+2026-12-07T13:18:57.1003188Z     (expected ((fun i => i) ⟨5, ⋯⟩)).get m
+2026-12-07T13:18:57.1003411Z 
+2026-12-07T13:18:57.1003548Z case «5»
+2026-12-07T13:18:57.1003912Z m : Mask
+2026-12-07T13:18:57.1004218Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1004781Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨5, ⋯⟩)))).length =
+2026-12-07T13:18:57.1005317Z     (expected ((fun i => i) ⟨5, ⋯⟩)).get m
+2026-12-07T13:18:57.1005547Z 
+2026-12-07T13:18:57.1006549Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1007751Z Full error:
+2026-12-07T13:18:57.1008025Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1008370Z     Nat.le_refl 21
+2026-12-07T13:18:57.1008632Z   has type
+2026-12-07T13:18:57.1008906Z     21 ≤ 21
+2026-12-07T13:18:57.1009170Z   but is expected to have type
+2026-12-07T13:18:57.1009471Z     20 < 21
+2026-12-07T13:18:57.1009724Z   in the application
+2026-12-07T13:18:57.1010269Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1010815Z error: FalsifaiC7/FactorMasks.lean:429:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1011434Z   List.map (fun x => histogramMask (sigma x)) (factorLists 6)
+2026-12-07T13:18:57.1011835Z in the target expression
+2026-12-07T13:18:57.1012147Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1012711Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨6, ⋯⟩)))).length =
+2026-12-07T13:18:57.1013268Z     (expected ((fun i => i) ⟨6, ⋯⟩)).get m
+2026-12-07T13:18:57.1013492Z 
+2026-12-07T13:18:57.1013859Z case «6»
+2026-12-07T13:18:57.1014104Z m : Mask
+2026-12-07T13:18:57.1014403Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1014965Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨6, ⋯⟩)))).length =
+2026-12-07T13:18:57.1015498Z     (expected ((fun i => i) ⟨6, ⋯⟩)).get m
+2026-12-07T13:18:57.1015719Z 
+2026-12-07T13:18:57.1016740Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1017932Z Full error:
+2026-12-07T13:18:57.1018206Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1018549Z     Nat.le_refl 21
+2026-12-07T13:18:57.1018810Z   has type
+2026-12-07T13:18:57.1019088Z     21 ≤ 21
+2026-12-07T13:18:57.1019356Z   but is expected to have type
+2026-12-07T13:18:57.1019655Z     20 < 21
+2026-12-07T13:18:57.1019902Z   in the application
+2026-12-07T13:18:57.1020186Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1020745Z error: FalsifaiC7/FactorMasks.lean:432:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1021452Z   List.map (fun x => histogramMask (sigma x)) (factorLists 7)
+2026-12-07T13:18:57.1022034Z in the target expression
+2026-12-07T13:18:57.1022429Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1022994Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨7, ⋯⟩)))).length =
+2026-12-07T13:18:57.1023457Z     (expected ((fun i => i) ⟨7, ⋯⟩)).get m
+2026-12-07T13:18:57.1023803Z 
+2026-12-07T13:18:57.1023981Z case «7»
+2026-12-07T13:18:57.1024269Z m : Mask
+2026-12-07T13:18:57.1024524Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1024993Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨7, ⋯⟩)))).length =
+2026-12-07T13:18:57.1025602Z     (expected ((fun i => i) ⟨7, ⋯⟩)).get m
+2026-12-07T13:18:57.1025781Z 
+2026-12-07T13:18:57.1026579Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1027511Z Full error:
+2026-12-07T13:18:57.1027749Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1028039Z     Nat.le_refl 21
+2026-12-07T13:18:57.1028271Z   has type
+2026-12-07T13:18:57.1028496Z     21 ≤ 21
+2026-12-07T13:18:57.1028726Z   but is expected to have type
+2026-12-07T13:18:57.1028992Z     20 < 21
+2026-12-07T13:18:57.1029218Z   in the application
+2026-12-07T13:18:57.1029471Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1029922Z error: FalsifaiC7/FactorMasks.lean:435:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1030452Z   List.map (fun x => histogramMask (sigma x)) (factorLists 8)
+2026-12-07T13:18:57.1030790Z in the target expression
+2026-12-07T13:18:57.1031059Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1031541Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨8, ⋯⟩)))).length =
+2026-12-07T13:18:57.1031981Z     (expected ((fun i => i) ⟨8, ⋯⟩)).get m
+2026-12-07T13:18:57.1032273Z 
+2026-12-07T13:18:57.1032391Z case «8»
+2026-12-07T13:18:57.1032605Z m : Mask
+2026-12-07T13:18:57.1032864Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1033308Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨8, ⋯⟩)))).length =
+2026-12-07T13:18:57.1033915Z     (expected ((fun i => i) ⟨8, ⋯⟩)).get m
+2026-12-07T13:18:57.1034103Z 
+2026-12-07T13:18:57.1034894Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1035851Z Full error:
+2026-12-07T13:18:57.1036092Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1036389Z     Nat.le_refl 21
+2026-12-07T13:18:57.1036619Z   has type
+2026-12-07T13:18:57.1036850Z     21 ≤ 21
+2026-12-07T13:18:57.1037085Z   but is expected to have type
+2026-12-07T13:18:57.1037351Z     20 < 21
+2026-12-07T13:18:57.1037573Z   in the application
+2026-12-07T13:18:57.1037823Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1038283Z error: FalsifaiC7/FactorMasks.lean:438:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1038785Z   List.map (fun x => histogramMask (sigma x)) (factorLists 9)
+2026-12-07T13:18:57.1039119Z in the target expression
+2026-12-07T13:18:57.1039383Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1039876Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨9, ⋯⟩)))).length =
+2026-12-07T13:18:57.1040331Z     (expected ((fun i => i) ⟨9, ⋯⟩)).get m
+2026-12-07T13:18:57.1040517Z 
+2026-12-07T13:18:57.1040625Z case «9»
+2026-12-07T13:18:57.1040839Z m : Mask
+2026-12-07T13:18:57.1041087Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1041543Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨9, ⋯⟩)))).length =
+2026-12-07T13:18:57.1041995Z     (expected ((fun i => i) ⟨9, ⋯⟩)).get m
+2026-12-07T13:18:57.1042186Z 
+2026-12-07T13:18:57.1042968Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1044055Z Full error:
+2026-12-07T13:18:57.1044424Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1044717Z     Nat.le_refl 21
+2026-12-07T13:18:57.1044945Z   has type
+2026-12-07T13:18:57.1045179Z     21 ≤ 21
+2026-12-07T13:18:57.1045404Z   but is expected to have type
+2026-12-07T13:18:57.1045664Z     20 < 21
+2026-12-07T13:18:57.1045890Z   in the application
+2026-12-07T13:18:57.1046145Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1046602Z error: FalsifaiC7/FactorMasks.lean:441:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1047112Z   List.map (fun x => histogramMask (sigma x)) (factorLists 10)
+2026-12-07T13:18:57.1047445Z in the target expression
+2026-12-07T13:18:57.1047717Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1048190Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨10, ⋯⟩)))).length =
+2026-12-07T13:18:57.1048634Z     (expected ((fun i => i) ⟨10, ⋯⟩)).get m
+2026-12-07T13:18:57.1048822Z 
+2026-12-07T13:18:57.1048936Z case «10»
+2026-12-07T13:18:57.1049160Z m : Mask
+2026-12-07T13:18:57.1049413Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1049862Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨10, ⋯⟩)))).length =
+2026-12-07T13:18:57.1050298Z     (expected ((fun i => i) ⟨10, ⋯⟩)).get m
+2026-12-07T13:18:57.1050485Z 
+2026-12-07T13:18:57.1051397Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1052355Z Full error:
+2026-12-07T13:18:57.1052595Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1052889Z     Nat.le_refl 21
+2026-12-07T13:18:57.1053123Z   has type
+2026-12-07T13:18:57.1053353Z     21 ≤ 21
+2026-12-07T13:18:57.1053585Z   but is expected to have type
+2026-12-07T13:18:57.1054000Z     20 < 21
+2026-12-07T13:18:57.1054234Z   in the application
+2026-12-07T13:18:57.1054492Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1054957Z error: FalsifaiC7/FactorMasks.lean:444:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1055473Z   List.map (fun x => histogramMask (sigma x)) (factorLists 11)
+2026-12-07T13:18:57.1055813Z in the target expression
+2026-12-07T13:18:57.1056087Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1056581Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨11, ⋯⟩)))).length =
+2026-12-07T13:18:57.1057020Z     (expected ((fun i => i) ⟨11, ⋯⟩)).get m
+2026-12-07T13:18:57.1057205Z 
+2026-12-07T13:18:57.1057323Z case «11»
+2026-12-07T13:18:57.1057538Z m : Mask
+2026-12-07T13:18:57.1057790Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1058241Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨11, ⋯⟩)))).length =
+2026-12-07T13:18:57.1058718Z     (expected ((fun i => i) ⟨11, ⋯⟩)).get m
+2026-12-07T13:18:57.1058909Z 
+2026-12-07T13:18:57.1059689Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1060631Z Full error:
+2026-12-07T13:18:57.1060879Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1061192Z     Nat.le_refl 21
+2026-12-07T13:18:57.1061430Z   has type
+2026-12-07T13:18:57.1061665Z     21 ≤ 21
+2026-12-07T13:18:57.1061896Z   but is expected to have type
+2026-12-07T13:18:57.1062162Z     20 < 21
+2026-12-07T13:18:57.1062381Z   in the application
+2026-12-07T13:18:57.1062631Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1063081Z error: FalsifaiC7/FactorMasks.lean:447:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1063585Z   List.map (fun x => histogramMask (sigma x)) (factorLists 12)
+2026-12-07T13:18:57.1064220Z in the target expression
+2026-12-07T13:18:57.1064489Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1064964Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨12, ⋯⟩)))).length =
+2026-12-07T13:18:57.1065409Z     (expected ((fun i => i) ⟨12, ⋯⟩)).get m
+2026-12-07T13:18:57.1065598Z 
+2026-12-07T13:18:57.1065707Z case «12»
+2026-12-07T13:18:57.1065918Z m : Mask
+2026-12-07T13:18:57.1066180Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1066638Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨12, ⋯⟩)))).length =
+2026-12-07T13:18:57.1067074Z     (expected ((fun i => i) ⟨12, ⋯⟩)).get m
+2026-12-07T13:18:57.1067265Z 
+2026-12-07T13:18:57.1068045Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1068986Z Full error:
+2026-12-07T13:18:57.1069223Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1069511Z     Nat.le_refl 21
+2026-12-07T13:18:57.1069743Z   has type
+2026-12-07T13:18:57.1069970Z     21 ≤ 21
+2026-12-07T13:18:57.1070197Z   but is expected to have type
+2026-12-07T13:18:57.1070460Z     20 < 21
+2026-12-07T13:18:57.1070679Z   in the application
+2026-12-07T13:18:57.1071041Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1071502Z error: FalsifaiC7/FactorMasks.lean:450:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1072003Z   List.map (fun x => histogramMask (sigma x)) (factorLists 13)
+2026-12-07T13:18:57.1072339Z in the target expression
+2026-12-07T13:18:57.1072612Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1073091Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨13, ⋯⟩)))).length =
+2026-12-07T13:18:57.1073546Z     (expected ((fun i => i) ⟨13, ⋯⟩)).get m
+2026-12-07T13:18:57.1073920Z 
+2026-12-07T13:18:57.1074055Z case «13»
+2026-12-07T13:18:57.1074279Z m : Mask
+2026-12-07T13:18:57.1074555Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1075023Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨13, ⋯⟩)))).length =
+2026-12-07T13:18:57.1083556Z     (expected ((fun i => i) ⟨13, ⋯⟩)).get m
+2026-12-07T13:18:57.1083988Z 
+2026-12-07T13:18:57.1084814Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1085758Z Full error:
+2026-12-07T13:18:57.1086004Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1086302Z     Nat.le_refl 21
+2026-12-07T13:18:57.1086564Z   has type
+2026-12-07T13:18:57.1086856Z     21 ≤ 21
+2026-12-07T13:18:57.1087093Z   but is expected to have type
+2026-12-07T13:18:57.1087364Z     20 < 21
+2026-12-07T13:18:57.1087602Z   in the application
+2026-12-07T13:18:57.1087868Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1088335Z error: FalsifaiC7/FactorMasks.lean:453:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1088868Z   List.map (fun x => histogramMask (sigma x)) (factorLists 14)
+2026-12-07T13:18:57.1089231Z in the target expression
+2026-12-07T13:18:57.1089514Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1090004Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨14, ⋯⟩)))).length =
+2026-12-07T13:18:57.1090459Z     (expected ((fun i => i) ⟨14, ⋯⟩)).get m
+2026-12-07T13:18:57.1090647Z 
+2026-12-07T13:18:57.1090771Z case «14»
+2026-12-07T13:18:57.1090995Z m : Mask
+2026-12-07T13:18:57.1091252Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1091734Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨14, ⋯⟩)))).length =
+2026-12-07T13:18:57.1092357Z     (expected ((fun i => i) ⟨14, ⋯⟩)).get m
+2026-12-07T13:18:57.1092550Z 
+2026-12-07T13:18:57.1093345Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1094460Z Full error:
+2026-12-07T13:18:57.1094707Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1094998Z     Nat.le_refl 21
+2026-12-07T13:18:57.1095232Z   has type
+2026-12-07T13:18:57.1095473Z     21 ≤ 21
+2026-12-07T13:18:57.1095699Z   but is expected to have type
+2026-12-07T13:18:57.1095964Z     20 < 21
+2026-12-07T13:18:57.1096191Z   in the application
+2026-12-07T13:18:57.1096450Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1096909Z error: FalsifaiC7/FactorMasks.lean:456:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1097440Z   List.map (fun x => histogramMask (sigma x)) (factorLists 15)
+2026-12-07T13:18:57.1097778Z in the target expression
+2026-12-07T13:18:57.1098043Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1098579Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨15, ⋯⟩)))).length =
+2026-12-07T13:18:57.1099031Z     (expected ((fun i => i) ⟨15, ⋯⟩)).get m
+2026-12-07T13:18:57.1099350Z 
+2026-12-07T13:18:57.1099464Z case «15»
+2026-12-07T13:18:57.1099682Z m : Mask
+2026-12-07T13:18:57.1099947Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1100424Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨15, ⋯⟩)))).length =
+2026-12-07T13:18:57.1100862Z     (expected ((fun i => i) ⟨15, ⋯⟩)).get m
+2026-12-07T13:18:57.1101050Z 
+2026-12-07T13:18:57.1101852Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1102789Z Full error:
+2026-12-07T13:18:57.1103036Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1103333Z     Nat.le_refl 21
+2026-12-07T13:18:57.1103578Z   has type
+2026-12-07T13:18:57.1103973Z     21 ≤ 21
+2026-12-07T13:18:57.1104217Z   but is expected to have type
+2026-12-07T13:18:57.1104498Z     20 < 21
+2026-12-07T13:18:57.1104719Z   in the application
+2026-12-07T13:18:57.1104982Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1105441Z error: FalsifaiC7/FactorMasks.lean:459:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1105955Z   List.map (fun x => histogramMask (sigma x)) (factorLists 16)
+2026-12-07T13:18:57.1106299Z in the target expression
+2026-12-07T13:18:57.1106573Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1107051Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨16, ⋯⟩)))).length =
+2026-12-07T13:18:57.1107503Z     (expected ((fun i => i) ⟨16, ⋯⟩)).get m
+2026-12-07T13:18:57.1107698Z 
+2026-12-07T13:18:57.1107824Z case «16»
+2026-12-07T13:18:57.1108052Z m : Mask
+2026-12-07T13:18:57.1108316Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1108804Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨16, ⋯⟩)))).length =
+2026-12-07T13:18:57.1109257Z     (expected ((fun i => i) ⟨16, ⋯⟩)).get m
+2026-12-07T13:18:57.1109447Z 
+2026-12-07T13:18:57.1110281Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1111227Z Full error:
+2026-12-07T13:18:57.1111601Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1111901Z     Nat.le_refl 21
+2026-12-07T13:18:57.1112139Z   has type
+2026-12-07T13:18:57.1112392Z     21 ≤ 21
+2026-12-07T13:18:57.1112621Z   but is expected to have type
+2026-12-07T13:18:57.1112892Z     20 < 21
+2026-12-07T13:18:57.1113112Z   in the application
+2026-12-07T13:18:57.1113369Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1114030Z error: FalsifaiC7/FactorMasks.lean:462:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1114543Z   List.map (fun x => histogramMask (sigma x)) (factorLists 17)
+2026-12-07T13:18:57.1114884Z in the target expression
+2026-12-07T13:18:57.1115154Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1115630Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨17, ⋯⟩)))).length =
+2026-12-07T13:18:57.1116077Z     (expected ((fun i => i) ⟨17, ⋯⟩)).get m
+2026-12-07T13:18:57.1116262Z 
+2026-12-07T13:18:57.1116379Z case «17»
+2026-12-07T13:18:57.1116606Z m : Mask
+2026-12-07T13:18:57.1116863Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1117316Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨17, ⋯⟩)))).length =
+2026-12-07T13:18:57.1117750Z     (expected ((fun i => i) ⟨17, ⋯⟩)).get m
+2026-12-07T13:18:57.1117928Z 
+2026-12-07T13:18:57.1118830Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1119767Z Full error:
+2026-12-07T13:18:57.1120006Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1120287Z     Nat.le_refl 21
+2026-12-07T13:18:57.1120518Z   has type
+2026-12-07T13:18:57.1120760Z     21 ≤ 21
+2026-12-07T13:18:57.1120988Z   but is expected to have type
+2026-12-07T13:18:57.1121252Z     20 < 21
+2026-12-07T13:18:57.1121484Z   in the application
+2026-12-07T13:18:57.1121768Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1122220Z error: FalsifaiC7/FactorMasks.lean:465:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1122723Z   List.map (fun x => histogramMask (sigma x)) (factorLists 18)
+2026-12-07T13:18:57.1123056Z in the target expression
+2026-12-07T13:18:57.1123323Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1124107Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨18, ⋯⟩)))).length =
+2026-12-07T13:18:57.1124560Z     (expected ((fun i => i) ⟨18, ⋯⟩)).get m
+2026-12-07T13:18:57.1124746Z 
+2026-12-07T13:18:57.1124859Z case «18»
+2026-12-07T13:18:57.1125077Z m : Mask
+2026-12-07T13:18:57.1125328Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1125786Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨18, ⋯⟩)))).length =
+2026-12-07T13:18:57.1126218Z     (expected ((fun i => i) ⟨18, ⋯⟩)).get m
+2026-12-07T13:18:57.1126411Z 
+2026-12-07T13:18:57.1127190Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1128113Z Full error:
+2026-12-07T13:18:57.1128362Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1128664Z     Nat.le_refl 21
+2026-12-07T13:18:57.1128896Z   has type
+2026-12-07T13:18:57.1129131Z     21 ≤ 21
+2026-12-07T13:18:57.1129361Z   but is expected to have type
+2026-12-07T13:18:57.1129630Z     20 < 21
+2026-12-07T13:18:57.1129850Z   in the application
+2026-12-07T13:18:57.1130105Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1130552Z error: FalsifaiC7/FactorMasks.lean:468:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1131057Z   List.map (fun x => histogramMask (sigma x)) (factorLists 19)
+2026-12-07T13:18:57.1131560Z in the target expression
+2026-12-07T13:18:57.1131827Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1132292Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨19, ⋯⟩)))).length =
+2026-12-07T13:18:57.1132724Z     (expected ((fun i => i) ⟨19, ⋯⟩)).get m
+2026-12-07T13:18:57.1132907Z 
+2026-12-07T13:18:57.1133012Z case «19»
+2026-12-07T13:18:57.1133256Z m : Mask
+2026-12-07T13:18:57.1133531Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1134144Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨19, ⋯⟩)))).length =
+2026-12-07T13:18:57.1134581Z     (expected ((fun i => i) ⟨19, ⋯⟩)).get m
+2026-12-07T13:18:57.1134760Z 
+2026-12-07T13:18:57.1135535Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1136477Z Full error:
+2026-12-07T13:18:57.1136712Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1137000Z     Nat.le_refl 21
+2026-12-07T13:18:57.1137238Z   has type
+2026-12-07T13:18:57.1137473Z     21 ≤ 21
+2026-12-07T13:18:57.1137700Z   but is expected to have type
+2026-12-07T13:18:57.1137962Z     20 < 21
+2026-12-07T13:18:57.1138181Z   in the application
+2026-12-07T13:18:57.1138554Z     Nat.le_of_lt (Nat.le_refl 21)
+2026-12-07T13:18:57.1139003Z error: FalsifaiC7/FactorMasks.lean:471:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T13:18:57.1139503Z   List.map (fun x => histogramMask (sigma x)) (factorLists 20)
+2026-12-07T13:18:57.1139832Z in the target expression
+2026-12-07T13:18:57.1140098Z   (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1140556Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨20, ⋯⟩)))).length =
+2026-12-07T13:18:57.1141000Z     (expected ((fun i => i) ⟨20, ⋯⟩)).get m
+2026-12-07T13:18:57.1141180Z 
+2026-12-07T13:18:57.1141302Z case «20»
+2026-12-07T13:18:57.1141514Z m : Mask
+2026-12-07T13:18:57.1141769Z ⊢ (List.filter (fun z => decide (z = m))
+2026-12-07T13:18:57.1142217Z         (List.map (fun x => histogramMask (sigma x)) (factorLists ((fun i => i) ⟨20, ⋯⟩)))).length =
+2026-12-07T13:18:57.1142643Z     (expected ((fun i => i) ⟨20, ⋯⟩)).get m
+2026-12-07T13:18:57.1142820Z 
+2026-12-07T13:18:57.1143592Z Note: The target expression is not type-correct under the `instances` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+2026-12-07T13:18:57.1144700Z Full error:
+2026-12-07T13:18:57.1144936Z   Application type mismatch: The argument
+2026-12-07T13:18:57.1145251Z     Nat.le_refl 21
+2026-12-07T13:18:57.1145487Z   has type
+2026-12-07T13:18:57.1145740Z     21 ≤ 21
+2026-12-07T13:18:57.1145974Z   but is expected to have type
+2026-12-07T13:18:57.1146226Z     20 < 21
+2026-12-07T13:18:57.1146444Z   in the application
+2026-12-07T13:18:57.1146699Z     ⟨20, ⋯⟩
+2026-12-07T13:18:57.1147130Z info: FalsifaiC7/FactorMasks.lean:483:0: 'FalsifaiC7.FactorMasks.sigma_conf' depends on axioms: [propext, Quot.sound]
+2026-12-07T13:18:57.1147829Z info: FalsifaiC7/FactorMasks.lean:484:0: 'FalsifaiC7.FactorMasks.transformedRealisation' depends on axioms: [propext,
+2026-12-07T13:18:57.1148309Z  Classical.choice,
+2026-12-07T13:18:57.1148541Z  Quot.sound,
+2026-12-07T13:18:57.1148783Z  sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T13:18:57.1149082Z  sconf_symm._native.native_decide.ax_1_1]
+2026-12-07T13:18:57.1149541Z info: FalsifaiC7/FactorMasks.lean:485:0: 'FalsifaiC7.FactorMasks.histMatches' depends on axioms: [propext,
+2026-12-07T13:18:57.1149980Z  sorryAx,
+2026-12-07T13:18:57.1150200Z  Classical.choice,
+2026-12-07T13:18:57.1150431Z  Quot.sound,
+2026-12-07T13:18:57.1150799Z  sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T13:18:57.1151094Z  sconf_symm._native.native_decide.ax_1_1]
+2026-12-07T13:18:57.1151384Z error: Lean exited with code 1
+2026-12-07T13:18:57.1151668Z Some required targets logged failures:
+2026-12-07T13:18:57.1151961Z - FalsifaiC7.FactorMasks
+2026-12-07T13:18:57.1152269Z error: build failed
+2026-12-07T13:18:57.1354215Z ##[error]Process completed with exit code 1.
+2026-12-07T13:18:57.1431043Z ##[group]Run actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-07T13:18:57.1431414Z with:
+2026-12-07T13:18:57.1431650Z   path: formalization/.lake/build
+2026-12-07T13:18:57.1432041Z   key: c7-ten-Linux-6bc5fa8240a853e27e50a6fac74c5761f60cd0c6-partial-1
+2026-12-07T13:18:57.1432412Z   enableCrossOsArchive: false
+2026-12-07T13:18:57.1432688Z ##[endgroup]
+2026-12-07T13:18:57.2282530Z (node:5089) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T13:18:57.2283226Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T13:18:57.2404385Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/falsifai-c7-shannon-capacity/falsifai-c7-shannon-capacity --files-from manifest.txt --use-compress-program zstdmt
+2026-12-07T13:18:57.8978304Z (node:5089) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T13:18:58.8769724Z Sent 44260750 of 44260750 (100.0%), 42.9 MBs/sec
+2026-12-07T13:18:58.9431989Z Cache saved with key: c7-ten-Linux-6bc5fa8240a853e27e50a6fac74c5761f60cd0c6-partial-1

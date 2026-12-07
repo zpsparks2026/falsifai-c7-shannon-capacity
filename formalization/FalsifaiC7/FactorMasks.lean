@@ -408,67 +408,130 @@ theorem histMatches : ∀ (i : Fin 21) (m : Mask),
       (graphMask G5 (factorSet 1) (factorSet 2 ∪ factorSet 3)) m = (expected i).get m
   rw [profileMapViaMasks sigma sigma_injective i m]
   fin_cases i
-  · rw [sigmaMasks0]
+  · change (((factorLists 0).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 0).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks0).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks1]
+  · change (((factorLists 1).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 1).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks1).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks2]
+  · change (((factorLists 2).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 2).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks2).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks3]
+  · change (((factorLists 3).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 3).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks3).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks4]
+  · change (((factorLists 4).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 4).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks4).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks5]
+  · change (((factorLists 5).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 5).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks5).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks6]
+  · change (((factorLists 6).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 6).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks6).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks7]
+  · change (((factorLists 7).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 7).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks7).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks8]
+  · change (((factorLists 8).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 8).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks8).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks9]
+  · change (((factorLists 9).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 9).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks9).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks10]
+  · change (((factorLists 10).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 10).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks10).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks11]
+  · change (((factorLists 11).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 11).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks11).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks12]
+  · change (((factorLists 12).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 12).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks12).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks13]
+  · change (((factorLists 13).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 13).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks13).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks14]
+  · change (((factorLists 14).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 14).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks14).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks15]
+  · change (((factorLists 15).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 15).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks15).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks16]
+  · change (((factorLists 16).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 16).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks16).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks17]
+  · change (((factorLists 17).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 17).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks17).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks18]
+  · change (((factorLists 18).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 18).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks18).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks19]
+  · change (((factorLists 19).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 19).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks19).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
-  · rw [sigmaMasks20]
+  · change (((factorLists 20).map (fun x => histogramMask (sigma x))).filter
+        (fun z => decide (z = m))).length = (expected 20).get m
+    refine (congrArg (fun xs : List Mask => (xs.filter (fun z => decide (z = m))).length)
+      sigmaMasks20).trans ?_
     rcases m with ⟨a,b⟩
     cases a <;> cases b <;> decide +kernel
 

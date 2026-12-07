@@ -125,25 +125,46 @@ theorem tHistMatches : ∀ i : Fin 7, tHist ⟨i.val,by omega⟩ = tExpected i :
   fin_cases i
   · change Counts.ofProfile (profile ((factorSet 0).image tau)
         (graphMask G5 (factorSet 1) (factorSet 2 ∪ factorSet 3))) = tExpected 0
-    simp only [Counts.ofProfile, profileMapViaMasks tau tauInjective 0, tauMasks0] <;> decide +kernel
+    refine (congrArg Counts.ofProfile (funext (profileMapViaMasks tau tauInjective 0))).trans ?_
+    refine (congrArg (fun xs : List Mask => Counts.ofProfile
+      (fun m => (xs.filter (fun z => decide (z = m))).length)) tauMasks0).trans ?_
+    decide +kernel
   · change Counts.ofProfile (profile ((factorSet 1).image tau)
         (graphMask G5 (factorSet 1) (factorSet 2 ∪ factorSet 3))) = tExpected 1
-    simp only [Counts.ofProfile, profileMapViaMasks tau tauInjective 1, tauMasks1] <;> decide +kernel
+    refine (congrArg Counts.ofProfile (funext (profileMapViaMasks tau tauInjective 1))).trans ?_
+    refine (congrArg (fun xs : List Mask => Counts.ofProfile
+      (fun m => (xs.filter (fun z => decide (z = m))).length)) tauMasks1).trans ?_
+    decide +kernel
   · change Counts.ofProfile (profile ((factorSet 2).image tau)
         (graphMask G5 (factorSet 1) (factorSet 2 ∪ factorSet 3))) = tExpected 2
-    simp only [Counts.ofProfile, profileMapViaMasks tau tauInjective 2, tauMasks2] <;> decide +kernel
+    refine (congrArg Counts.ofProfile (funext (profileMapViaMasks tau tauInjective 2))).trans ?_
+    refine (congrArg (fun xs : List Mask => Counts.ofProfile
+      (fun m => (xs.filter (fun z => decide (z = m))).length)) tauMasks2).trans ?_
+    decide +kernel
   · change Counts.ofProfile (profile ((factorSet 3).image tau)
         (graphMask G5 (factorSet 1) (factorSet 2 ∪ factorSet 3))) = tExpected 3
-    simp only [Counts.ofProfile, profileMapViaMasks tau tauInjective 3, tauMasks3] <;> decide +kernel
+    refine (congrArg Counts.ofProfile (funext (profileMapViaMasks tau tauInjective 3))).trans ?_
+    refine (congrArg (fun xs : List Mask => Counts.ofProfile
+      (fun m => (xs.filter (fun z => decide (z = m))).length)) tauMasks3).trans ?_
+    decide +kernel
   · change Counts.ofProfile (profile ((factorSet 4).image tau)
         (graphMask G5 (factorSet 1) (factorSet 2 ∪ factorSet 3))) = tExpected 4
-    simp only [Counts.ofProfile, profileMapViaMasks tau tauInjective 4, tauMasks4] <;> decide +kernel
+    refine (congrArg Counts.ofProfile (funext (profileMapViaMasks tau tauInjective 4))).trans ?_
+    refine (congrArg (fun xs : List Mask => Counts.ofProfile
+      (fun m => (xs.filter (fun z => decide (z = m))).length)) tauMasks4).trans ?_
+    decide +kernel
   · change Counts.ofProfile (profile ((factorSet 5).image tau)
         (graphMask G5 (factorSet 1) (factorSet 2 ∪ factorSet 3))) = tExpected 5
-    simp only [Counts.ofProfile, profileMapViaMasks tau tauInjective 5, tauMasks5] <;> decide +kernel
+    refine (congrArg Counts.ofProfile (funext (profileMapViaMasks tau tauInjective 5))).trans ?_
+    refine (congrArg (fun xs : List Mask => Counts.ofProfile
+      (fun m => (xs.filter (fun z => decide (z = m))).length)) tauMasks5).trans ?_
+    decide +kernel
   · change Counts.ofProfile (profile ((factorSet 6).image tau)
         (graphMask G5 (factorSet 1) (factorSet 2 ∪ factorSet 3))) = tExpected 6
-    simp only [Counts.ofProfile, profileMapViaMasks tau tauInjective 6, tauMasks6] <;> decide +kernel
+    refine (congrArg Counts.ofProfile (funext (profileMapViaMasks tau tauInjective 6))).trans ?_
+    refine (congrArg (fun xs : List Mask => Counts.ofProfile
+      (fun m => (xs.filter (fun z => decide (z = m))).length)) tauMasks6).trans ?_
+    decide +kernel
 
 
 /-- Exact rectangle avoidance follows from the already verified four-state

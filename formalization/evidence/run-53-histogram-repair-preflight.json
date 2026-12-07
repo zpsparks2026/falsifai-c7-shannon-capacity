@@ -1,0 +1,17 @@
+{
+  "run": 47828487864,
+  "job": 146660880931,
+  "start": "6bc5fa8240a853e27e50a6fac74c5761f60cd0c6",
+  "decision": "REPAIR",
+  "sigmaRows": 2865,
+  "tauRows": 750,
+  "sigmaBranches": 21,
+  "tauBranches": 7,
+  "compilerErrors": 21,
+  "sourceTransformsReversible": true,
+  "workflowTransformReversible": true,
+  "localLean": false,
+  "nativeReceipt": null,
+  "priorVerifiedNative": 5,
+  "cacheBytes": 44260750
+}
