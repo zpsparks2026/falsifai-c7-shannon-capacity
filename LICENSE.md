@@ -14,3 +14,7 @@ All original files under `upstream/` retain their own licenses and notices. See 
 ## Scope
 
 These licenses apply only to the mathematical artifacts identified above. They do not license any other falsIF.ai software, website, infrastructure, inventions, internal research processes, or private research history. No proprietary application source or access credentials are distributed in this supplement.
+
+## December 7 supplement
+
+The newly authored mathematical text and replay wrappers in `updates/2026-12-07/` follow the same file-specific terms: MIT for the new JavaScript checkers (existing copyright notices retained), CC BY 4.0 for newly authored explanatory text and mathematical reports. The numerical witness preserves applicable upstream attribution; no new license is asserted over LaV's original material, and no LaV source code or prose is redistributed. All prior license boundaries remain unchanged. The formal proof audit excerpt is evidence, not a redistribution of proprietary application source.

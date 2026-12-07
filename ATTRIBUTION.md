@@ -11,3 +11,8 @@
 
 
 New refinements: Zach Sparks directed the research using falsIF.ai, powered by GPT-6.2, with substantive mathematical optimization assistance from Claude Opus 5.5. The additional factors and side-code modifications are supplied as data in certificate.json. The original Z factor, recursive construction and unchanged input data are credited to their respective sources. The upstream files are reproduced byte for byte, with their licenses and notices retained. No claim is made that this work independently originated the upstream construction.
+
+## December 7 X002 update
+
+- LaV (Alexander L. V. Di, repository account alexanderlvdi), [pinned C7 mathematical witness](https://github.com/alexanderlvdi/verified-results/tree/c46e51b3626e2715a30a9e473239b3e1e921883b/19-shannon-capacity-c7), certificate SHA-256 `3aa1f36224fde842e3fcc11080e424b014ba68ab3d62e0e1eefe14c721a5b854`. The X002 numerical witness refines this contribution, including four size-19 factors and the prior side-code edits, and retains all prior attribution. No LaV source code or prose is reproduced; no license on LaV's original material is asserted. The numerical factors and rows are supplied as mathematical data.
+- New conditional fragmentation and physical-domain refinement: Zach Sparks directed research using falsIF.ai, powered by GPT-6.2. The original December 3 Claude Opus 5.5 contribution is retained in the historical attribution above. No priority claim beyond the exact comparison with the pinned LaV witness is made.

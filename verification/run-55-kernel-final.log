@@ -1,0 +1,16 @@
+2026-12-07T17:46:35.9982390Z ℹ [5072/5072] Built FalsifaiC7.GeneratedDAG.Final (3.7s)
+2026-12-07T17:46:35.9983155Z info: FalsifaiC7/GeneratedDAG/Final.lean:10:0: 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T17:46:36.0302529Z Build completed successfully (5072 jobs).
+2026-12-07T17:46:36.1434993Z warning: ShannonBounds: repository '/home/runner/work/falsifai-c7-shannon-capacity/falsifai-c7-shannon-capacity/formalization/.lake/packages/ShannonBounds' has local changes
+2026-12-07T17:46:39.0235643Z 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T17:46:39.2406739Z {
+2026-12-07T17:46:39.2407030Z   "mode": "kernel-final",
+2026-12-07T17:46:39.2407284Z   "reports": 1,
+2026-12-07T17:46:39.2407440Z   "nativeAssumptions": [],
+2026-12-07T17:46:39.2407630Z   "axioms": [
+2026-12-07T17:46:39.2407771Z     "Classical.choice",
+2026-12-07T17:46:39.2407914Z     "Quot.sound",
+2026-12-07T17:46:39.2408054Z     "propext"
+2026-12-07T17:46:39.2408182Z   ]
+2026-12-07T17:46:39.2408294Z }
+2026-12-07T17:46:39.2467391Z End-to-end development theorem built. Inspect the transitive axiom report before any registry submission.

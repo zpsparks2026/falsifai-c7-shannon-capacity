@@ -1,7 +1,29 @@
-# An improved 700-coordinate construction for the Shannon capacity of C7
+# Shannon capacity of C7: 700-coordinate lower bounds
 
 **Zach Sparks — falsIF.ai**  
-December 3, 2026
+December 3, 2026; updated December 7, 2026.
+
+## December 7 computational improvement (X002)
+
+`Theta(C7) > 3.258840746644975107662540776574`.
+
+The new certificate refines the LaV construction ([pinned source](https://github.com/alexanderlvdi/verified-results/tree/c46e51b3626e2715a30a9e473239b3e1e921883b/19-shannon-capacity-c7)), exceeding its strict endpoint of 3.258840745092082977342885526311 in the same 700 dimensions. It uses 88 five-dimensional factors, 217 additional side rows relative to the fixed side books, and the unchanged 22,001-terminal-rectangle outer layout. Exact finite checks cover 791,484 factor-point pairs, 111,335,556 side-rectangle pairs and 242,011,000 terminal-rectangle pairs.
+
+[Mathematical supplement and reproduction](updates/2026-12-07/README.md) · [Frozen exact certificate](updates/2026-12-07/certificate.json) · [Attribution](ATTRIBUTION.md)
+
+```sh
+node updates/2026-12-07/verify.js
+```
+
+This is a computational lower bound using the published composition lemmas. The X002 witness passed two native observational validation routes, a separate standalone Node replay and the strict integer root comparison. Its complete Lean theorem has **not** yet been verified. No global priority, independent human refereeing, signed isolated runtime admission or exact capacity claim is made.
+
+## December 7 kernel verification of the December 3 result
+
+The earlier unconditional theorem `Theta(C7) > 3.258840743626256307481363428131` now has a successful 5,072-job Lean build with only `propext`, `Classical.choice`, and `Quot.sound`. No `native_decide` assumption or `sorryAx` is in the transitive axiom report. See [formal verification](FORMAL_VERIFICATION.md), [pinned proof source](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/tree/b2ae7f442118525b77c1ab676b580012e70fb5d8), and [actual compiler output](verification/run-55-kernel-final.log). This proof applies only to the original certificate.
+
+---
+
+## Original December 3 supplement (historical construction)
 
 We give a computational lower bound for the Shannon capacity of the seven-cycle:
 
@@ -11,7 +33,7 @@ The construction refines LVfa's November 28, 2026 certificate, retains its 22,00
 
 ## Formal verification update — December 5, 2026
 
-The complete unconditional lower-bound theorem has passed Lean 4, with 143 disclosed native computation assumptions and no `sorryAx` dependency. See the [formal verification statement, pinned source, audit, and reproduction instructions](FORMAL_VERIFICATION.md). Kernel-only and independent third-party certification remain pending.
+The complete unconditional lower-bound theorem has passed Lean 4, with 143 disclosed native computation assumptions and no `sorryAx` dependency. See the [formal verification statement, pinned source, audit, and reproduction instructions](FORMAL_VERIFICATION.md). The December 5 build is historical; the December 7 kernel-only update above supersedes its axiom status. Independent third-party certification remains pending.
 
 ## Reproduce the mathematics
 
@@ -37,4 +59,4 @@ Research conducted using falsIF.ai, powered by GPT-6.2, with substantive assista
 
 This contribution builds on earlier research. See [ATTRIBUTION.md](ATTRIBUTION.md) and [LICENSE.md](LICENSE.md), including the original license texts and notices in `upstream/`. No website code, private research logs, optimization engines, or private repository history form part of this supplement.
 
-The author has authorized release of this mathematical supplement under the file-specific terms in LICENSE.md. Independent human review and kernel-only certification remain outstanding.
+The author has authorized release of this mathematical supplement under the file-specific terms in LICENSE.md. Independent human review remains outstanding. The original construction now has the kernel-only proof described above.

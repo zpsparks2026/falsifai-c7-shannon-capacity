@@ -1,0 +1,22 @@
+{
+  "seedSizes": {
+    "B": 359,
+    "N": 322,
+    "A": 19,
+    "D": 26,
+    "O": 8,
+    "H": 8,
+    "V": 8
+  },
+  "privatePairs": 8,
+  "baseRuleAndTerminalChecks": 1887,
+  "tenCore": 134753,
+  "removed": 272,
+  "inserted": 272,
+  "tenExchangeFiberChecks": 504225,
+  "tenSide": [
+    134753,
+    27512
+  ],
+  "scope": "Independent finite replay of pinned base, S2a/S3b/K4a rule obligations, and unchanged exchanged ten-dimensional side; published general composition lemmas not formally proved."
+}

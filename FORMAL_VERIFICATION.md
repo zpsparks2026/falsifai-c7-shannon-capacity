@@ -1,4 +1,18 @@
-# Lean 4 verification of the 700-coordinate C7 lower bound
+# Formal verification of the original 700-coordinate C7 lower bound
+
+**Zach Sparks — falsIF.ai** — December 7, 2026.
+
+## Kernel-only update: December 7
+
+The original unconditional theorem `FalsifaiC7.GeneratedDAG.c7LowerBound` establishes
+
+`Theta(C7) > 3.258840743626256307481363428131`.
+
+The [pinned proof development](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/tree/b2ae7f442118525b77c1ab676b580012e70fb5d8) completed all six jobs in [integration run 47863228771](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47863228771). Its final job 146849058270 built 5,072 targets and printed the transitive axioms twice: exactly `propext`, `Classical.choice`, and `Quot.sound`. The kernel-final audit reports an empty native-assumption list. The [actual final compiler excerpt](verification/run-55-kernel-final.log) records these results. The [pinned workflow](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/blob/b2ae7f442118525b77c1ab676b580012e70fb5d8/.github/workflows/c7-integration.yml) contains the complete staged generation, cache, and build commands, including the proof-only scalar overlay of the pinned ShannonBounds dependency. The [generator](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/blob/b2ae7f442118525b77c1ab676b580012e70fb5d8/formalization/generate_physical_dag.py) produces the original endpoint. Use the pinned workflow rather than the historical commands below for the new proof.
+
+This is an author-supplied successful Lean kernel proof with the three standard axioms; no independent human review or third-party acceptance is claimed. It does not certify the newer [X002 certificate](updates/2026-12-07/README.md) or establish the exact Shannon capacity.
+
+## Historical December 5 verification record
 
 **Zach Sparks — falsIF.ai**  
 Construction released December 3, 2026; end-to-end Lean verification completed December 5, 2026.
@@ -60,4 +74,4 @@ The upper endpoint here encloses the construction's root rate, not the unknown S
 
 ## Research and provenance
 
-Research conducted using falsIF.ai, powered by GPT-6.2, with substantive mathematical optimization assistance from Claude Opus 5.5 as recorded in the original attribution. The Lean development and CI recovery were assisted by GPT-6.2. Selected finite checks used the native falsIF.ai runtime; the exact standalone replay and the Lean CI are separate evidence routes. No new signed native falsIF.ai admission of the complete expanded certificate, independent refereeing, or kernel-only certification is claimed. All upstream licenses and notices remain intact.
+Research conducted using falsIF.ai, powered by GPT-6.2, with substantive mathematical optimization assistance from Claude Opus 5.5 as recorded in the original attribution. The Lean development and CI recovery were assisted by GPT-6.2. Selected finite checks used the native falsIF.ai runtime; the exact standalone replay and the Lean CI are separate evidence routes. At the time of the December 5 build, no signed isolated admission, independent refereeing or kernel-only certification was claimed. The December 7 update above supersedes only the kernel status of the original theorem. All upstream licenses and notices remain intact.
