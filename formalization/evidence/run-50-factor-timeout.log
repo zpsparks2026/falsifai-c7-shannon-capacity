@@ -1,0 +1,50 @@
+2026-12-07T11:08:12.3381344Z info: FalsifaiC7/FactorKernel/Factor4.lean:39:0: 'FalsifaiC7.FactorKernel.columnsEq4' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:12.3382025Z info: FalsifaiC7/FactorKernel/Factor4.lean:40:0: 'FalsifaiC7.FactorKernel.cover4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:12.3382759Z info: FalsifaiC7/FactorKernel/Factor4.lean:41:0: 'FalsifaiC7.FactorKernel.independent4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:12.3419662Z Build completed successfully (3027 jobs).
+2026-12-07T11:08:14.3210961Z Cache saved with key: c7-ten-Linux-7509e817cff99c2a49b21d2de458fc481a21c2e9-factor-reflection
+2026-12-07T11:08:15.5286104Z info: FalsifaiC7/FactorKernel/Factor0.lean:182:0: 'FalsifaiC7.FactorKernel.columnsEq0' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:15.5286800Z info: FalsifaiC7/FactorKernel/Factor0.lean:183:0: 'FalsifaiC7.FactorKernel.cover0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:15.5287537Z info: FalsifaiC7/FactorKernel/Factor0.lean:184:0: 'FalsifaiC7.FactorKernel.independent0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:15.5288590Z info: FalsifaiC7/FactorKernel/Factor4.lean:39:0: 'FalsifaiC7.FactorKernel.columnsEq4' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:15.5289296Z info: FalsifaiC7/FactorKernel/Factor4.lean:40:0: 'FalsifaiC7.FactorKernel.cover4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:15.5290181Z info: FalsifaiC7/FactorKernel/Factor4.lean:41:0: 'FalsifaiC7.FactorKernel.independent4' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:15.5291210Z info: FalsifaiC7/FactorKernel/Factor5.lean:39:0: 'FalsifaiC7.FactorKernel.columnsEq5' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:15.5291881Z info: FalsifaiC7/FactorKernel/Factor5.lean:40:0: 'FalsifaiC7.FactorKernel.cover5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:15.5292614Z info: FalsifaiC7/FactorKernel/Factor5.lean:41:0: 'FalsifaiC7.FactorKernel.independent5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:15.5293729Z info: FalsifaiC7/FactorKernel/Factor6.lean:39:0: 'FalsifaiC7.FactorKernel.columnsEq6' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:15.5294405Z info: FalsifaiC7/FactorKernel/Factor6.lean:40:0: 'FalsifaiC7.FactorKernel.cover6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:15.5295131Z info: FalsifaiC7/FactorKernel/Factor6.lean:41:0: 'FalsifaiC7.FactorKernel.independent6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:23.8306156Z ℹ [3032/3032] Built FalsifaiC7.FactorKernel.Cross0 (8.3s)
+2026-12-07T11:08:23.8306813Z info: FalsifaiC7/FactorKernel/Cross0.lean:193:0: 'FalsifaiC7.FactorKernel.crossChecks0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:23.8374795Z Build completed successfully (3032 jobs).
+2026-12-07T11:08:25.7499028Z Cache saved with key: c7-ten-Linux-7509e817cff99c2a49b21d2de458fc481a21c2e9-factor-pilot
+2026-12-07T11:08:26.9237523Z info: FalsifaiC7/FactorKernel/Factor5.lean:39:0: 'FalsifaiC7.FactorKernel.columnsEq5' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:26.9238674Z info: FalsifaiC7/FactorKernel/Factor5.lean:40:0: 'FalsifaiC7.FactorKernel.cover5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:26.9240011Z info: FalsifaiC7/FactorKernel/Factor5.lean:41:0: 'FalsifaiC7.FactorKernel.independent5' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:26.9241762Z info: FalsifaiC7/FactorKernel/Factor6.lean:39:0: 'FalsifaiC7.FactorKernel.columnsEq6' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:26.9242939Z info: FalsifaiC7/FactorKernel/Factor6.lean:40:0: 'FalsifaiC7.FactorKernel.cover6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:26.9244207Z info: FalsifaiC7/FactorKernel/Factor6.lean:41:0: 'FalsifaiC7.FactorKernel.independent6' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:31.5249184Z ℹ [3029/3032] Built FalsifaiC7.FactorKernel.Factor2 (4.7s)
+2026-12-07T11:08:31.5250528Z info: FalsifaiC7/FactorKernel/Factor2.lean:39:0: 'FalsifaiC7.FactorKernel.columnsEq2' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:31.5251949Z info: FalsifaiC7/FactorKernel/Factor2.lean:40:0: 'FalsifaiC7.FactorKernel.cover2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:31.5253425Z info: FalsifaiC7/FactorKernel/Factor2.lean:41:0: 'FalsifaiC7.FactorKernel.independent2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:32.0273540Z ℹ [3030/3032] Built FalsifaiC7.FactorKernel.Factor3 (5.1s)
+2026-12-07T11:08:32.0274606Z info: FalsifaiC7/FactorKernel/Factor3.lean:39:0: 'FalsifaiC7.FactorKernel.columnsEq3' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:08:32.0275886Z info: FalsifaiC7/FactorKernel/Factor3.lean:40:0: 'FalsifaiC7.FactorKernel.cover3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:08:32.0277264Z info: FalsifaiC7/FactorKernel/Factor3.lean:41:0: 'FalsifaiC7.FactorKernel.independent3' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:23:17.4596656Z ℹ [3031/3032] Built FalsifaiC7.FactorKernel.Factor1 (890s)
+2026-12-07T11:23:17.4597315Z info: FalsifaiC7/FactorKernel/Factor1.lean:169:0: 'FalsifaiC7.FactorKernel.columnsEq1' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:23:17.4598074Z info: FalsifaiC7/FactorKernel/Factor1.lean:170:0: 'FalsifaiC7.FactorKernel.cover1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:23:17.4598873Z info: FalsifaiC7/FactorKernel/Factor1.lean:171:0: 'FalsifaiC7.FactorKernel.independent1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:23:20.1620151Z ℹ [3032/3032] Built FalsifaiC7.FactorKernel.Factor7 (893s)
+2026-12-07T11:23:20.1620759Z info: FalsifaiC7/FactorKernel/Factor7.lean:169:0: 'FalsifaiC7.FactorKernel.columnsEq7' depends on axioms: [propext, Quot.sound]
+2026-12-07T11:23:20.1621486Z info: FalsifaiC7/FactorKernel/Factor7.lean:170:0: 'FalsifaiC7.FactorKernel.cover7' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:23:20.1622259Z info: FalsifaiC7/FactorKernel/Factor7.lean:171:0: 'FalsifaiC7.FactorKernel.independent7' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T11:23:20.1773121Z Build completed successfully (3032 jobs).
+2026-12-07T11:23:22.3704223Z Cache saved with key: c7-ten-Linux-7509e817cff99c2a49b21d2de458fc481a21c2e9-factor-rows-a
+2026-12-07T11:23:22.3808748Z [36;1mtimeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor8 FalsifaiC7.FactorKernel.Factor9 FalsifaiC7.FactorKernel.Factor10 FalsifaiC7.FactorKernel.Factor11 FalsifaiC7.FactorKernel.Factor12 2>&1 | tee /tmp/factor-rows-b.log[0m
+2026-12-07T11:41:22.4431653Z ##[error]Process completed with exit code 124.
+2026-12-07T11:41:24.2634482Z Sent 19726336 of 22819314 (86.4%), 18.8 MBs/sec
+2026-12-07T11:41:24.4587974Z Sent 22819314 of 22819314 (100.0%), 18.2 MBs/sec
+2026-12-07T11:41:24.6394486Z Cache saved with key: c7-ten-Linux-7509e817cff99c2a49b21d2de458fc481a21c2e9-partial-1
