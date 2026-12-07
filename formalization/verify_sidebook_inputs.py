@@ -10,8 +10,9 @@ cert = json.loads((root / "certificate.json").read_text())
 with gzip.open(root / "upstream/data/side_codes.json.gz", "rt") as f:
     upstream = json.load(f)
 factors = (root / "formalization/FalsifaiC7/Factors.lean").read_text()
-matrix_source = factors.split("def separation :", 1)[1]
-bits = re.findall(r"\b(?:true|false)\b", matrix_source)[:441]
+separation_data = (root / "formalization/FalsifaiC7/SeparationData.lean").read_text()
+matrix_source = separation_data.split("def separation :", 1)[1]
+bits = re.findall(r"\b(?:true|false)\b", matrix_source)
 assert len(bits) == 441
 sep = [[bits[21*i+j] == "true" for j in range(21)] for i in range(21)]
 assert all(not sep[i][i] and all(sep[i][j] == sep[j][i] for j in range(21)) for i in range(21))

@@ -1,0 +1,8 @@
+Run 47734108038, parity job 146350004042, head 1d9d7fac59d4d5a047b19c0e6918b861ddf6bf09
+2026-12-07T02:13:22.7150150Z Traceback (most recent call last):
+2026-12-07T02:13:22.7155448Z   File "/home/runner/work/falsifai-c7-shannon-capacity/falsifai-c7-shannon-capacity/formalization/verify_sidebook_inputs.py", line 13, in <module>
+2026-12-07T02:13:22.7160888Z     matrix_source = factors.split("def separation :", 1)[1]
+2026-12-07T02:13:22.7163663Z                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+2026-12-07T02:13:22.7165929Z IndexError: list index out of range
+2026-12-07T02:13:22.7355928Z ##[error]Process completed with exit code 1.
+2026-12-07T02:13:22.9356409Z [warning]Path Validation Error: Path(s) specified in the action for caching do(es) not exist, hence no cache is being saved.
