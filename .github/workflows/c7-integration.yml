@@ -111,11 +111,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Recover Run49 partial factor checkpoint
+      - name: Recover Run50 partial factor checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-48ec7c73dd11318e3be61f82543620849c60c34f-partial-1
+          key: c7-ten-${{ runner.os }}-7509e817cff99c2a49b21d2de458fc481a21c2e9-partial-1
           fail-on-cache-miss: true
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -157,17 +157,66 @@ jobs:
         with:
           path: formalization/.lake/build
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-a
-      - name: Verify factor rows-b
+      - name: Verify factor rows-b8 in independently recoverable ranges
         timeout-minutes: 20
         run: |
           set -euo pipefail
-          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor8 FalsifaiC7.FactorKernel.Factor9 FalsifaiC7.FactorKernel.Factor10 FalsifaiC7.FactorKernel.Factor11 FalsifaiC7.FactorKernel.Factor12 2>&1 | tee /tmp/factor-rows-b.log
-          if grep -q 'sorryAx' /tmp/factor-rows-b.log; then exit 1; fi
-      - name: Preserve factor rows-b checkpoint
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor8 2>&1 | tee /tmp/factor-rows-b8.log
+          if grep -q 'sorryAx' /tmp/factor-rows-b8.log; then exit 1; fi
+          if grep -E 'FactorKernel/Factor8Range[0-9]+\.lean:.*part8_' /tmp/factor-rows-b8.log | grep -q 'native_decide\.ax_'; then exit 1; fi
+      - name: Preserve factor rows-b8 checkpoint
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-b
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-b8
+      - name: Verify factor rows-b9 in independently recoverable ranges
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor9 2>&1 | tee /tmp/factor-rows-b9.log
+          if grep -q 'sorryAx' /tmp/factor-rows-b9.log; then exit 1; fi
+          if grep -E 'FactorKernel/Factor9Range[0-9]+\.lean:.*part9_' /tmp/factor-rows-b9.log | grep -q 'native_decide\.ax_'; then exit 1; fi
+      - name: Preserve factor rows-b9 checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-b9
+      - name: Verify factor rows-b10 in independently recoverable ranges
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor10 2>&1 | tee /tmp/factor-rows-b10.log
+          if grep -q 'sorryAx' /tmp/factor-rows-b10.log; then exit 1; fi
+          if grep -E 'FactorKernel/Factor10Range[0-9]+\.lean:.*part10_' /tmp/factor-rows-b10.log | grep -q 'native_decide\.ax_'; then exit 1; fi
+      - name: Preserve factor rows-b10 checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-b10
+      - name: Verify factor rows-b11 in independently recoverable ranges
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor11 2>&1 | tee /tmp/factor-rows-b11.log
+          if grep -q 'sorryAx' /tmp/factor-rows-b11.log; then exit 1; fi
+          if grep -E 'FactorKernel/Factor11Range[0-9]+\.lean:.*part11_' /tmp/factor-rows-b11.log | grep -q 'native_decide\.ax_'; then exit 1; fi
+      - name: Preserve factor rows-b11 checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-b11
+      - name: Verify factor rows-b12 in independently recoverable ranges
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 18m lake build FalsifaiC7.FactorKernel.Factor12 2>&1 | tee /tmp/factor-rows-b12.log
+          if grep -q 'sorryAx' /tmp/factor-rows-b12.log; then exit 1; fi
+          if grep -E 'FactorKernel/Factor12Range[0-9]+\.lean:.*part12_' /tmp/factor-rows-b12.log | grep -q 'native_decide\.ax_'; then exit 1; fi
+      - name: Preserve factor rows-b12 checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-rows-b12
       - name: Verify factor rows-c
         timeout-minutes: 16
         run: |
