@@ -1,0 +1,248 @@
+2026-12-07T08:15:02.1587302Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-data
+2026-12-07T08:15:15.6307190Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-basic-pilot
+2026-12-07T08:15:36.2852910Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-basic-remaining
+2026-12-07T08:15:43.5641759Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-filter-pilot
+2026-12-07T08:15:52.1252305Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-filter-remaining
+2026-12-07T08:15:57.9386936Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-fibre-pilot
+2026-12-07T08:16:08.3307635Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-fibre-1
+2026-12-07T08:16:19.1879819Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-fibre-2
+2026-12-07T08:16:31.9513783Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-exchange-fibre-3
+2026-12-07T08:19:38.0828359Z Cache saved with key: c7-ten-Linux-cb229f0e002d7acb4aa09de857442e0995a86f93-partial-1
+2026-12-07T08:19:26.4705661Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup8.lean:17:2: 'change' tactic failed, pattern
+2026-12-07T08:19:26.4706681Z   (!decide (((listMask 15685).1 && (listMask 16125).1 || (listMask 15685).2 && (listMask 16125).2) = false)) = true
+2026-12-07T08:19:26.4707390Z is not definitionally equal to target
+2026-12-07T08:19:26.4707871Z   listAvoidPair (15685, 16125) = false
+2026-12-07T08:19:26.4985208Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup8.lean:47:2: 'change' tactic failed, pattern
+2026-12-07T08:19:26.5015048Z   (!decide (((listMask 6110).1 && (listMask 16204).1 || (listMask 6110).2 && (listMask 16204).2) = false)) = true
+2026-12-07T08:19:26.5074820Z is not definitionally equal to target
+2026-12-07T08:19:26.5104712Z   listAvoidPair (6110, 16204) = false
+2026-12-07T08:19:26.5254960Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup8.lean:63:2: 'change' tactic failed, pattern
+2026-12-07T08:19:26.5284876Z   (!decide (((listMask 7525).1 && (listMask 16204).1 || (listMask 7525).2 && (listMask 16204).2) = false)) = true
+2026-12-07T08:19:26.5285830Z is not definitionally equal to target
+2026-12-07T08:19:26.5314763Z   listAvoidPair (7525, 16204) = false
+2026-12-07T08:19:26.5674938Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup8.lean:93:2: 'change' tactic failed, pattern
+2026-12-07T08:19:26.5675897Z   (!decide (((listMask 16046).1 && (listMask 16204).1 || (listMask 16046).2 && (listMask 16204).2) = false)) = true
+2026-12-07T08:19:26.5704731Z is not definitionally equal to target
+2026-12-07T08:19:26.5734768Z   listAvoidPair (16046, 16204) = false
+2026-12-07T08:19:27.2034896Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:27:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.2075051Z   (!decide (((listMask 10079).1 && (listMask 16204).1 || (listMask 10079).2 && (listMask 16204).2) = false)) = true
+2026-12-07T08:19:27.2075639Z is not definitionally equal to target
+2026-12-07T08:19:27.2076011Z   listAvoidPair (10079, 16204) = false
+2026-12-07T08:19:27.2079989Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:42:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.2080719Z   (!decide (((listMask 13239).1 && (listMask 16204).1 || (listMask 13239).2 && (listMask 16204).2) = false)) = true
+2026-12-07T08:19:27.2081286Z is not definitionally equal to target
+2026-12-07T08:19:27.2081641Z   listAvoidPair (13239, 16204) = false
+2026-12-07T08:19:27.2083759Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:52:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.2084776Z   (!decide (((listMask 16388).1 && (listMask 16204).1 || (listMask 16388).2 && (listMask 16204).2) = false)) = true
+2026-12-07T08:19:27.2164655Z is not definitionally equal to target
+2026-12-07T08:19:27.2224673Z   listAvoidPair (16388, 16204) = false
+2026-12-07T08:19:27.2284824Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:57:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.2314918Z   (!decide (((listMask 2385).1 && (listMask 16388).1 || (listMask 2385).2 && (listMask 16388).2) = false)) = true
+2026-12-07T08:19:27.2344637Z is not definitionally equal to target
+2026-12-07T08:19:27.2374677Z   listAvoidPair (2385, 16388) = false
+2026-12-07T08:19:27.2434872Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:62:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.2474916Z   (!decide (((listMask 6494).1 && (listMask 16388).1 || (listMask 6494).2 && (listMask 16388).2) = false)) = true
+2026-12-07T08:19:27.2494863Z is not definitionally equal to target
+2026-12-07T08:19:27.2554711Z   listAvoidPair (6494, 16388) = false
+2026-12-07T08:19:27.2614847Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:67:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.2637960Z   (!decide (((listMask 10219).1 && (listMask 16388).1 || (listMask 10219).2 && (listMask 16388).2) = false)) = true
+2026-12-07T08:19:27.2674626Z is not definitionally equal to target
+2026-12-07T08:19:27.2724785Z   listAvoidPair (10219, 16388) = false
+2026-12-07T08:19:27.2764892Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:72:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.2794842Z   (!decide (((listMask 12864).1 && (listMask 16388).1 || (listMask 12864).2 && (listMask 16388).2) = false)) = true
+2026-12-07T08:19:27.2854677Z is not definitionally equal to target
+2026-12-07T08:19:27.2864618Z   listAvoidPair (12864, 16388) = false
+2026-12-07T08:19:27.2934875Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:77:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.2954948Z   (!decide (((listMask 13358).1 && (listMask 16388).1 || (listMask 13358).2 && (listMask 16388).2) = false)) = true
+2026-12-07T08:19:27.3024745Z is not definitionally equal to target
+2026-12-07T08:19:27.3084702Z   listAvoidPair (13358, 16388) = false
+2026-12-07T08:19:27.3144893Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:82:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.3204883Z   (!decide (((listMask 13425).1 && (listMask 16388).1 || (listMask 13425).2 && (listMask 16388).2) = false)) = true
+2026-12-07T08:19:27.3254629Z is not definitionally equal to target
+2026-12-07T08:19:27.3314634Z   listAvoidPair (13425, 16388) = false
+2026-12-07T08:19:27.3374831Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:87:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.3404846Z   (!decide (((listMask 15643).1 && (listMask 16388).1 || (listMask 15643).2 && (listMask 16388).2) = false)) = true
+2026-12-07T08:19:27.3428763Z is not definitionally equal to target
+2026-12-07T08:19:27.3484641Z   listAvoidPair (15643, 16388) = false
+2026-12-07T08:19:27.3544836Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup4.lean:92:2: 'change' tactic failed, pattern
+2026-12-07T08:19:27.3605381Z   (!decide (((listMask 16204).1 && (listMask 16388).1 || (listMask 16204).2 && (listMask 16388).2) = false)) = true
+2026-12-07T08:19:27.3664642Z is not definitionally equal to target
+2026-12-07T08:19:27.3685832Z   listAvoidPair (16204, 16388) = false
+2026-12-07T08:19:30.8785033Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:22:2: 'change' tactic failed, pattern
+2026-12-07T08:19:30.8814999Z   (!decide (((listMask 6494).1 && (listMask 221).1 || (listMask 6494).2 && (listMask 221).2) = false)) = true
+2026-12-07T08:19:30.8834773Z is not definitionally equal to target
+2026-12-07T08:19:30.8864642Z   listAvoidPair (6494, 221) = false
+2026-12-07T08:19:30.9124899Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:47:2: 'change' tactic failed, pattern
+2026-12-07T08:19:30.9154904Z   (!decide (((listMask 15685).1 && (listMask 221).1 || (listMask 15685).2 && (listMask 221).2) = false)) = true
+2026-12-07T08:19:30.9174799Z is not definitionally equal to target
+2026-12-07T08:19:30.9204653Z   listAvoidPair (15685, 221) = false
+2026-12-07T08:19:30.9414941Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:68:2: 'change' tactic failed, pattern
+2026-12-07T08:19:30.9424840Z   (!decide (((listMask 6494).1 && (listMask 1825).1 || (listMask 6494).2 && (listMask 1825).2) = false)) = true
+2026-12-07T08:19:30.9454733Z is not definitionally equal to target
+2026-12-07T08:19:30.9474695Z   listAvoidPair (6494, 1825) = false
+2026-12-07T08:19:30.9764899Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:93:2: 'change' tactic failed, pattern
+2026-12-07T08:19:30.9777480Z   (!decide (((listMask 15685).1 && (listMask 1825).1 || (listMask 15685).2 && (listMask 1825).2) = false)) = true
+2026-12-07T08:19:30.9794721Z is not definitionally equal to target
+2026-12-07T08:19:30.9824741Z   listAvoidPair (15685, 1825) = false
+2026-12-07T08:19:30.9975001Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:109:2: 'change' tactic failed, pattern
+2026-12-07T08:19:30.9984896Z   (!decide (((listMask 2385).1 && (listMask 2182).1 || (listMask 2385).2 && (listMask 2182).2) = false)) = true
+2026-12-07T08:19:31.0014604Z is not definitionally equal to target
+2026-12-07T08:19:31.0034715Z   listAvoidPair (2385, 2182) = false
+2026-12-07T08:19:31.0064935Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:114:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.0084846Z   (!decide (((listMask 4092).1 && (listMask 2182).1 || (listMask 4092).2 && (listMask 2182).2) = false)) = true
+2026-12-07T08:19:31.0114696Z is not definitionally equal to target
+2026-12-07T08:19:31.0124682Z   listAvoidPair (4092, 2182) = false
+2026-12-07T08:19:31.0145062Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:119:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.0174971Z   (!decide (((listMask 12277).1 && (listMask 2182).1 || (listMask 12277).2 && (listMask 2182).2) = false)) = true
+2026-12-07T08:19:31.0184704Z is not definitionally equal to target
+2026-12-07T08:19:31.0204709Z   listAvoidPair (12277, 2182) = false
+2026-12-07T08:19:31.0234955Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:124:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.0244908Z   (!decide (((listMask 13158).1 && (listMask 2182).1 || (listMask 13158).2 && (listMask 2182).2) = false)) = true
+2026-12-07T08:19:31.0274610Z is not definitionally equal to target
+2026-12-07T08:19:31.0294763Z   listAvoidPair (13158, 2182) = false
+2026-12-07T08:19:31.0324965Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:129:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.0334835Z   (!decide (((listMask 13364).1 && (listMask 2182).1 || (listMask 13364).2 && (listMask 2182).2) = false)) = true
+2026-12-07T08:19:31.0354761Z is not definitionally equal to target
+2026-12-07T08:19:31.0384674Z   listAvoidPair (13364, 2182) = false
+2026-12-07T08:19:31.0385296Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:134:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.0424847Z   (!decide (((listMask 13425).1 && (listMask 2182).1 || (listMask 13425).2 && (listMask 2182).2) = false)) = true
+2026-12-07T08:19:31.0444761Z is not definitionally equal to target
+2026-12-07T08:19:31.0474721Z   listAvoidPair (13425, 2182) = false
+2026-12-07T08:19:31.0475346Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:139:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.0505182Z   (!decide (((listMask 15685).1 && (listMask 2182).1 || (listMask 15685).2 && (listMask 2182).2) = false)) = true
+2026-12-07T08:19:31.0534734Z is not definitionally equal to target
+2026-12-07T08:19:31.0535191Z   listAvoidPair (15685, 2182) = false
+2026-12-07T08:19:31.0574866Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:144:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.0594942Z   (!decide (((listMask 16204).1 && (listMask 2182).1 || (listMask 16204).2 && (listMask 2182).2) = false)) = true
+2026-12-07T08:19:31.0624699Z is not definitionally equal to target
+2026-12-07T08:19:31.0634766Z   listAvoidPair (16204, 2182) = false
+2026-12-07T08:19:31.0974889Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:175:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.0994964Z   (!decide (((listMask 6110).1 && (listMask 2385).1 || (listMask 6110).2 && (listMask 2385).2) = false)) = true
+2026-12-07T08:19:31.0999058Z is not definitionally equal to target
+2026-12-07T08:19:31.1034626Z   listAvoidPair (6110, 2385) = false
+2026-12-07T08:19:31.1114876Z error: FalsifaiC7/TenSideKernel/AddAvoidGroup0.lean:185:2: 'change' tactic failed, pattern
+2026-12-07T08:19:31.1144934Z   (!decide (((listMask 7525).1 && (listMask 2385).1 || (listMask 7525).2 && (listMask 2385).2) = false)) = true
+2026-12-07T08:19:31.1145563Z is not definitionally equal to target
+2026-12-07T08:19:31.1145953Z   listAvoidPair (7525, 2385) = false
+2026-12-07T08:19:37.3784749Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:22:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3785367Z   (!decide (((listMask 6494).1 && (listMask 172).1 || (listMask 6494).2 && (listMask 172).2) = false)) = true
+2026-12-07T08:19:37.3785939Z is not definitionally equal to target
+2026-12-07T08:19:37.3786241Z   listAvoidPair (6494, 172) = false
+2026-12-07T08:19:37.3791676Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:47:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3792277Z   (!decide (((listMask 15643).1 && (listMask 172).1 || (listMask 15643).2 && (listMask 172).2) = false)) = true
+2026-12-07T08:19:37.3792739Z is not definitionally equal to target
+2026-12-07T08:19:37.3793032Z   listAvoidPair (15643, 172) = false
+2026-12-07T08:19:37.3796180Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:62:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3796888Z   (!decide (((listMask 6494).1 && (listMask 1409).1 || (listMask 6494).2 && (listMask 1409).2) = false)) = true
+2026-12-07T08:19:37.3797355Z is not definitionally equal to target
+2026-12-07T08:19:37.3797650Z   listAvoidPair (6494, 1409) = false
+2026-12-07T08:19:37.3803076Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:87:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3803674Z   (!decide (((listMask 15643).1 && (listMask 1409).1 || (listMask 15643).2 && (listMask 1409).2) = false)) = true
+2026-12-07T08:19:37.3804347Z is not definitionally equal to target
+2026-12-07T08:19:37.3804657Z   listAvoidPair (15643, 1409) = false
+2026-12-07T08:19:37.3808877Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:108:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3809477Z   (!decide (((listMask 6494).1 && (listMask 1832).1 || (listMask 6494).2 && (listMask 1832).2) = false)) = true
+2026-12-07T08:19:37.3809923Z is not definitionally equal to target
+2026-12-07T08:19:37.3810221Z   listAvoidPair (6494, 1832) = false
+2026-12-07T08:19:37.3816021Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:133:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3816640Z   (!decide (((listMask 15643).1 && (listMask 1832).1 || (listMask 15643).2 && (listMask 1832).2) = false)) = true
+2026-12-07T08:19:37.3817106Z is not definitionally equal to target
+2026-12-07T08:19:37.3817397Z   listAvoidPair (15643, 1832) = false
+2026-12-07T08:19:37.3822985Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:158:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3823580Z   (!decide (((listMask 3660).1 && (listMask 2385).1 || (listMask 3660).2 && (listMask 2385).2) = false)) = true
+2026-12-07T08:19:37.3824014Z is not definitionally equal to target
+2026-12-07T08:19:37.3824493Z   listAvoidPair (3660, 2385) = false
+2026-12-07T08:19:37.3826165Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:168:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3826748Z   (!decide (((listMask 6504).1 && (listMask 2385).1 || (listMask 6504).2 && (listMask 2385).2) = false)) = true
+2026-12-07T08:19:37.3827266Z is not definitionally equal to target
+2026-12-07T08:19:37.3827562Z   listAvoidPair (6504, 2385) = false
+2026-12-07T08:19:37.3832845Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:194:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3833522Z   (!decide (((listMask 10079).1 && (listMask 2385).1 || (listMask 10079).2 && (listMask 2385).2) = false)) = true
+2026-12-07T08:19:37.3833973Z is not definitionally equal to target
+2026-12-07T08:19:37.3834429Z   listAvoidPair (10079, 2385) = false
+2026-12-07T08:19:37.3837287Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:209:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3837877Z   (!decide (((listMask 13239).1 && (listMask 2385).1 || (listMask 13239).2 && (listMask 2385).2) = false)) = true
+2026-12-07T08:19:37.3838336Z is not definitionally equal to target
+2026-12-07T08:19:37.3838619Z   listAvoidPair (13239, 2385) = false
+2026-12-07T08:19:37.3840245Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:219:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3840906Z   (!decide (((listMask 16388).1 && (listMask 2385).1 || (listMask 16388).2 && (listMask 2385).2) = false)) = true
+2026-12-07T08:19:37.3841365Z is not definitionally equal to target
+2026-12-07T08:19:37.3841649Z   listAvoidPair (16388, 2385) = false
+2026-12-07T08:19:37.3842086Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:224:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3842677Z   (!decide (((listMask 2385).1 && (listMask 2671).1 || (listMask 2385).2 && (listMask 2671).2) = false)) = true
+2026-12-07T08:19:37.3843112Z is not definitionally equal to target
+2026-12-07T08:19:37.3843401Z   listAvoidPair (2385, 2671) = false
+2026-12-07T08:19:37.3843851Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:229:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3844608Z   (!decide (((listMask 4092).1 && (listMask 2671).1 || (listMask 4092).2 && (listMask 2671).2) = false)) = true
+2026-12-07T08:19:37.3845227Z is not definitionally equal to target
+2026-12-07T08:19:37.3845510Z   listAvoidPair (4092, 2671) = false
+2026-12-07T08:19:37.3845941Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:234:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3846530Z   (!decide (((listMask 12277).1 && (listMask 2671).1 || (listMask 12277).2 && (listMask 2671).2) = false)) = true
+2026-12-07T08:19:37.3846971Z is not definitionally equal to target
+2026-12-07T08:19:37.3847256Z   listAvoidPair (12277, 2671) = false
+2026-12-07T08:19:37.3847685Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:239:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3848277Z   (!decide (((listMask 13158).1 && (listMask 2671).1 || (listMask 13158).2 && (listMask 2671).2) = false)) = true
+2026-12-07T08:19:37.3848721Z is not definitionally equal to target
+2026-12-07T08:19:37.3849007Z   listAvoidPair (13158, 2671) = false
+2026-12-07T08:19:37.3849427Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:244:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3850022Z   (!decide (((listMask 13364).1 && (listMask 2671).1 || (listMask 13364).2 && (listMask 2671).2) = false)) = true
+2026-12-07T08:19:37.3850461Z is not definitionally equal to target
+2026-12-07T08:19:37.3850742Z   listAvoidPair (13364, 2671) = false
+2026-12-07T08:19:37.3851158Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:249:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3851815Z   (!decide (((listMask 13425).1 && (listMask 2671).1 || (listMask 13425).2 && (listMask 2671).2) = false)) = true
+2026-12-07T08:19:37.3852259Z is not definitionally equal to target
+2026-12-07T08:19:37.3852549Z   listAvoidPair (13425, 2671) = false
+2026-12-07T08:19:37.3853048Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:254:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3853667Z   (!decide (((listMask 15685).1 && (listMask 2671).1 || (listMask 15685).2 && (listMask 2671).2) = false)) = true
+2026-12-07T08:19:37.3854264Z is not definitionally equal to target
+2026-12-07T08:19:37.3854579Z   listAvoidPair (15685, 2671) = false
+2026-12-07T08:19:37.3855011Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:259:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3855638Z   (!decide (((listMask 16204).1 && (listMask 2671).1 || (listMask 16204).2 && (listMask 2671).2) = false)) = true
+2026-12-07T08:19:37.3856560Z is not definitionally equal to target
+2026-12-07T08:19:37.3857054Z   listAvoidPair (16204, 2671) = false
+2026-12-07T08:19:37.3857523Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:264:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3858145Z   (!decide (((listMask 2385).1 && (listMask 3660).1 || (listMask 2385).2 && (listMask 3660).2) = false)) = true
+2026-12-07T08:19:37.3858531Z is not definitionally equal to target
+2026-12-07T08:19:37.3858779Z   listAvoidPair (2385, 3660) = false
+2026-12-07T08:19:37.3860496Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:275:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3861080Z   (!decide (((listMask 6494).1 && (listMask 3660).1 || (listMask 6494).2 && (listMask 3660).2) = false)) = true
+2026-12-07T08:19:37.3861513Z is not definitionally equal to target
+2026-12-07T08:19:37.3861792Z   listAvoidPair (6494, 3660) = false
+2026-12-07T08:19:37.3862230Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:280:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3862807Z   (!decide (((listMask 10219).1 && (listMask 3660).1 || (listMask 10219).2 && (listMask 3660).2) = false)) = true
+2026-12-07T08:19:37.3863253Z is not definitionally equal to target
+2026-12-07T08:19:37.3863544Z   listAvoidPair (10219, 3660) = false
+2026-12-07T08:19:37.3863967Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:285:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3864853Z   (!decide (((listMask 12864).1 && (listMask 3660).1 || (listMask 12864).2 && (listMask 3660).2) = false)) = true
+2026-12-07T08:19:37.3865343Z is not definitionally equal to target
+2026-12-07T08:19:37.3865679Z   listAvoidPair (12864, 3660) = false
+2026-12-07T08:19:37.3866168Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:290:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3866851Z   (!decide (((listMask 13358).1 && (listMask 3660).1 || (listMask 13358).2 && (listMask 3660).2) = false)) = true
+2026-12-07T08:19:37.3867354Z is not definitionally equal to target
+2026-12-07T08:19:37.3867666Z   listAvoidPair (13358, 3660) = false
+2026-12-07T08:19:37.3868137Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:295:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3868785Z   (!decide (((listMask 13425).1 && (listMask 3660).1 || (listMask 13425).2 && (listMask 3660).2) = false)) = true
+2026-12-07T08:19:37.3869282Z is not definitionally equal to target
+2026-12-07T08:19:37.3869627Z   listAvoidPair (13425, 3660) = false
+2026-12-07T08:19:37.3870129Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:300:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3870782Z   (!decide (((listMask 15643).1 && (listMask 3660).1 || (listMask 15643).2 && (listMask 3660).2) = false)) = true
+2026-12-07T08:19:37.3871259Z is not definitionally equal to target
+2026-12-07T08:19:37.3871558Z   listAvoidPair (15643, 3660) = false
+2026-12-07T08:19:37.3872106Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:305:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3872734Z   (!decide (((listMask 16204).1 && (listMask 3660).1 || (listMask 16204).2 && (listMask 3660).2) = false)) = true
+2026-12-07T08:19:37.3873200Z is not definitionally equal to target
+2026-12-07T08:19:37.3873481Z   listAvoidPair (16204, 3660) = false
+2026-12-07T08:19:37.3873934Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:310:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3874748Z   (!decide (((listMask 10079).1 && (listMask 4092).1 || (listMask 10079).2 && (listMask 4092).2) = false)) = true
+2026-12-07T08:19:37.3875220Z is not definitionally equal to target
+2026-12-07T08:19:37.3875507Z   listAvoidPair (10079, 4092) = false
+2026-12-07T08:19:37.3877297Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:320:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3877896Z   (!decide (((listMask 6494).1 && (listMask 5751).1 || (listMask 6494).2 && (listMask 5751).2) = false)) = true
+2026-12-07T08:19:37.3878346Z is not definitionally equal to target
+2026-12-07T08:19:37.3878645Z   listAvoidPair (6494, 5751) = false
+2026-12-07T08:19:37.3884887Z error: FalsifaiC7/TenSideKernel/DropAvoidGroup0.lean:345:2: 'change' tactic failed, pattern
+2026-12-07T08:19:37.3885621Z   (!decide (((listMask 15643).1 && (listMask 5751).1 || (listMask 15643).2 && (listMask 5751).2) = false)) = true
+2026-12-07T08:19:37.3886161Z is not definitionally equal to target
+2026-12-07T08:19:37.3886508Z   listAvoidPair (15643, 5751) = false
+2026-12-07T08:19:37.3893780Z error: build failed
+2026-12-07T08:19:37.4075372Z ##[error]Process completed with exit code 1.

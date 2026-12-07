@@ -21,3 +21,6 @@ Run44 (2026-12-07 UTC): full endpoint success, 15 exact native assumptions (137/
 
 
 Run45: exact end-to-end audit passed with 14 native dependencies (138/152 eliminated); relationMatches removed. See evidence/run-45-final-axioms.log. Exchange staged candidate bb680f5a5b7a8c6eea5f5f85200797e0f638d6a5 targets seven further removals, awaiting compiler acceptance. Other candidates remain uncompiled.
+
+
+Run46 failed in avoidance pilot only after checkpointed data/basic/filter/fibre success. Repair exact negation precedence in all 544 flag proofs; restore saved partial cache and revalidate. Detached factor continuation 8d1f970de93146b0edb82a2c8c578d53371d6356 (uncompiled). Run45 14 remains latest full audit.
