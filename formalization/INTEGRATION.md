@@ -403,3 +403,26 @@ Decision CONTINUE: promote only lowest-invalidation relation candidate, not unco
 ## December 7, 2026 — Run45 started; HOLD exchange integration candidate
 
 Live c0f5ac3a1cd410dcb6d7d69ae635d549f889f67b, Run45 47769266168 confirmed in progress; no competing active branch run observed at dispatch. Run44 final exact audit confirms 15. Decision HOLD exchange dispatch / CONTINUE independent source integration. Reconciled exact 62 TenSide candidate blobs from 7cb278747cc9cdc3bce8d7b80895fadcee105ec4 onto the current relation source, all 55 new kernel modules scheduled exactly once in 12 bounded stages with immutable cache saves and partial recovery. Existing job ceilings and terminal pipeline unchanged. Added direct audit of original seven exchange declarations plus freshness, and stricter final allowlist of seven known remaining native assumptions. See evidence/run-45-exchange-staging.md and original exchange evidence. Static source/module/ceiling checks only, new parser tests not yet executed; current relation must first pass 14-or-fewer known dependency audit. No live branch movement, no new run, no spending, no native receipt. Next: inspect actual Run45 outputs and cache receipts before promoting this detached candidate; if branch changed rebase only verified source. If failures, diagnose first deterministic error and preserve staged progress.
+
+
+## December 7, 2026 — Run45 complete: 14 native dependencies; CONTINUE exchange integration
+
+Start live HEAD c0f5ac3a1cd410dcb6d7d69ae635d549f889f67b; exact prepared direct-child candidate bb680f5a5b7a8c6eea5f5f85200797e0f638d6a5; owner policy v1.2 blob 269f5789101665c763487d3031a6a43c294076f5 reviewed. Run 47769266168 finished success 07:20:37 UTC; all six jobs completed successfully (parity 146461557474, terminal 146461557804, geometry 146461557939, ten 146461558018, DAG 146463093792, final 146465858807). Independently extracted exact focused compiler report from 24,891,633-character final log: 4812-job successful build, exact 14 known native_decide dependencies, propext, Classical.choice, Quot.sound only, no sorryAx. The previously native relationMatches dependency is absent. The focused exact-type example checks the unchanged strict real bound 3.258840743626256307481363428131 < shannonCapacity (cycleGraph 7). Raw timestamped extract evidence/run-45-final-axioms.log. 138/152 native assumptions eliminated end-to-end. Ten complete cache save observed 07:10:52.8375972 UTC; parity complete cache save observed 07:09:49.9308978 UTC; DAG complete cache restoration in final job observed 07:19:18.0161778 UTC, independently proves it existed. DAG raw log over connector limit (82,839,363 bytes); successful stage/job receipts visible but individual row-level log not retrieved. Current cache retention is not guaranteed; mandatory cache restore gates retained.
+
+Decision CONTINUE: promote staged exchange direct child after exact Run45 audit, not other detached siblings. Reviewed source declarations, unchanged point sets and earlier exact replay of 544 flags, 231 filters, 272+272 exchange points; candidate replacement statements match the original seven obligations plus freshness (drop/add cardinality, drop/add avoidance, drop/added membership, all fibres). No local Lean acceptance of candidate. Independent exact final report comparison to candidate final allowlist and seven named removals passed. All six job ceilings unchanged; 12 checkpointed stages, 55 kernel modules. Terminal workflow byte-identical. Existing final strict statement and certificate unchanged. Same-commit partial recovery retained; risk of expensive downstream invalidation, cache eviction and stage limits remains. No new spending, publication, registry, upstream/main changes or native falsIF.ai/Governor receipts. Before dispatch, verify live head and run state again and non-force expected-HEAD update; next inspect data and basic-pilot, recover exact first error or checkpoint, then all stages and focused seven-native endpoint audit. Remaining factor/histogram/upstream scalar candidates require separate review. No independent peer review or novelty claim.
+
+Actual Run45 native dependencies:
+- FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1
+- FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1
+- FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1
+- FalsifaiC7.TenSide.addCard._native.native_decide.ax_1_1
+- FalsifaiC7.TenSide.addFarCard._native.native_decide.ax_1_1
+- FalsifaiC7.TenSide.addedOK._native.native_decide.ax_1_1
+- FalsifaiC7.TenSide.allFibresOK._native.native_decide.ax_1_1
+- FalsifaiC7.TenSide.dropCard._native.native_decide.ax_1_1
+- FalsifaiC7.TenSide.dropFarCard._native.native_decide.ax_1_1
+- FalsifaiC7.TenSide.dropOK._native.native_decide.ax_1_1
+- FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1
+- ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1
+- ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1
+- ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1

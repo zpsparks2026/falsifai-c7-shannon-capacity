@@ -18,3 +18,6 @@ Run43 correction (2026-12-07 UTC): 427 Side9 reports standard axioms, 370 saved;
 
 
 Run44 (2026-12-07 UTC): full endpoint success, 15 exact native assumptions (137/152 eliminated), evidence/run-44-final-axioms.log. Relation candidate 261c084f9a1ebb7ec43369789ad921e8128b3828 is the next isolated integration; exchange candidate 7cb278747cc9cdc3bce8d7b80895fadcee105ec4 targets seven additional assumptions, remains uncompiled and separate. All other register entries remain provisional.
+
+
+Run45: exact end-to-end audit passed with 14 native dependencies (138/152 eliminated); relationMatches removed. See evidence/run-45-final-axioms.log. Exchange staged candidate bb680f5a5b7a8c6eea5f5f85200797e0f638d6a5 targets seven further removals, awaiting compiler acceptance. Other candidates remain uncompiled.

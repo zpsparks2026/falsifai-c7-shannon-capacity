@@ -1,0 +1,58 @@
+2026-12-07T07:20:33.0009973Z Build completed successfully (4812 jobs).
+2026-12-07T07:20:35.5995111Z 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-07T07:20:35.6008272Z  Classical.choice,
+2026-12-07T07:20:35.6008469Z  Quot.sound,
+2026-12-07T07:20:35.6008750Z  FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6009134Z  FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6009432Z  FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6009681Z  FalsifaiC7.TenSide.addCard._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6009925Z  FalsifaiC7.TenSide.addFarCard._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6010160Z  FalsifaiC7.TenSide.addedOK._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6010397Z  FalsifaiC7.TenSide.allFibresOK._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6010638Z  FalsifaiC7.TenSide.dropCard._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6010874Z  FalsifaiC7.TenSide.dropFarCard._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6011108Z  FalsifaiC7.TenSide.dropOK._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6011341Z  FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6011595Z  ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6011849Z  ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T07:20:35.6012096Z  ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1]
+2026-12-07T07:20:35.7878082Z {
+2026-12-07T07:20:35.7878360Z   "mode": "final",
+2026-12-07T07:20:35.7878535Z   "reports": 1,
+2026-12-07T07:20:35.7878705Z   "nativeAssumptions": [
+2026-12-07T07:20:35.7878936Z     "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7879241Z     "FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7879519Z     "FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7879781Z     "FalsifaiC7.TenSide.addCard._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7880039Z     "FalsifaiC7.TenSide.addFarCard._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7880279Z     "FalsifaiC7.TenSide.addedOK._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7880515Z     "FalsifaiC7.TenSide.allFibresOK._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7880784Z     "FalsifaiC7.TenSide.dropCard._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7881365Z     "FalsifaiC7.TenSide.dropFarCard._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7881628Z     "FalsifaiC7.TenSide.dropOK._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7881943Z     "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7882237Z     "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7882537Z     "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7882825Z     "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1"
+2026-12-07T07:20:35.7883030Z   ],
+2026-12-07T07:20:35.7883160Z   "axioms": [
+2026-12-07T07:20:35.7883282Z     "Classical.choice",
+2026-12-07T07:20:35.7883494Z     "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7883798Z     "FalsifaiC7.Factors.allIndependentChecks._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7884074Z     "FalsifaiC7.Factors.crossChecks._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7884342Z     "FalsifaiC7.TenSide.addCard._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7884658Z     "FalsifaiC7.TenSide.addFarCard._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7884928Z     "FalsifaiC7.TenSide.addedOK._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7885179Z     "FalsifaiC7.TenSide.allFibresOK._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7885517Z     "FalsifaiC7.TenSide.dropCard._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7885759Z     "FalsifaiC7.TenSide.dropFarCard._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7885994Z     "FalsifaiC7.TenSide.dropOK._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7886229Z     "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7886440Z     "Quot.sound",
+2026-12-07T07:20:35.7886627Z     "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7886901Z     "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7887155Z     "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1",
+2026-12-07T07:20:35.7887448Z     "propext"
+2026-12-07T07:20:35.7887652Z   ]
+2026-12-07T07:20:35.7887914Z }
+2026-12-07T07:20:35.7936686Z End-to-end development theorem built. Inspect the transitive axiom report before any registry submission.
