@@ -111,11 +111,11 @@ jobs:
         run: |
           lake update
           lake exe cache get
-      - name: Recover Run51 complete assembly checkpoint
+      - name: Recover Run52 partial assembly checkpoint
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: formalization/.lake/build
-          key: c7-ten-${{ runner.os }}-d3be56b0e1e3b4dccb56f3a70231a32fb1c2fd5b-complete
+          key: c7-ten-${{ runner.os }}-bddfd3834227eaf143f42151fad56d0a8cba78fb-partial-1
           fail-on-cache-miss: true
       - name: Resume same-commit ten-coordinate checkpoints
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -124,6 +124,17 @@ jobs:
           key: c7-ten-${{ runner.os }}-${{ github.sha }}-complete
           restore-keys: |
             c7-ten-${{ runner.os }}-${{ github.sha }}-
+      - name: Revalidate cached factor environment and materialize pinned dependencies
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          timeout --kill-after=15s 18m lake build FalsifaiC7.Factors 2>&1 | tee /tmp/factor-revalidate.log
+          if grep -q 'sorryAx' /tmp/factor-revalidate.log; then exit 1; fi
+      - name: Preserve revalidated factor checkpoint
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: c7-ten-${{ runner.os }}-${{ github.sha }}-factor-revalidated
       - name: Audit both original factor obligations directly
         timeout-minutes: 10
         run: |

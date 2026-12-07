@@ -1,0 +1,8 @@
+2026-12-07T13:10:23.8904454Z Cache Size: ~36 MB (37955921 B)
+2026-12-07T13:10:24.8978229Z Cache restored from key: c7-ten-Linux-d3be56b0e1e3b4dccb56f3a70231a32fb1c2fd5b-complete
+2026-12-07T13:10:27.0988734Z /home/runner/work/falsifai-c7-shannon-capacity/falsifai-c7-shannon-capacity/formalization/.c7-axiom-audit-ub2pxe.lean:1:0: error: unknown module prefix 'ShannonBounds'
+2026-12-07T13:10:27.0990871Z No directory 'ShannonBounds' or file 'ShannonBounds.olean' in the search path entries:
+2026-12-07T13:10:27.1005374Z /home/runner/work/falsifai-c7-shannon-capacity/falsifai-c7-shannon-capacity/formalization/.lake/packages/ShannonBounds/.lake/build/lib/lean
+2026-12-07T13:10:27.2123459Z ##[error]Process completed with exit code 1.
+2026-12-07T13:10:29.2559355Z Sent 37980368 of 37980368 (100.0%), 36.2 MBs/sec
+2026-12-07T13:10:29.3931625Z Cache saved with key: c7-ten-Linux-bddfd3834227eaf143f42151fad56d0a8cba78fb-partial-1
