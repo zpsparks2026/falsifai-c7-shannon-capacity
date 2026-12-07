@@ -358,6 +358,10 @@ const modes = {
     "example": "open ShannonBounds SimpleGraph\nexample : (3.258840743626256307481363428131 : ℝ) < shannonCapacity (cycleGraph 7) := FalsifaiC7.GeneratedDAG.c7LowerBound"
   }
 };
+// Histogram integration: only the three inherited scalar dependencies may remain.
+const scalarAllowed = modes["factor-final"].allowed.filter(x => !x.includes("histMatches._native") && !x.includes("tHistMatches._native"));
+modes.histogram = {imports:["FalsifaiC7.FactorMasks","FalsifaiC7.TenSideAvoidCore"],names:["FalsifaiC7.FactorMasks.histMatches","FalsifaiC7.TenSide.tHistMatches"],allowed:scalarAllowed};
+modes["histogram-final"] = {...modes["factor-final"],allowed:scalarAllowed};
 function parse(raw) {
   const clean=raw.replace(/^\d{4}-\d\d-\d\dT[0-9:.]+Z[ \t]?/gm,"").replace(/\x1b\[[0-9;]*m/g,"");
   const out=new Map();

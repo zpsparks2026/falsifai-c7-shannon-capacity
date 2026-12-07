@@ -44,3 +44,12 @@ test("factor endpoint accepts exact five",()=>Object.values(verify(rr(finalName,
 test("both original factor checks required",()=>rejects(()=>verify(rr(modes.factor.names[0],standard),modes.factor.names,modes.factor.allowed)));
 test("factor checks reject original factor native dependency",()=>rejects(()=>verify(rr(modes.factor.names[0],["FalsifaiC7.Factors.allIndependentChecks"+nativeSuffix]),[modes.factor.names[0]],modes.factor.allowed)));
 console.log(JSON.stringify({passed:tested.length,tested},null,2));
+
+// Histogram-specific fail-closed gates.
+const histAllowed=modes["histogram-final"].allowed;
+test("histogram endpoint target exactly three",()=>histAllowed.filter(x=>x.includes(nativeSuffix)).length===3);
+test("histogram endpoint rejects previous five",()=>rejects(()=>verify(rr(finalName,factorAllowed),[finalName],histAllowed)));
+test("histogram endpoint accepts exact three",()=>Object.values(verify(rr(finalName,histAllowed),[finalName],histAllowed))[0].length===6);
+test("both histogram proof reports required",()=>rejects(()=>verify(rr(modes.histogram.names[0],standard),modes.histogram.names,histAllowed)));
+test("both histogram proofs accept standard only",()=>Object.keys(verify(modes.histogram.names.map(n=>rr(n,standard)).join("\n"),modes.histogram.names,histAllowed)).length===2);
+console.log(JSON.stringify({passed:tested.length,tested},null,2));
