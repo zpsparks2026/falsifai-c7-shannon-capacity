@@ -1,0 +1,39 @@
+2026-12-07T13:03:12.7317666Z ℹ [4975/4975] Built FalsifaiC7.GeneratedDAG.Final (3.6s)
+2026-12-07T13:03:12.7318500Z info: FalsifaiC7/GeneratedDAG/Final.lean:10:0: 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-07T13:03:12.7319199Z  Classical.choice,
+2026-12-07T13:03:12.7319465Z  Quot.sound,
+2026-12-07T13:03:12.7319797Z  FactorMasks.histMatches._native.native_decide.ax_1_1,
+2026-12-07T13:03:12.7320260Z  TenSide.tHistMatches._native.native_decide.ax_1_1,
+2026-12-07T13:03:12.7320727Z  BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-07T13:03:12.7321190Z  BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T13:03:12.7321646Z  BaseC7.sconf_symm._native.native_decide.ax_1_1]
+2026-12-07T13:03:12.7536212Z Build completed successfully (4975 jobs).
+2026-12-07T13:03:15.9836637Z 'FalsifaiC7.GeneratedDAG.c7LowerBound' depends on axioms: [propext,
+2026-12-07T13:03:15.9845778Z  Classical.choice,
+2026-12-07T13:03:15.9846141Z  Quot.sound,
+2026-12-07T13:03:15.9846599Z  FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1,
+2026-12-07T13:03:15.9847304Z  FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1,
+2026-12-07T13:03:15.9848005Z  ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1,
+2026-12-07T13:03:15.9848694Z  ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1,
+2026-12-07T13:03:15.9849340Z  ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1]
+2026-12-07T13:03:16.1903449Z {
+2026-12-07T13:03:16.1903905Z   "mode": "factor-final",
+2026-12-07T13:03:16.1904389Z   "reports": 1,
+2026-12-07T13:03:16.1905341Z   "nativeAssumptions": [
+2026-12-07T13:03:16.1906031Z     "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1906963Z     "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1907917Z     "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1908887Z     "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1909814Z     "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1"
+2026-12-07T13:03:16.1910526Z   ],
+2026-12-07T13:03:16.1910871Z   "axioms": [
+2026-12-07T13:03:16.1911299Z     "Classical.choice",
+2026-12-07T13:03:16.1912021Z     "FalsifaiC7.FactorMasks.histMatches._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1912970Z     "FalsifaiC7.TenSide.tHistMatches._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1913691Z     "Quot.sound",
+2026-12-07T13:03:16.1914336Z     "ShannonBounds.BaseC7.sconf_iff_conflict._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1915542Z     "ShannonBounds.BaseC7.sconf_refl._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1916494Z     "ShannonBounds.BaseC7.sconf_symm._native.native_decide.ax_1_1",
+2026-12-07T13:03:16.1917142Z     "propext"
+2026-12-07T13:03:16.1917508Z   ]
+2026-12-07T13:03:16.1917810Z }
