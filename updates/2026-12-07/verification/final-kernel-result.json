@@ -31,6 +31,28 @@
     "geometry": 47962000376,
     "binding": 47966552364
   },
-  "fresh_replay": "pending; prior proof reused source-matched caches; separate fresh checkout required",
+  "fresh_replay": {
+    "status": "success",
+    "run_id": 47983962071,
+    "job_id": 147199727316,
+    "workflow_source": "20b86df4f5d353aea45eaf2cb51d2c962bebf68e",
+    "proof_commit": "f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380",
+    "build_jobs": 4409,
+    "completed_at_utc": "2026-12-08T04:52:00Z",
+    "project_proof_caches": false,
+    "upstream_mathlib_cache_permitted": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "artifact_id": 16136077704,
+    "artifact_sha256": "d78c5b188e7b638299f60382880150edd5ff3a6626e8a0b5af90ba450461221e",
+    "artifact_bytes": 66997,
+    "artifact_expires_at": "2027-01-07T04:51:59Z",
+    "artifact_digest_verified_against_runner_and_api": true,
+    "artifact_bytes_independently_verified": false,
+    "compiler_excerpt": "fresh-replay-compiler-excerpt.log"
+  },
   "notes": "ShannonBounds pinned source has reviewed scalar proof overlay; original artifact ZIP downloaded and inspected; selected actual job transcript preserved here; not a permanent copy of entire original ZIP."
 }
