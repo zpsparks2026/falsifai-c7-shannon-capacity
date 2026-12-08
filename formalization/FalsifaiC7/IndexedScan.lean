@@ -29,8 +29,7 @@ theorem joinScan {A : Type*} (p : Nat → A → Bool) (start mid : Nat)
     (xs ys : List A) (hmid : start + xs.length = mid)
     (hx : scan p start xs = true) (hy : scan p mid ys = true) :
     scan p start (xs ++ ys) = true := by
-  rw [scan_append, hx, hmid, hy]
-  rfl
+  rw [scan_append, hx, hmid, hy] <;> rfl
 
 theorem scan_get {A : Type*} (p : Nat → A → Bool) (start : Nat)
     (xs : List A) (i : Nat) (hi : i < xs.length)
