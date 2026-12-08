@@ -1,0 +1,567 @@
+{
+  "scope": "Complete abstract code separation and exact raw-list identity only; physical realization and weight binding separately required.",
+  "certificate_sha256": "e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1",
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "runs": [
+    {
+      "run_id": 47958786626,
+      "source_commit": "056548434645e80df21e0231cfb9aa0d30a9045c",
+      "jobs": [
+        {
+          "id": 147115462792,
+          "name": "pilot (Side9CodeFastShard0)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate frozen side-code proof sources and check exact inputs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and apply audited scalar proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore source-matched earlier partial build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile generic reflection and bounded independent side pilot",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve checkpoint even on bounded build failure",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve logs including negative results",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 147115463323,
+          "name": "pilot (Side3CodeComplete)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate frozen side-code proof sources and check exact inputs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and apply audited scalar proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore source-matched earlier partial build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile generic reflection and bounded independent side pilot",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve checkpoint even on bounded build failure",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve logs including negative results",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16123335461,
+          "name": "x002-fast-scan-pilot-Side9CodeFastShard0",
+          "size": 3691,
+          "digest": "sha256:3194635d748720e2e4fdb3ba3aaf4bd294958d05b6898cba3b7ac1dcae53f72f",
+          "expired": false
+        },
+        {
+          "id": 16122117273,
+          "name": "x002-fast-scan-pilot-Side3CodeComplete",
+          "size": 3872,
+          "digest": "sha256:c99f11353ce220fdacb9d70306040558a32e51eddca9be067655a4fe992a975d",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "run_id": 47961541243,
+      "source_commit": "30fb90314ac775482c6f077efa343da336cc93c4",
+      "jobs": [
+        {
+          "id": 147124905292,
+          "name": "coverage (Side4CodeComplete)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate exact frozen proof sources",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and audit upstream proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore accepted generic scan and pilot checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile exact full-book code and audit transitive axioms",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save successful or partial source-matched checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve compiler evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 147124905639,
+          "name": "coverage (TerminalSeparation)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate exact frozen proof sources",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and audit upstream proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore accepted generic scan and pilot checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile exact full-book code and audit transitive axioms",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save successful or partial source-matched checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve compiler evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 147124905683,
+          "name": "coverage (Side9CodeComplete)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate exact frozen proof sources",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and audit upstream proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore accepted generic scan and pilot checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile exact full-book code and audit transitive axioms",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save successful or partial source-matched checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve compiler evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 147124905708,
+          "name": "coverage (Side5CodeComplete)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate exact frozen proof sources",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and audit upstream proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore accepted generic scan and pilot checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile exact full-book code and audit transitive axioms",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save successful or partial source-matched checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve compiler evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 147124905754,
+          "name": "coverage (Side7CodeComplete)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate exact frozen proof sources",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and audit upstream proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore accepted generic scan and pilot checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile exact full-book code and audit transitive axioms",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save successful or partial source-matched checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve compiler evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 147124905862,
+          "name": "coverage (Side6CodeComplete)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate exact frozen proof sources",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and audit upstream proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore accepted generic scan and pilot checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile exact full-book code and audit transitive axioms",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save successful or partial source-matched checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve compiler evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 147124905966,
+          "name": "coverage (Side8CodeComplete)",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Generate exact frozen proof sources",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install pinned Lean",
+              "conclusion": "success"
+            },
+            {
+              "name": "Fetch pinned dependencies and audit upstream proof overlay",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore accepted generic scan and pilot checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile exact full-book code and audit transitive axioms",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save successful or partial source-matched checkpoint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve compiler evidence",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16125010579,
+          "name": "x002-fast-coverage-TerminalSeparation",
+          "size": 3393,
+          "digest": "sha256:064fcf17869d3e8c5b6e0fb9b192232bf2581301ae25aaf73aeeed9f7336d690",
+          "expired": false
+        },
+        {
+          "id": 16124675482,
+          "name": "x002-fast-coverage-Side6CodeComplete",
+          "size": 2685,
+          "digest": "sha256:2e22c140de69ef5f0979759c7bb17c28af82eecbfff7150061ae7408cd92b4cc",
+          "expired": false
+        },
+        {
+          "id": 16124555551,
+          "name": "x002-fast-coverage-Side8CodeComplete",
+          "size": 2864,
+          "digest": "sha256:bda6e679ef032dfc06474296c7fc595ba4df3822c40afa4a272d2c44b473b485",
+          "expired": false
+        },
+        {
+          "id": 16124317340,
+          "name": "x002-fast-coverage-Side9CodeComplete",
+          "size": 3092,
+          "digest": "sha256:9df334d91e089f9a97427479124192366bddccd13459b74fae4cf1a09aa28ba6",
+          "expired": false
+        },
+        {
+          "id": 16124126509,
+          "name": "x002-fast-coverage-Side7CodeComplete",
+          "size": 2723,
+          "digest": "sha256:b511fb384e96f656e5f5a661a1ea1550539a3065346b175105a68e7b30843497",
+          "expired": false
+        },
+        {
+          "id": 16124017654,
+          "name": "x002-fast-coverage-Side4CodeComplete",
+          "size": 2614,
+          "digest": "sha256:87be0e3e3449b7b57d0878dce736725a94c334d05e63db8c1854b5af1724e975",
+          "expired": false
+        },
+        {
+          "id": 16122698816,
+          "name": "x002-fast-coverage-Side5CodeComplete",
+          "size": 2648,
+          "digest": "sha256:3a5475d9990681fc27a267bfc09e5036a7a106ecb0dfd3c177c5ee8e3c993798",
+          "expired": false
+        }
+      ]
+    }
+  ],
+  "sampled_raw_compiler_logs": [
+    147115462792,
+    147115463323,
+    147124905639,
+    147124905683,
+    147124905966,
+    147124905292
+  ],
+  "note": "Actual API metadata and sampled raw logs checked; all jobs passed explicit transitive-axiom gates. No claim that every raw log or archive was independently downloaded."
+}
