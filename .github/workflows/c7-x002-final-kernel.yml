@@ -1,0 +1,158 @@
+name: C7 X002 final unconditional kernel proof
+# This workflow is staged only. A separately reviewed exact evidence marker
+# triggers it AFTER the independent binding and geometry runs succeed.
+on:
+  push:
+    branches: ["formalization/c7-x002-kernel"]
+    paths: ["formalization/evidence/X002_READY_FOR_FINAL.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: c7-x002-final-integration
+  cancel-in-progress: false
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact frozen candidate and prerequisite job receipts
+        id: evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,hashlib,os,subprocess,re,pathlib
+          p=pathlib.Path("evidence/X002_READY_FOR_FINAL.json")
+          marker=json.loads(p.read_text())
+          digest=hashlib.sha256(pathlib.Path("../updates/2026-12-07/certificate.json").read_bytes()).hexdigest()
+          assert marker["candidate_sha256"]==digest=="e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1"
+          repo=os.environ["GITHUB_REPOSITORY"]
+          def query(path): return json.loads(subprocess.check_output(["gh","api",path],text=True))
+          out={}
+          for role,expected in [
+              ("geometry",["common","geometry (Realisation)","geometry (HistTable)"]),
+              ("binding",["binding (Sides)","binding (Terminal)"])]:
+              rec=marker[role]
+              rid=rec["run_id"]
+              assert type(rid) is int and rid>0
+              assert re.fullmatch("[0-9a-f]{40}",rec["source_commit"])
+              run=query(f"repos/{repo}/actions/runs/{rid}")
+              assert run["head_sha"]==rec["source_commit"]
+              assert run["head_branch"]=="formalization/c7-x002-kernel"
+              assert run["status"]=="completed" and run["conclusion"]=="success",(role,run["status"],run["conclusion"])
+              attempt=run["run_attempt"]
+              jobs=query(f"repos/{repo}/actions/runs/{rid}/attempts/{attempt}/jobs?per_page=100")["jobs"]
+              assert sorted(j["name"] for j in jobs)==sorted(expected)
+              assert all(j["status"]=="completed" and j["conclusion"]=="success" for j in jobs)
+              # A successful wrapper alone is not sufficient; require each
+              # named proof gate to have actually succeeded.
+              for j in jobs:
+                  stepnames=[s["name"] for s in j["steps"] if s["conclusion"]=="success"]
+                  needle=("Compile all 88 factor proofs once and audit actual axioms" if j["name"]=="common"
+                          else "Build physical separation or exact histogram and audit axioms" if role=="geometry"
+                          else "Bind exact ordered raw code and audited weights without physical geometry")
+                  assert needle in stepnames,(role,j["name"],needle)
+              out[role]={"run_id":rid,"source_commit":run["head_sha"],"attempt":attempt,
+                         "jobs":[{"name":j["name"],"id":j["id"],"conclusion":j["conclusion"]} for j in jobs]}
+              with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+                  f.write(f"{role}_sha={run['head_sha']}\n{role}_attempt={attempt}\n")
+          pathlib.Path("/tmp/x002-final-prerequisites.json").write_text(json.dumps(out,indent=2)+"\n")
+          print(json.dumps(out,indent=2))
+          PY
+      - name: Regenerate all exact proof inputs in reviewed dependency order
+        run: |
+          set -euo pipefail
+          python3 generate_x002_cross.py
+          python3 generate_x002_histograms.py
+          python3 generate_x002_independent_arithmetic.py
+          python3 generate_x002_side_integration.py
+          python3 generate_x002_fast_terminal.py
+          python3 generate_x002_physical_dag.py
+          python3 generate_x002_fast_scan.py --factors
+          python3 prepare_x002_legacy_factor_transport.py
+      - name: Install pinned Lean
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and audit scalar proof overlay
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+          node test_focused_axioms.cjs
+          bash evidence/scalar_overlay_gate.sh
+      - name: Restore common factor build
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-geometry-common-${{ steps.evidence.outputs.geometry_sha }}-${{ steps.evidence.outputs.geometry_attempt }}
+      - name: Restore exact physical separation
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-geometry-${{ steps.evidence.outputs.geometry_sha }}-Realisation-${{ steps.evidence.outputs.geometry_attempt }}
+      - name: Restore exact parity histograms
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-geometry-${{ steps.evidence.outputs.geometry_sha }}-HistTable-${{ steps.evidence.outputs.geometry_attempt }}
+      - name: Restore seven integrated numerical side books
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-code-binding-${{ steps.evidence.outputs.binding_sha }}-Sides-${{ steps.evidence.outputs.binding_attempt }}
+      - name: Restore exact terminal cardinality and conditional capacity bridge
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-code-binding-${{ steps.evidence.outputs.binding_sha }}-Terminal-${{ steps.evidence.outputs.binding_attempt }}
+      - name: Compile physical sides, recursive DAG and exact unconditional theorem
+        run: |
+          set -euo pipefail
+          timeout --kill-after=30s 42m lake build FalsifaiC7.X002.ReleaseGate 2>&1 | tee /tmp/x002-final-build.log
+          timeout --kill-after=30s 3m lake env lean FalsifaiC7/X002/ReleaseGate.lean 2>&1 | tee /tmp/x002-final-axioms.log
+          python3 - <<'PY'
+          import re,json,pathlib
+          s=pathlib.Path("/tmp/x002-final-axioms.log").read_text()
+          results={}
+          for name in ["FalsifaiC7.X002.GeneratedDAG.c7LowerBound","FalsifaiC7.X002.certifiedLowerBound"]:
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms: \[([^\]]*)\]",s)
+              assert m,(name,s[-4000:])
+              axioms={x.strip() for x in m[1].split(",") if x.strip()}
+              assert axioms=={"propext","Classical.choice","Quot.sound"},(name,axioms)
+              results[name]=sorted(axioms)
+          evidence={"scope":"author-side actual Lean kernel proof; not independent registry admission",
+                    "candidate_sha256":"e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1",
+                    "strict_lower_bound":"3.258840746644975107662540776574",
+                    "theorems":results}
+          pathlib.Path("/tmp/x002-final-result.json").write_text(json.dumps(evidence,indent=2)+"\n")
+          print("Exact unconditional X002 lower-bound theorem accepted with the three standard axioms.")
+          PY
+      - name: Preserve all verified or partial build checkpoints
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-final-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Preserve actual final proof evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x002-final-kernel-evidence
+          path: |
+            /tmp/x002-final-*
+            formalization/evidence/X002_READY_FOR_FINAL.json
+            formalization/FalsifaiC7/X002/legacy-factor-transport.json
+          if-no-files-found: warn
+          retention-days: 30
