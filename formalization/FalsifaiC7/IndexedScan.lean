@@ -69,8 +69,12 @@ theorem rangeFromScan {A : Type*} {n k m : Nat}
   have hh := scan_get (fun j a => wordCheck m labels
       (columnsFromLabels sep labels) j (f a)) 0 xs i.val hi hscan
   simp only [Nat.zero_add, wordCheck, Bool.and_eq_true, Nat.beq_eq_true_eq] at hh
-  rw [hrows i]
-  exact ⟨fun c => List.all_eq_true.mp hh.1 c (List.mem_finRange c), hh.2⟩
+  let P : (Fin k → Fin n) → Prop := fun w =>
+    (∀ c : Fin k, labels[c.val][(w c).val].testBit i.val = true) ∧
+      rowMask m (columnsFromLabels sep labels) w = 2 ^ i.val
+  have ht : P (f (xs[i.val]'hi)) :=
+    ⟨fun c => List.all_eq_true.mp hh.1 c (List.mem_finRange c), hh.2⟩
+  exact Eq.mpr (congrArg P (hrows i)) ht
 
 /- Negative controls: a changed index must not pass. -/
 example : scan (fun i (x : Nat) => i == x) 0 [0,1,2] = true := by decide +kernel
