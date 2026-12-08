@@ -50,11 +50,11 @@ for k in range(3,10):
         f"      sumCodeRows {NS}.SideRelation.separation {NS}.SideRelation.sepIrrefl rowsVector labelBits allCovered f",
         "    _ = _ := by simp only [rowsToRawList, List.map_map, Function.comp_def]",
         f"theorem weightSum : (∑ x ∈ code.C, ∏ i, {NS}.SideNumeric.sizes (x i)) = {j} := by",
-        "  rw [codeSumRaw]",
+        f"  rw [codeSumRaw (fun x => ∏ i, {NS}.SideNumeric.sizes (x i))]",
         f"  change (raw.toList.map {num}.weightAt).sum = {j}",
         f"  rw [rawMatch, {num}.weightTotal]",
         f"theorem qSum : (∑ x ∈ code.C, ({NS}.SideNumeric.rowProfile {k-1} x).avoid) = {q} := by",
-        "  rw [codeSumRaw]",
+        f"  rw [codeSumRaw (fun x => ({NS}.SideNumeric.rowProfile {k-1} x).avoid)]",
         f"  change (raw.toList.map {num}.qAt).sum = {q}",
         f"  rw [rawMatch, {num}.qTotal]",
         "#print axioms rawMatch","#print axioms codeSumRaw","#print axioms weightSum","#print axioms qSum"]
