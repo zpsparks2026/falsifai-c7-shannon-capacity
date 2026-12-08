@@ -33,12 +33,6 @@ assert pathlib.Path("formalization/lean-toolchain").read_text().strip()=="leanpr
 PY
 cd formalization
 {
-  lean --version
-  lake update
-  test "$(git -C .lake/packages/ShannonBounds rev-parse HEAD)" = aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65
-  lake exe cache get
-  node test_focused_axioms.cjs
-  bash evidence/scalar_overlay_gate.sh
   python3 generate_x002_cross.py
   python3 generate_x002_histograms.py
   python3 generate_x002_independent_arithmetic.py
@@ -47,6 +41,12 @@ cd formalization
   python3 generate_x002_physical_dag.py
   python3 generate_x002_fast_scan.py --factors
   python3 prepare_x002_legacy_factor_transport.py
+  lean --version
+  lake update
+  test "$(git -C .lake/packages/ShannonBounds rev-parse HEAD)" = aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65
+  lake exe cache get
+  node test_focused_axioms.cjs
+  bash evidence/scalar_overlay_gate.sh
   lake build FalsifaiC7.X002.ReleaseGate
 } 2>&1 | tee "$out/build.log"
 lake env lean FalsifaiC7/X002/ReleaseGate.lean 2>&1 | tee "$out/axioms.log"
