@@ -9,8 +9,21 @@ using X002's byte-for-byte identical first 21 ordered lists and label masks.
 Lean must compile the exact transport and audit transitive axioms.
 """
 import hashlib,json,re,subprocess
-from generate_x002_factors import ROOT,F,digits
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
 base=ROOT/"formalization/FalsifaiC7"
+assert hashlib.sha256((ROOT/"updates/2026-12-07/certificate.json").read_bytes()).hexdigest()=="e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1"
+def digits(x):return tuple(x//7**j%7 for j in range(5))
+# Read the existing generated data. Importing generate_x002_factors here
+# would regenerate the older expensive proof modules and undo the fast scan.
+F=[]
+for i in range(21):
+    s=(base/"X002"/f"Factor{i}Data.lean").read_text()
+    pts=re.search(r"def pts\s*:\s*List ShannonBounds\.BaseC7\.Code\s*:=\s*\[([0-9,\s]+)\]",s)
+    assert pts, i
+    F.append([int(x) for x in pts[1].split(",") if x.strip()])
+    assert "FastShard" in (base/"X002"/f"Factor{i}.lean").read_text(), i
+
 old=(base/"FactorData.lean").read_text()
 old_lists=[[int(x) for x in s.split(",") if x.strip()] for s in
            re.findall(r"\[([0-9,\s]+)\]",old.split("def factorLists",1)[1].split("theorem factorListsNodup",1)[0])]
