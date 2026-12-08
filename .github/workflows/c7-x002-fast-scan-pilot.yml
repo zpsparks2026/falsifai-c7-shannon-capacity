@@ -1,0 +1,80 @@
+name: C7 X002 independent fast side-scan pilot
+on:
+  push:
+    branches: ["formalization/c7-x002-kernel"]
+    paths: [".github/workflows/c7-x002-fast-scan-pilot.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: c7-x002-independent-side-scan
+  cancel-in-progress: false
+jobs:
+  pilot:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [Side3CodeComplete, Side9CodeFastShard0]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Generate frozen side-code proof sources and check exact inputs
+        run: |
+          set -euo pipefail
+          python3 -m py_compile generate_x002_fast_scan.py
+          python3 generate_x002_fast_scan.py | tee /tmp/x002-fast-preflight.log
+      - name: Install pinned Lean
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and apply audited scalar proof overlay
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+          node test_focused_axioms.cjs
+          bash evidence/scalar_overlay_gate.sh
+      - name: Compile generic reflection and bounded independent side pilot
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          timeout --kill-after=30s 6m lake build FalsifaiC7.IndexedScan 2>&1 | tee /tmp/x002-fast-scan-lemma.log
+          timeout --kill-after=30s 22m lake build "FalsifaiC7.X002.$TARGET" 2>&1 | tee "/tmp/x002-$TARGET.log"
+          timeout --kill-after=30s 3m lake env lean "FalsifaiC7/X002/$TARGET.lean" 2>&1 | tee "/tmp/x002-$TARGET-axioms.log"
+          python3 - "$TARGET" <<'PY'
+          import re,sys,pathlib
+          t=sys.argv[1]
+          s=pathlib.Path("/tmp/x002-"+t+"-axioms.log").read_text()
+          names=["fastRawMatch","allCovered","code"] if t.endswith("Complete") else ["fastShardChecked0"]
+          for name in names:
+              lines=[l for l in s.splitlines() if name+"'" in l and ("depends on axioms:" in l or "does not depend on any axioms" in l)]
+              assert lines,(name,s[-2000:])
+              for l in lines:
+                  a=re.search(r"\[([^\]]*)\]",l)
+                  if a: assert set(x.strip() for x in a[1].split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},l
+          print("Kernel-only independent scan pilot passed; no complete X002 capacity theorem claimed.")
+          PY
+      - name: Preserve checkpoint even on bounded build failure
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-scan-pilot-${{ github.sha }}-${{ matrix.target }}-${{ github.run_attempt }}
+      - name: Preserve logs including negative results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x002-fast-scan-pilot-${{ matrix.target }}
+          path: /tmp/x002-*.log
+          if-no-files-found: warn
+          retention-days: 30
