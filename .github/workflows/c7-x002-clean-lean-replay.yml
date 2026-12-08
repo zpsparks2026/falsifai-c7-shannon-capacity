@@ -1,0 +1,71 @@
+name: C7 X002 fresh-checkout kernel reproduction
+# Prepared release gate; do not create the marker before the actual final
+# unconditional proof and its transitive-axiom audit succeed.
+on:
+  push:
+    branches: ["publication/c7-x002-kernel-replay-20261207"]
+    paths: ["updates/2026-12-07/lean-replay-source.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: c7-x002-public-clean-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check actual successful source proof receipt
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess
+          folder=pathlib.Path("updates/2026-12-07")
+          m=json.loads((folder/"lean-replay-source.json").read_text())
+          digest=hashlib.sha256((folder/"certificate.json").read_bytes()).hexdigest()
+          assert m["candidate_sha256"]==digest=="e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1"
+          assert re.fullmatch("[a-f0-9]{40}",m["source_commit"])
+          assert type(m["run_id"]) is int and m["run_id"]>0
+          repo=os.environ["GITHUB_REPOSITORY"]
+          def query(path): return json.loads(subprocess.check_output(["gh","api",path],text=True))
+          r=query(f"repos/{repo}/actions/runs/{m['run_id']}")
+          assert r["head_branch"]=="formalization/c7-x002-kernel"
+          assert r["head_sha"]==m["source_commit"] and r["status"]=="completed" and r["conclusion"]=="success"
+          j=query(f"repos/{repo}/actions/runs/{m['run_id']}/attempts/{r['run_attempt']}/jobs?per_page=100")["jobs"]
+          assert len(j)==1 and j[0]["name"]=="final" and j[0]["id"]==m["job_id"] and j[0]["conclusion"]=="success"
+          assert any(s["name"]=="Compile physical sides, recursive DAG and exact unconditional theorem" and s["conclusion"]=="success" for s in j[0]["steps"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f: f.write("sha="+m["source_commit"]+"\n")
+          print("Exact successful source run accepted; independently rebuilding.")
+          PY
+      - name: Install Lean manager
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Rebuild exact theorem from a fresh checkout without project proof caches
+        env:
+          PROOF_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          set -euo pipefail
+          bash -n updates/2026-12-07/reproduce-lean.sh
+          timeout --kill-after=30s 53m bash updates/2026-12-07/reproduce-lean.sh "$PROOF_SHA" "$RUNNER_TEMP/x002-replay"
+      - name: Preserve fresh compiler and axiom evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x002-fresh-checkout-lean-evidence
+          path: |
+            ${{ runner.temp }}/x002-replay/build.log
+            ${{ runner.temp }}/x002-replay/axioms.log
+            ${{ runner.temp }}/x002-replay/result.json
+            ${{ runner.temp }}/x002-replay/source/formalization/FalsifaiC7/X002/legacy-factor-transport.json
+          if-no-files-found: warn
+          retention-days: 30
