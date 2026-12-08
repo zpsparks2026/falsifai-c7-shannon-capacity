@@ -1,0 +1,1230 @@
+{
+  "date": "2026-12-08T00:12Z",
+  "scope": "Actual job and artifact metadata; selected compiler logs independently read. The workflow explicitly audits each target's transitive axioms before success. This is conditional numeric arithmetic only; exact raw lists and physical geometry bindings pending.",
+  "certificate_sha256": "e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1",
+  "source_commit": "16beaffb4bb3424f2af7ed42eb5e72412601ae3f",
+  "run": 47946490419,
+  "base": "b2ae7f442118525b77c1ab676b580012e70fb5d8",
+  "jobs": [
+    {
+      "target": "TerminalNumericShard4",
+      "job_id": 147073220823,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16118065892,
+      "artifact_bytes": 4310,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard4"
+    },
+    {
+      "target": "TerminalNumericShard3",
+      "job_id": 147073221125,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117166972,
+      "artifact_bytes": 4311,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard3"
+    },
+    {
+      "target": "TerminalNumericShard1",
+      "job_id": 147073221182,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117131061,
+      "artifact_bytes": 4316,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard1"
+    },
+    {
+      "target": "TerminalNumericShard5",
+      "job_id": 147073221199,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16118255716,
+      "artifact_bytes": 4311,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard5"
+    },
+    {
+      "target": "TerminalNumericShard2",
+      "job_id": 147073221316,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16116212338,
+      "artifact_bytes": 4305,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard2"
+    },
+    {
+      "target": "Side5NumericShard0",
+      "job_id": 147073221333,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117653460,
+      "artifact_bytes": 4289,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side5NumericShard0"
+    },
+    {
+      "target": "Side4NumericShard0",
+      "job_id": 147073221358,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117104961,
+      "artifact_bytes": 4288,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side4NumericShard0"
+    },
+    {
+      "target": "TerminalNumericShard0",
+      "job_id": 147073221396,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117496421,
+      "artifact_bytes": 4311,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard0"
+    },
+    {
+      "target": "Side7NumericShard0",
+      "job_id": 147073221447,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117198048,
+      "artifact_bytes": 4188,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side7NumericShard0"
+    },
+    {
+      "target": "TerminalNumericShard7",
+      "job_id": 147073221449,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117895851,
+      "artifact_bytes": 4063,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard7"
+    },
+    {
+      "target": "Side3NumericShard0",
+      "job_id": 147073221512,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16116517486,
+      "artifact_bytes": 4326,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side3NumericShard0"
+    },
+    {
+      "target": "TerminalNumericShard6",
+      "job_id": 147073221547,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16116567752,
+      "artifact_bytes": 4318,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard6"
+    },
+    {
+      "target": "Side6NumericShard0",
+      "job_id": 147073221588,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16116952335,
+      "artifact_bytes": 4233,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side6NumericShard0"
+    },
+    {
+      "target": "Side8NumericShard0",
+      "job_id": 147073223468,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16118625838,
+      "artifact_bytes": 4238,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side8NumericShard0"
+    },
+    {
+      "target": "Side8NumericShard2",
+      "job_id": 147073223799,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117453055,
+      "artifact_bytes": 4290,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side8NumericShard2"
+    },
+    {
+      "target": "Side8NumericShard1",
+      "job_id": 147073223800,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16118500943,
+      "artifact_bytes": 4252,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side8NumericShard1"
+    },
+    {
+      "target": "Side9NumericShard4",
+      "job_id": 147073223954,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16118521535,
+      "artifact_bytes": 4223,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard4"
+    },
+    {
+      "target": "Side9NumericShard1",
+      "job_id": 147073223963,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16118760622,
+      "artifact_bytes": 4258,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard1"
+    },
+    {
+      "target": "Side9NumericShard2",
+      "job_id": 147073223974,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16117867675,
+      "artifact_bytes": 4248,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard2"
+    },
+    {
+      "target": "Side9NumericShard0",
+      "job_id": 147073223990,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16119060316,
+      "artifact_bytes": 4238,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard0"
+    },
+    {
+      "target": "Side9NumericShard3",
+      "job_id": 147073224097,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16118272340,
+      "artifact_bytes": 4245,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard3"
+    },
+    {
+      "target": "Side9NumericShard5",
+      "job_id": 147073224486,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16118558476,
+      "artifact_bytes": 4221,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard5"
+    },
+    {
+      "target": "Side9NumericShard6",
+      "job_id": 147073224886,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Generate numeric shards and verify frozen topology and exact integer totals",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit proof-only overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build actual arithmetic shard and audit its transitive axioms",
+          "conclusion": "success"
+        },
+        {
+          "name": "Save source-matched arithmetic checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler logs and exact preflight report",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "artifact_id": 16119355383,
+      "artifact_bytes": 4250,
+      "cache_key": "x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard6"
+    }
+  ],
+  "observed_compiler_log_samples": [
+    {
+      "job_id": 147073221396,
+      "target": "TerminalNumericShard0",
+      "build_jobs": 3052,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "artifact": 16117496421
+    },
+    {
+      "job_id": 147073221449,
+      "target": "TerminalNumericShard7",
+      "build_jobs": 3042,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "artifact": 16117895851
+    },
+    {
+      "job_id": 147073223800,
+      "target": "Side8NumericShard1",
+      "build_jobs": 3033,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "artifact": 16118500943
+    },
+    {
+      "job_id": 147073224886,
+      "target": "Side9NumericShard6",
+      "build_jobs": 3033,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "artifact": 16119355383
+    }
+  ],
+  "geometry_pending": 47941976951
+}
