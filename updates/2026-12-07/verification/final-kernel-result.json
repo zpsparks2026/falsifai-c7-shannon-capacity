@@ -1,0 +1,36 @@
+{
+  "scope": "author-side full unconditional Lean proof; no independent registry acceptance",
+  "source_commit": "f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380",
+  "run_id": 47976072780,
+  "job_id": 147173629294,
+  "completed_at_utc": "2026-12-08T03:25:09Z",
+  "candidate_sha256": "e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1",
+  "strict_lower_bound": "3.258840746644975107662540776574",
+  "lean": "4.32.2",
+  "build_jobs": 4409,
+  "theorems": {
+    "FalsifaiC7.X002.GeneratedDAG.c7LowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FalsifaiC7.X002.certifiedLowerBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "artifact": {
+    "id": 16131496650,
+    "sha256": "ff1217cf86e5df1454c0a878ab9aa7a49b6e8da988e248723bf9de85ca0b4ffb",
+    "bytes": 52567,
+    "downloaded_and_hash_verified": true,
+    "expires_at": "2027-01-07T03:25:08Z"
+  },
+  "prerequisite_runs": {
+    "geometry": 47962000376,
+    "binding": 47966552364
+  },
+  "fresh_replay": "pending; prior proof reused source-matched caches; separate fresh checkout required",
+  "notes": "ShannonBounds pinned source has reviewed scalar proof overlay; original artifact ZIP downloaded and inspected; selected actual job transcript preserved here; not a permanent copy of entire original ZIP."
+}
