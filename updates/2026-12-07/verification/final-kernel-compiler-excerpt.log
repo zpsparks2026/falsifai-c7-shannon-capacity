@@ -1,0 +1,11 @@
+2026-12-08T03:06:13.4029783Z Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+2026-12-08T03:24:55.3082177Z info: FalsifaiC7/X002/GeneratedDAG/Final.lean:10:0: 'FalsifaiC7.X002.GeneratedDAG.c7LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T03:24:57.4103912Z info: FalsifaiC7/X002/ReleaseGate.lean:14:0: 'FalsifaiC7.X002.GeneratedDAG.c7LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T03:24:57.4105522Z info: FalsifaiC7/X002/ReleaseGate.lean:15:0: 'FalsifaiC7.X002.certifiedLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T03:24:57.4356432Z Build completed successfully (4409 jobs).
+2026-12-08T03:25:00.9329734Z 'FalsifaiC7.X002.GeneratedDAG.c7LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T03:25:00.9331299Z 'FalsifaiC7.X002.certifiedLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T03:25:01.1132368Z Exact unconditional X002 lower-bound theorem accepted with the three standard axioms.
+2026-12-08T03:25:08.5400029Z Cache saved with key: x002-final-f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380-1
+2026-12-08T03:25:09.3138934Z SHA256 digest of uploaded artifact zip is ff1217cf86e5df1454c0a878ab9aa7a49b6e8da988e248723bf9de85ca0b4ffb
+2026-12-08T03:25:09.6475980Z Artifact x002-final-kernel-evidence.zip successfully finalized. Artifact ID 16131496650
