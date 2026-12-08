@@ -1,0 +1,17 @@
+2026-12-08T04:06:32.8439727Z [36;1massert m["candidate_sha256"]==digest=="e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1"[0m
+2026-12-08T04:06:32.8463374Z [36;1mprint("Exact successful source run accepted; independently rebuilding.")[0m
+2026-12-08T04:06:33.7808312Z Exact successful source run accepted; independently rebuilding.
+2026-12-08T04:06:54.2870050Z Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+2026-12-08T04:08:51.0352299Z Build completed successfully (2034 jobs).
+2026-12-08T04:51:54.0484470Z info: FalsifaiC7/X002/GeneratedDAG/Final.lean:10:0: 'FalsifaiC7.X002.GeneratedDAG.c7LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T04:51:56.0477397Z info: FalsifaiC7/X002/ReleaseGate.lean:14:0: 'FalsifaiC7.X002.GeneratedDAG.c7LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T04:51:56.0478487Z info: FalsifaiC7/X002/ReleaseGate.lean:15:0: 'FalsifaiC7.X002.certifiedLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T04:51:56.0743063Z Build completed successfully (4409 jobs).
+2026-12-08T04:51:59.2771440Z 'FalsifaiC7.X002.GeneratedDAG.c7LowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T04:51:59.2804266Z 'FalsifaiC7.X002.certifiedLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T04:51:59.4502642Z   "proof_commit": "f0fdcc5380c365a5a0fe04267d1c9cfbaa9cf380",
+2026-12-08T04:51:59.4503040Z   "candidate_sha256": "e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1",
+2026-12-08T04:51:59.4503605Z   "strict_lower_bound": "3.258840746644975107662540776574",
+2026-12-08T04:51:59.4537587Z Unconditional X002 theorem compiled and audited. Logs and checkout: /home/runner/work/_temp/x002-replay
+2026-12-08T04:52:00.0479463Z SHA256 digest of uploaded artifact zip is d78c5b188e7b638299f60382880150edd5ff3a6626e8a0b5af90ba450461221e
+2026-12-08T04:52:00.3915944Z Artifact x002-fresh-checkout-lean-evidence.zip successfully finalized. Artifact ID 16136077704
