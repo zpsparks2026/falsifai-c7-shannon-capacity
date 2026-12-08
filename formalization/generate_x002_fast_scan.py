@@ -16,7 +16,7 @@ SCAN="FalsifaiC7.IndexedScan"
 def module(name,imports,ns,body):
     (OUT/(name+".lean")).write_text("\n".join(["import "+s for s in imports]+[
         "namespace "+ns,
-        "open ShannonBounds ShannonBounds.BaseC7 FalsifaiC7.WordCheck FalsifaiC7.BatchCheck FalsifaiC7.FastCheck FalsifaiC7.IndexedScan FalsifaiC7.FactorReflection",
+        "open ShannonBounds FalsifaiC7.WordCheck FalsifaiC7.BatchCheck FalsifaiC7.FastCheck FalsifaiC7.IndexedScan" + (" ShannonBounds.BaseC7 FalsifaiC7.FactorReflection" if name.startswith("Factor") else ""),
         "open scoped BigOperators"]+OPT+body+["end "+ns])+"\n")
 def list_lit(xs):
     return "["+", ".join(map(str,xs))+"]"
