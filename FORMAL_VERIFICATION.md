@@ -1,4 +1,14 @@
-# Formal verification of the original 700-coordinate C7 lower bound
+# Formal verification of the 700-coordinate C7 lower bounds
+
+## Latest result: X002 — December 7, 2026
+
+The improved unconditional strict lower bound `Theta(C7) > 3.258840746644975107662540776574` has passed Lean 4.32.2 with exactly the three standard axioms. See [the X002 formal proof record and reproduction instructions](updates/2026-12-07/FORMAL_VERIFICATION.md), including the actual successful 4,409-job build. The fresh-checkout replay is a separate release check, pending at preparation.
+
+The remainder of this document records the earlier December 3 construction, preserved for historical reproducibility. Its proof and endpoint are not replaced or conflated with X002.
+
+---
+
+## Formal verification of the original 700-coordinate C7 lower bound
 
 **Zach Sparks — falsIF.ai** — December 7, 2026.
 
