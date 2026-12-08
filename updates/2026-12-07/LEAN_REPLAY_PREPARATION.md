@@ -1,3 +1,7 @@
+# Historical staging notes — superseded by successful replay
+
+The final unconditional theorem and the fresh-checkout reproduction both succeeded. See [the current formal verification record](FORMAL_VERIFICATION.md) and [actual evidence](verification/final-kernel-result.json). The following original staging notes are preserved as historical planning, not current status.
+
 # X002 kernel reproduction staging
 
 This branch starts from public main at 1445683bc145445cfd1bcb7753782479565e2a9e. It preserves the current mathematical certificate, historical proof, attribution, and existing publication claims. Nothing here asserts that X002's final unconditional Lean theorem has passed.
