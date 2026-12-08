@@ -1,0 +1,282 @@
+name: C7 X002 exact code arithmetic binding
+on:
+  push:
+    branches: ["formalization/c7-x002-kernel"]
+    paths: [".github/workflows/c7-x002-code-binding.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: c7-x002-independent-binding
+  cancel-in-progress: false
+jobs:
+  binding:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [Sides, Terminal]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Regenerate exact accepted code and arithmetic proof sources
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          python3 generate_x002_independent_arithmetic.py | tee /tmp/x002-independent-preflight.log
+          if [ "$TARGET" = Terminal ]; then
+            python3 generate_x002_fast_terminal.py
+          else
+            python3 generate_x002_fast_scan.py
+            python3 generate_x002_side_integration.py
+          fi
+      - name: Install pinned Lean
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and audit scalar overlay
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+          node test_focused_axioms.cjs
+          bash evidence/scalar_overlay_gate.sh
+      - name: Restore certified Side3 code
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-scan-pilot-056548434645e80df21e0231cfb9aa0d30a9045c-Side3CodeComplete-1
+      - name: Restore certified Side4 code
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-coverage-30fb90314ac775482c6f077efa343da336cc93c4-Side4CodeComplete-1
+      - name: Restore certified Side5 code
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-coverage-30fb90314ac775482c6f077efa343da336cc93c4-Side5CodeComplete-1
+      - name: Restore certified Side6 code
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-coverage-30fb90314ac775482c6f077efa343da336cc93c4-Side6CodeComplete-1
+      - name: Restore certified Side7 code
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-coverage-30fb90314ac775482c6f077efa343da336cc93c4-Side7CodeComplete-1
+      - name: Restore certified Side8 code
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-coverage-30fb90314ac775482c6f077efa343da336cc93c4-Side8CodeComplete-1
+      - name: Restore certified Side9 code
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-coverage-30fb90314ac775482c6f077efa343da336cc93c4-Side9CodeComplete-1
+      - name: Restore certified terminal code
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-coverage-30fb90314ac775482c6f077efa343da336cc93c4-TerminalSeparation-1
+      - name: Restore numeric Side3 shard 0
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side3NumericShard0
+      - name: Restore numeric Side4 shard 0
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side4NumericShard0
+      - name: Restore numeric Side5 shard 0
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side5NumericShard0
+      - name: Restore numeric Side6 shard 0
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side6NumericShard0
+      - name: Restore numeric Side7 shard 0
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side7NumericShard0
+      - name: Restore numeric Side8 shard 0
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side8NumericShard0
+      - name: Restore numeric Side8 shard 1
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side8NumericShard1
+      - name: Restore numeric Side8 shard 2
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side8NumericShard2
+      - name: Restore numeric Side9 shard 0
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard0
+      - name: Restore numeric Side9 shard 1
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard1
+      - name: Restore numeric Side9 shard 2
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard2
+      - name: Restore numeric Side9 shard 3
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard3
+      - name: Restore numeric Side9 shard 4
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard4
+      - name: Restore numeric Side9 shard 5
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard5
+      - name: Restore numeric Side9 shard 6
+        if: ${{ matrix.target == 'Sides' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-Side9NumericShard6
+      - name: Restore terminal numeric shard 0
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard0
+      - name: Restore terminal numeric shard 1
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard1
+      - name: Restore terminal numeric shard 2
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard2
+      - name: Restore terminal numeric shard 3
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard3
+      - name: Restore terminal numeric shard 4
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard4
+      - name: Restore terminal numeric shard 5
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard5
+      - name: Restore terminal numeric shard 6
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard6
+      - name: Restore terminal numeric shard 7
+        if: ${{ matrix.target == 'Terminal' }}
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-independent-arithmetic-16beaffb4bb3424f2af7ed42eb5e72412601ae3f-TerminalNumericShard7
+      - name: Bind exact ordered raw code and audited weights without physical geometry
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          if [ "$TARGET" = Terminal ]; then
+            targets=(TerminalFinal)
+          else
+            targets=(Side3Bound Side4Bound Side5Bound Side6Bound Side7Bound Side8Bound Side9Bound)
+          fi
+          mods=()
+          for t in "${targets[@]}"; do mods+=("FalsifaiC7.X002.$t"); done
+          timeout --kill-after=30s 23m lake build "${mods[@]}" 2>&1 | tee /tmp/x002-binding.log
+          for t in "${targets[@]}"; do
+            timeout --kill-after=30s 2m lake env lean "FalsifaiC7/X002/$t.lean" 2>&1 | tee "/tmp/x002-$t-axioms.log"
+          done
+          python3 - "${targets[@]}" <<'PY'
+          import re,sys,pathlib
+          for t in sys.argv[1:]:
+              s=pathlib.Path("/tmp/x002-"+t+"-axioms.log").read_text()
+              ns="FalsifaiC7.X002" if t=="TerminalFinal" else "FalsifaiC7.X002."+t.replace("Bound","Code")
+              names=["terminalRawMatch","terminalWeightExact","capacityFromPhysical"] if t=="TerminalFinal" else ["rawMatch","codeSumRaw","weightSum","qSum"]
+              for name in names:
+                  lines=[l for l in s.splitlines() if "'"+ns+"."+name+"'" in l and ("depends on axioms:" in l or "does not depend on any axioms" in l)]
+                  assert lines,(t,name,s[-2000:])
+                  for l in lines:
+                      a=re.search(r"\[([^\]]*)\]",l)
+                      if a: assert set(x.strip() for x in a[1].split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},l
+              print(t,"exact code-to-numeric proof verified; physical geometry remains separate.")
+          PY
+      - name: Preserve merged compiled checkpoint
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-code-binding-${{ github.sha }}-${{ matrix.target }}-${{ github.run_attempt }}
+      - name: Preserve compiler and axiom audit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x002-code-binding-${{ matrix.target }}
+          path: /tmp/x002-*.log
+          if-no-files-found: warn
+          retention-days: 30
