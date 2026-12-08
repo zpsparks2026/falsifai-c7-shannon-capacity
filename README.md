@@ -3,7 +3,7 @@
 **Zach Sparks — falsIF.ai**  
 December 3, 2026; updated December 7, 2026.
 
-## December 7 computational improvement (X002)
+## December 7 improved lower bound (X002)
 
 `Theta(C7) > 3.258840746644975107662540776574`.
 
@@ -15,7 +15,7 @@ The new certificate refines the LaV construction ([pinned source](https://github
 node updates/2026-12-07/verify.js
 ```
 
-This is a computational lower bound using the published composition lemmas. The X002 witness passed two native observational validation routes, a separate standalone Node replay and the strict integer root comparison. Its complete Lean theorem has **not** yet been verified. No global priority, independent human refereeing, signed isolated runtime admission or exact capacity claim is made.
+This is a computational lower bound using the published composition lemmas. The X002 witness passed two native observational validation routes, a separate standalone Node replay and the strict integer root comparison. Its complete unconditional Lean theorem has now passed the kernel with only `propext`, `Classical.choice`, and `Quot.sound` in the transitive axiom report ([4,409-job successful build](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47976072780); [formal verification and exact reproduction](updates/2026-12-07/FORMAL_VERIFICATION.md)). The separate fresh-checkout replay is pending. No global priority, independent human refereeing, signed isolated runtime admission or exact capacity claim is made.
 
 ## December 7 kernel verification of the December 3 result
 
