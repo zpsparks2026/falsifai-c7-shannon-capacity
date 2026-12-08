@@ -1,0 +1,408 @@
+{
+  "scope": "Exact ordered abstract-code arithmetic binding and conditional terminal theorem, not complete physical realization",
+  "candidate_sha256": "e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1",
+  "source_commit": "30daee00d1f29934a5b278e9ef718585d5a7734b",
+  "run_id": 47966552364,
+  "jobs": [
+    {
+      "id": 147141711082,
+      "name": "binding (Sides)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Regenerate exact accepted code and arithmetic proof sources",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit scalar overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified Side3 code",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified Side4 code",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified Side5 code",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified Side6 code",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified Side7 code",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified Side8 code",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified Side9 code",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified terminal code",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side3 shard 0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side4 shard 0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side5 shard 0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side6 shard 0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side7 shard 0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side8 shard 0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side8 shard 1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side8 shard 2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side9 shard 0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side9 shard 1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side9 shard 2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side9 shard 3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side9 shard 4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side9 shard 5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side9 shard 6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore terminal numeric shard 0",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore terminal numeric shard 1",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore terminal numeric shard 2",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore terminal numeric shard 3",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore terminal numeric shard 4",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore terminal numeric shard 5",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore terminal numeric shard 6",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore terminal numeric shard 7",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Bind exact ordered raw code and audited weights without physical geometry",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve merged compiled checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler and axiom audit",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147141711465,
+      "name": "binding (Terminal)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Regenerate exact accepted code and arithmetic proof sources",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned Lean",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch pinned dependencies and audit scalar overlay",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore certified Side3 code",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore certified Side4 code",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore certified Side5 code",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore certified Side6 code",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore certified Side7 code",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore certified Side8 code",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore certified Side9 code",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore certified terminal code",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore numeric Side3 shard 0",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side4 shard 0",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side5 shard 0",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side6 shard 0",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side7 shard 0",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side8 shard 0",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side8 shard 1",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side8 shard 2",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side9 shard 0",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side9 shard 1",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side9 shard 2",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side9 shard 3",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side9 shard 4",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side9 shard 5",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore numeric Side9 shard 6",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Restore terminal numeric shard 0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore terminal numeric shard 1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore terminal numeric shard 2",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore terminal numeric shard 3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore terminal numeric shard 4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore terminal numeric shard 5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore terminal numeric shard 6",
+          "conclusion": "success"
+        },
+        {
+          "name": "Restore terminal numeric shard 7",
+          "conclusion": "success"
+        },
+        {
+          "name": "Bind exact ordered raw code and audited weights without physical geometry",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve merged compiled checkpoint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve compiler and axiom audit",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16126372165,
+      "name": "x002-code-binding-Sides",
+      "size": 12836,
+      "digest": "sha256:8c728a348009b71dd27c29b9afda4b3a9478829ebdc569312c1676bd43ed7e9d",
+      "expired": false
+    },
+    {
+      "id": 16125398053,
+      "name": "x002-code-binding-Terminal",
+      "size": 6880,
+      "digest": "sha256:e6e8a252f5ccec818d0a8a93ba8ea9abe616067bf455334bb385389e1b4e675c",
+      "expired": false
+    }
+  ],
+  "compiler_log_audit": {
+    "all_jobs_read": true,
+    "side_build_jobs": 3270,
+    "terminal_build_jobs": 3213,
+    "side_theorems": [
+      "rawMatch",
+      "codeSumRaw",
+      "weightSum",
+      "qSum"
+    ],
+    "side_dimensions": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "terminal_theorems": [
+      "terminalRawMatch",
+      "terminalWeightExact",
+      "capacityFromPhysical"
+    ],
+    "axiom_free": [
+      "Side3Code.rawMatch",
+      "Side4Code.rawMatch",
+      "Side5Code.rawMatch",
+      "Side6Code.rawMatch",
+      "Side7Code.rawMatch",
+      "Side8Code.rawMatch",
+      "Side9Code.rawMatch",
+      "terminalRawMatch"
+    ],
+    "other_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
