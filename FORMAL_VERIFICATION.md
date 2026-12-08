@@ -2,7 +2,7 @@
 
 ## Latest result: X002 — December 7, 2026
 
-The improved unconditional strict lower bound `Theta(C7) > 3.258840746644975107662540776574` has passed Lean 4.32.2 with exactly the three standard axioms. See [the X002 formal proof record and reproduction instructions](updates/2026-12-07/FORMAL_VERIFICATION.md), including the actual successful 4,409-job build. The fresh-checkout replay is a separate release check, pending at preparation.
+The improved unconditional strict lower bound `Theta(C7) > 3.258840746644975107662540776574` has passed Lean 4.32.2 with exactly the three standard axioms. See [the X002 formal proof record and reproduction instructions](updates/2026-12-07/FORMAL_VERIFICATION.md), including the actual successful 4,409-job build. The separate [fresh-checkout Lean replay](https://github.com/zpsparks2026/falsifai-c7-shannon-capacity/actions/runs/47983962071) also passed 4,409 build jobs and both final axiom audits without prior project proof caches.
 
 The remainder of this document records the earlier December 3 construction, preserved for historical reproducibility. Its proof and endpoint are not replaced or conflated with X002.
 
