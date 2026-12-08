@@ -1,0 +1,11 @@
+{
+  "candidate_sha256": "e50245bf8d594265c91cc90c134feca20cec0a47618e0d6f308c0d1d8c73fcf1",
+  "geometry": {
+    "run_id": 47962000376,
+    "source_commit": "5e8eb8fcef1776b0dc449193b56d236d29cf2b53"
+  },
+  "binding": {
+    "run_id": 47966552364,
+    "source_commit": "30daee00d1f29934a5b278e9ef718585d5a7734b"
+  }
+}
