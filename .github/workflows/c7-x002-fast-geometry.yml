@@ -1,0 +1,159 @@
+name: C7 X002 fast geometry recovery
+on:
+  push:
+    branches: ["formalization/c7-x002-kernel"]
+    paths: [".github/workflows/c7-x002-fast-geometry.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: c7-x002-kernel-stage1
+  cancel-in-progress: false
+jobs:
+  common:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Generate exact fast factor proof sources in dependency order
+        run: |
+          set -euo pipefail
+          python3 -m py_compile generate_x002_cross.py generate_x002_histograms.py generate_x002_fast_scan.py prepare_x002_legacy_factor_transport.py
+          python3 generate_x002_cross.py
+          python3 generate_x002_histograms.py
+          python3 generate_x002_fast_scan.py --factors
+          python3 prepare_x002_legacy_factor_transport.py
+      - name: Install pinned Lean
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and audit scalar proof overlay
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+          node test_focused_axioms.cjs
+          bash evidence/scalar_overlay_gate.sh
+      - name: Restore accepted scan pilot common cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-scan-pilot-056548434645e80df21e0231cfb9aa0d30a9045c-Side3CodeComplete-1
+      - name: Compile all 88 factor proofs once and audit actual axioms
+        run: |
+          set -euo pipefail
+          timeout --kill-after=30s 30m lake build FalsifaiC7.X002.FactorGroup0 FalsifaiC7.X002.FactorGroup1 FalsifaiC7.X002.FactorGroup2 FalsifaiC7.X002.FactorGroup3 FalsifaiC7.X002.CrossBridge 2>&1 | tee /tmp/x002-common.log
+          for g in 0 1 2 3; do
+            timeout --kill-after=30s 60s lake env lean "FalsifaiC7/X002/FactorGroup$g.lean"
+          done | tee /tmp/x002-common-axioms.log
+          python3 - <<'PY'
+          import re,pathlib
+          s=pathlib.Path("/tmp/x002-common-axioms.log").read_text()
+          for g in range(4):
+              lines=[l for l in s.splitlines() if f"group{g}'" in l and ("depends on axioms:" in l or "does not depend on any axioms" in l)]
+              assert lines,(g,s[-2000:])
+              for l in lines:
+                  a=re.search(r"\[([^\]]*)\]",l)
+                  if a: assert set(x.strip() for x in a[1].split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},l
+          print("All 88 fast factor independence obligations compiled and audited.")
+          PY
+      - name: Preserve common source-matched checkpoint even on failure
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-geometry-common-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Preserve exact common proof evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x002-fast-geometry-common
+          path: |
+            /tmp/x002-*.log
+            formalization/FalsifaiC7/X002/legacy-factor-transport.json
+          if-no-files-found: warn
+          retention-days: 30
+  geometry:
+    needs: common
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: [Realisation, HistTable]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: formalization
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reproduce exactly the common proof source and runner overlay
+        run: |
+          set -euo pipefail
+          python3 generate_x002_cross.py
+          python3 generate_x002_histograms.py
+          python3 generate_x002_fast_scan.py --factors
+          python3 prepare_x002_legacy_factor_transport.py
+      - name: Install pinned Lean
+        run: |
+          curl --fail --show-error --silent --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned dependencies and audit scalar proof overlay
+        run: |
+          set -euo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+          node test_focused_axioms.cjs
+          bash evidence/scalar_overlay_gate.sh
+      - name: Restore the one compiled common factor checkpoint
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-geometry-common-${{ github.sha }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Build physical separation or exact histogram and audit axioms
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          timeout --kill-after=30s 43m lake build "FalsifaiC7.X002.$TARGET" 2>&1 | tee "/tmp/x002-$TARGET.log"
+          timeout --kill-after=30s 3m lake env lean "FalsifaiC7/X002/$TARGET.lean" 2>&1 | tee "/tmp/x002-$TARGET-axioms.log"
+          python3 - "$TARGET" <<'PY'
+          import pathlib,sys,re
+          t=sys.argv[1]
+          name={"Realisation":"realisation","HistTable":"histMatches"}[t]
+          s=pathlib.Path("/tmp/x002-"+t+"-axioms.log").read_text()
+          lines=[l for l in s.splitlines() if name+"'" in l and ("depends on axioms:" in l or "does not depend on any axioms" in l)]
+          assert lines,(name,s[-2000:])
+          for l in lines:
+              a=re.search(r"\[([^\]]*)\]",l)
+              if a: assert set(x.strip() for x in a[1].split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},l
+          print("Exact geometry component compiled with permitted transitive axioms; final theorem pending.")
+          PY
+      - name: Preserve compiled or partial geometry
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: formalization/.lake/build
+          key: x002-fast-geometry-${{ github.sha }}-${{ matrix.target }}-${{ github.run_attempt }}
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: x002-fast-geometry-${{ matrix.target }}
+          path: |
+            /tmp/x002-*.log
+            formalization/FalsifaiC7/X002/legacy-factor-transport.json
+          if-no-files-found: warn
+          retention-days: 30
